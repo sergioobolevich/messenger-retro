@@ -61,14 +61,23 @@ Todo un escritorio de Windows XP para explorar, con su conexión telefónica inc
   <img src="docs/screenshots/mercadolibre-es.png" alt="MercadoLibre Argentina como era antes, en Internet Explorer" width="49%">
 </p>
 <p>
-  <img src="docs/screenshots/pinball-es.png" alt="Pinball Órbita 2000 en el escritorio XP" width="49%">
-  <img src="docs/screenshots/start-menu-es.png" alt="Menú Inicio de Windows XP" width="49%">
+  <img src="docs/screenshots/winamp-es.png" alt="Winamp con ecualizador y lista de temas en el escritorio XP" width="49%">
+  <img src="docs/screenshots/windows-media-player-es.png" alt="Windows Media Player con lista de reproducción" width="49%">
+</p>
+<p>
+  <img src="docs/screenshots/google-es.png" alt="Google Argentina de 2009 en Internet Explorer" width="49%">
+  <img src="docs/screenshots/paint-es.png" alt="Paint con un dibujo" width="49%">
+</p>
+<p>
+  <img src="docs/screenshots/dialup-es.png" alt="Conexión a Internet: elegir acceso telefónico de 56 Kbps o banda ancha" width="49%">
+  <img src="docs/screenshots/dialup-connecting-es.png" alt="Módem de 56 Kbps esperando respuesta al marcar" width="49%">
 </p>
 
 - **Fotolog** con sus perfiles, el libro de visitas y las «firmas» *(perfiles ficticios)*.
-- **MercadoLibre** como era antes, en **Internet Explorer**.
+- **MercadoLibre** y **Google** como eran antes, en **Internet Explorer**.
+- **Conexión a Internet** por **módem telefónico de 56 Kbps** (con su sonido) o **banda ancha**. Con el módem, las páginas cargan despacio como antes.
 - **Juegos:** Pinball, Solitario y Buscaminas sin conexión, más accesos a **Counter-Strike 1.6, GTA Vice City, Duke Nukem 3D, Age of Empires II, Red Alert y Unreal Tournament** (se juegan en sitios externos).
-- **Winamp** con skins, **Windows Media Player**, **Paint** y el **Bloc de notas**.
+- **Winamp** con skins y ecualizador, **Windows Media Player** con música incluida, **Paint** y el **Bloc de notas**.
 
 ## En cualquier plataforma, el mismo Messenger
 
@@ -176,7 +185,7 @@ Contribuir: [CONTRIBUTING.md](CONTRIBUTING.md) · Conducta: [CODE_OF_CONDUCT.md]
 - **It's a real messenger.** When other people are online, you see and talk to **real people**. Test contacts only show up when nobody else is around (the list says so), and they disappear as soon as someone joins. Use **Shared session** with a passphrase to get your own room with friends.
 - **Everything Messenger had:** one-to-one and group chats (up to 10), **voice and video calls**, **file sharing** (photos and audio), **nudges**, **16 winks**, **76 emoticons**, voice clips, handwriting, chat backgrounds, statuses, personal message and "Now playing", and games inside the chat.
 - **Pick your favourite Messenger:** 27 versions, from MSN Messenger Service 1.0 (1999) to Windows Live Messenger 2012.
-- **Relive 2008 (web version only):** Fotolog (fictional profiles), the old MercadoLibre in Internet Explorer, Pinball, Solitaire and Minesweeper, plus shortcuts to Counter-Strike 1.6, GTA Vice City, Duke Nukem 3D, Age of Empires II, Red Alert and Unreal Tournament (played on external sites), Winamp and dial-up.
+- **Relive 2008 (web version only):** Fotolog (fictional profiles), the old MercadoLibre and Google in Internet Explorer, dial-up (56 Kbps) or broadband connection, Pinball, Solitaire and Minesweeper, plus shortcuts to Counter-Strike 1.6, GTA Vice City, Duke Nukem 3D, Age of Empires II, Red Alert and Unreal Tournament (played on external sites), Winamp and dial-up.
 - **Any platform, same Messenger:** browser (with the XP desktop), and Windows 10/11, Mac (Apple Silicon) and Android 8+ apps (Messenger only). **All of them talk to each other**: the apps connect to the same server as the online demo.
 - **Secure and private:** built on **XMPP**, the IETF open messaging standard ([RFC 6120](https://datatracker.ietf.org/doc/html/rfc6120), [RFC 6121](https://datatracker.ietf.org/doc/html/rfc6121)) over HTTPS/BOSH ([XEP-0124](https://xmpp.org/extensions/xep-0124.html), [XEP-0206](https://xmpp.org/extensions/xep-0206.html)). Messages are **end-to-end encrypted** (ECDH P-256 + AES-256-GCM via the Web Crypto API). Calls, video and files go peer to peer over [WebRTC](https://www.w3.org/TR/webrtc/), which is always encrypted (DTLS-SRTP, [RFC 8827](https://datatracker.ietf.org/doc/html/rfc8827)). There are no accounts and no server-side history. <sub>The message encryption is the project's own design and has not been independently audited. Peer-to-peer connections can reveal your IP to the other person, and some networks block them because there is no TURN server.</sub>
 - **Unsigned builds:** macOS Gatekeeper and Windows SmartScreen will warn on first launch (macOS: right-click → *Open*; Windows: *More info → Run anyway*). SHA-256 checksums are on the release page. Tested: package checks and real chats between the web demo, the Mac app (Apple Silicon) and the Android app (on an Android 15 emulator), all in the same room. Not tested yet: Windows on a real PC and the APK on a real phone.

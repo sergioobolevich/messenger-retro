@@ -66,14 +66,39 @@
       "description": "MercadoLibre Argentina recreation in Internet Explorer (#mercadolibre/), 1280×800. MercadoLibre is a trademark of MercadoLibre, Inc."
     },
     {
-      "path": "docs/screenshots/pinball-es.png",
-      "sha256": "a9b563aeeb022918b5488c6490ff70c132c22e788afb0d50778ae58a10ff890b",
-      "description": "Pinball \"Órbita 2000\" (project-made game) on the XP desktop, 1280×800."
-    },
-    {
       "path": "docs/screenshots/real-chat-mac-web-es.png",
       "sha256": "9a3ef1ca73b6d2cf723db5b67e78151283a229159095ef42650c50cf679381e5",
       "description": "Real conversation on 2026-12-17 between the macOS Electron app (built with the demo guest origin) and the web demo in Chrome, captured from the app via the DevTools Protocol and scaled to 800 px wide. Nicknames are random test names."
+    },
+    {
+      "path": "docs/screenshots/winamp-es.png",
+      "sha256": "ee49c2efe84ac6a6463f41ef1d19929ae8870aac16329346f61bd7cbe9922825",
+      "description": "Winamp (Webamp-based) with equalizer and the bundled Creative Commons playlist on the XP desktop, 1280×800."
+    },
+    {
+      "path": "docs/screenshots/windows-media-player-es.png",
+      "sha256": "7f59142d70c82adb478fcc85bcd95a39b7da0fdcabe2578296ff9360163280b9",
+      "description": "Windows Media Player recreation with the bundled Creative Commons playlist, 1280×800."
+    },
+    {
+      "path": "docs/screenshots/google-es.png",
+      "sha256": "21762a219c2cbf7914e9cc542176e3fc948d1f026913f2bc61e4bbe796dc9668",
+      "description": "Google Argentina (2009 style) recreation in Internet Explorer after a simulated dial-up connection, 1280×800. Google is a trademark of Google LLC."
+    },
+    {
+      "path": "docs/screenshots/paint-es.png",
+      "sha256": "d832bfdc87d44eacd8bbc9c1209e223671d29d11d7b158aa9906bcc5cf9dccdf",
+      "description": "Paint recreation with a simple drawing made through automated mouse input, 1280×800."
+    },
+    {
+      "path": "docs/screenshots/dialup-es.png",
+      "sha256": "ff52fc68b8844082913cdebfdce8764dace5b2fc7288792cfd29b9ab955a3032",
+      "description": "Simulated Internet connection dialog: 56 Kbps dial-up or broadband, 1280×800."
+    },
+    {
+      "path": "docs/screenshots/dialup-connecting-es.png",
+      "sha256": "99cf0ef38bfcd1f9b70cf1a3da6c53a5fa5a76943028689f27cd8d66bea149f6",
+      "description": "Simulated 56 Kbps modem dialing (\"Esperando respuesta...\"), 1280×800."
     }
   ]
 }
