@@ -3,7 +3,7 @@
 
 Escritorio retro y mensajería bilingüe (ES/EN), inspirados en Windows XP, MSN Messenger y Windows Live Messenger. Es un proyecto independiente de aficionados, **sin afiliación con Microsoft**. El escritorio es una recreación web, no una máquina virtual de Windows.
 
-**[English below](#english)** · **[Descargas / Downloads](https://github.com/sergioobolevich/messenger-retro/releases/latest)** · Hecho por **[Sergio Obolevich](https://sergio.obolevich.dev)**
+**[English below](#english)** · **[Descargas / Downloads](https://github.com/sergioobolevich/messenger-retro/releases/latest)** · Hecho por **[Sergio Obolevich](https://sergio.obolevich.dev)** usando ChatGPT Astra 6.3
 
 > **Marcas y recursos de Microsoft.** Microsoft, Windows, Windows XP, MSN, MSN Messenger, Windows Live, Internet Explorer y Windows Media Player son marcas del grupo de empresas Microsoft. El arte, los íconos, logos, fondos, animaciones, guiños, emoticones, sonidos y fuentes de Windows XP y MSN/Windows Live Messenger pertenecen a **Microsoft Corporation**. Se incluyen como homenaje histórico, sin permiso de Microsoft, y **no los cubre la licencia MIT**. Si Microsoft o cualquier otro titular pide retirarlos, se retirarán. Los demás recursos de terceros (música, fotos, skins, íconos de juegos) pertenecen a sus autores: ver [CREDITS.md](CREDITS.md).
 
@@ -75,7 +75,7 @@ Los pasos completos están en [docs/BUILDS.md](docs/BUILDS.md).
 
 ## Licencia y créditos
 
-**Hecho por [Sergio Obolevich](https://sergio.obolevich.dev).**
+**Hecho por [Sergio Obolevich](https://sergio.obolevich.dev) usando ChatGPT Astra 6.3.**
 
 - **Código y documentación originales: [MIT](LICENSE).** Podés usar, copiar, modificar, redistribuir y vender, siempre que conserves el aviso de copyright (nombre y enlace del autor) y el texto de la licencia.
 - **Crédito visible (pedido):** «Hecho por Sergio Obolevich · sergio.obolevich.dev» aparece en el pie de la presentación y en *Acerca de*. Te pedimos mantenerlo en las réplicas, aunque MIT no lo vuelve obligatorio dentro de la interfaz. Ver [NOTICE.md](NOTICE.md).
@@ -90,7 +90,7 @@ Contribuir: [CONTRIBUTING.md](CONTRIBUTING.md) · Conducta: [CODE_OF_CONDUCT.md]
 
 ## English
 
-A bilingual (ES/EN) retro desktop and messenger inspired by Windows XP, MSN Messenger and Windows Live Messenger. Independent fan project, **not affiliated with Microsoft**. The desktop is a web recreation, not a Windows virtual machine. Made by **[Sergio Obolevich](https://sergio.obolevich.dev)**.
+A bilingual (ES/EN) retro desktop and messenger inspired by Windows XP, MSN Messenger and Windows Live Messenger. Independent fan project, **not affiliated with Microsoft**. The desktop is a web recreation, not a Windows virtual machine. Made by **[Sergio Obolevich](https://sergio.obolevich.dev)** using ChatGPT Astra 6.3.
 
 > **Microsoft trademarks and assets.** Microsoft, Windows, Windows XP, MSN, MSN Messenger, Windows Live, Internet Explorer and Windows Media Player are trademarks of the Microsoft group of companies. The Windows XP and MSN/Windows Live Messenger artwork, icons, logos, wallpapers, animations, winks, emoticons, sounds and fonts belong to **Microsoft Corporation**. They are included as a historical tribute, without Microsoft's permission, and are **not covered by the MIT license**. They will be removed if Microsoft or any other rights holder asks. Other third-party assets (music, photos, skins, game icons) belong to their authors: see [CREDITS.md](CREDITS.md).
 
