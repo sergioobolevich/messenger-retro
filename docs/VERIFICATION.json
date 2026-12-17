@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-12",
+  "runtime": "Node.js 22.16.0; Python 3.13; Chromium",
+  "source_checks": {
+    "web": 136,
+    "desktop": 47,
+    "android": 4,
+    "optional_identity_server": 8,
+    "signed_release_manifest": 2,
+    "total_automated_tests": 197
+  },
+  "browser_checks": [
+    "ES/EN and dynamic content",
+    "Minesweeper custom board and keyboard",
+    "Solitaire draw and card back",
+    "Pinball records and shortcuts",
+    "Landing page ES/EN"
+  ],
+  "typescript": "passed",
+  "android_webview_source_generation": "passed",
+  "version_origin_and_shared_module_consistency": "passed",
+  "asset_inventory": {
+    "file_paths": 678,
+    "distinct_hashes": 391,
+    "approved": 0,
+    "public_distribution_gate": "blocked pending rights"
+  },
+  "limitations": [
+    "Native builds blocked by unavailable dependency downloads; no new APK, DMG or EXE.",
+    "Public ChatGPT Sites deployment access unavailable.",
+    "Chromium component tests, not native or full production E2E.",
+    "Independent cryptographic review, physical installation tests and scale testing pending.",
+    "No ejabberd migration, federation, integrated auto-updater or public signing key.",
+    "Translation and historical fidelity are not exhaustive.",
+    "GitHub workflows prepared but not executed.",
+    "No public repository or GitHub release created."
+  ]
+}

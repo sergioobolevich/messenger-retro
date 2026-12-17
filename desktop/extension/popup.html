@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es-AR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messenger Retro · Opciones</title>
+<link rel="icon" href="assets/2028.png">
+<link rel="stylesheet" href="skin.css">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="popup.css">
+<script defer src="preferences.js"></script>
+<script defer src="popup.js"></script>
+</head><body>
+<div class="window">
+  <h1><img src="assets/2028.png" width="16" height="16" alt="">Messenger Retro · Opciones</h1>
+  <main>
+    <div class="enabled">
+      <label><input type="checkbox" id="enabled" checked>Usar el tema en WhatsApp Web</label>
+      <img src="assets/logo.png" alt="msn" width="50" height="21">
+    </div>
+    <fieldset>
+      <legend>Apariencia</legend>
+      <div class="line">
+        <label for="skin">Versión</label><select id="skin"></select>
+        <label for="fontSize">Letra</label><select id="fontSize"></select>
+      </div>
+      <div class="mini">
+        <div><img src="assets/2003.png" width="16" alt=""><span id="miniTitle">Conversación</span></div>
+        <section><span>Juli dice<br><b>¿Estás por ahí?</b> <img src="assets/emo-0.png" width="18" alt=":)"></span><img src="assets/avatar-1.png" alt="" width="44" height="44"></section>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="frames">Barras de título</label>
+        <label><input type="checkbox" id="classicText">Texto clásico</label>
+      </div>
+      <div class="line wallLabel"><span id="wallTitle">Fondo de conversación</span><span id="wallName"></span></div>
+      <div id="walls" role="group" aria-labelledby="wallTitle"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Sonido</legend>
+      <label><input type="checkbox" id="sound">Avisar si sube el contador de no leídos</label>
+      <div class="line audio">
+        <select aria-label="Alerta" id="melody"></select>
+        <input type="range" id="volume" min="0" max="100" aria-label="Volumen">
+        <output for="volume" id="level"></output>
+        <button id="testTone" class="control">Probar</button>
+      </div>
+    </fieldset>
+    <div class="status"><span id="status" role="status">Los cambios se aplican al instante.</span><button id="reset">Restaurar</button></div>
+    <footer>
+      <a href="preview.html" id="preview" class="control" target="_blank" rel="noopener noreferrer">Vista previa</a>
+      <a class="control" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer">Abrir WhatsApp Web</a>
+    </footer>
+  </main>
+</div>
+</body></html>

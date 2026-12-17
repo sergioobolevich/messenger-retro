@@ -1,0 +1,11 @@
+<resources>
+  <string name="load_error">Messenger could not start. Check that Android System WebView is up to date.</string>
+  <string name="retry">Retry</string>
+  <string name="close">Close</string>
+  <string name="restart_title">Session interrupted</string>
+  <string name="restart_message">Reopen Messenger to reconnect.</string>
+  <string name="restart">Reopen</string>
+  <string name="notification_channel">Messenger Messages</string>
+  <string name="notification_unread">You have unread messages.</string>
+  <string name="save_error">Could not save the file.</string>
+</resources>

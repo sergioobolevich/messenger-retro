@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es-AR">
+<head><meta charset="utf-8"><title>Prueba de Messenger Retro para Chrome</title>
+<style>body{font:14px system-ui;background:#e7f0ff;margin:10px;color:#17304a}header{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-bottom:10px}main{display:grid;grid-template-columns:371px minmax(800px,1fr);gap:10px}iframe{border:0;width:100%;height:max(550px,calc(100vh - 76px))}output{font-weight:bold}button{padding:7px 20px}details{margin-left:auto}a{color:#063974}</style>
+</head>
+<body>
+<header><button id="test" disabled>Probar extensión</button><output id="result">Cargando…</output><a href="../extension/preview.html">Abrir vista previa</a><details><summary>Informe</summary><pre id="log"></pre></details></header>
+<main><iframe title="Opciones" src="../extension/popup.html"></iframe><iframe title="Vista previa" src="../extension/preview.html"></iframe></main>
+<script>
+const [ui,demo]=document.querySelectorAll('iframe'),test=document.getElementById('test'),result=document.getElementById('result'), log=document.getElementById('log')
+const wait=(n=85)=>new Promise(y=>setTimeout(y,n))
+window.addEventListener('load',()=>{test.disabled=false;result.textContent='Listo para probar'})
+test.onclick=async()=>{
+  test.disabled=true
+  result.textContent='Probando…'
+  log.textContent=''
+  let passed=0
+  const check=(cond,what)=>{if(!cond)throw new Error(what);log.textContent+='✓ '+what+'\n';passed++}
+  const $=q=>ui.contentDocument.querySelector(q), at=q=>demo.contentDocument.querySelector(q)
+  const set=async(q,value)=>{
+    $(q).value=value
+    $(q).dispatchEvent(new Event('change'))
+    await wait()
+  }
+  const attr=key=>at('html').getAttribute('data-mr-'+key)
+  const styles=(el,pseudo)=>demo.contentWindow.getComputedStyle(el,pseudo)
+  const stash=localStorage.getItem('mrThemeV1')
+  try{
+    $('#reset').click();await wait()
+    check(attr('ui')==='luna','MSN 7.5 de inicio')
+    check(styles(at('#side'),'::before').content.includes('MSN Messenger'),'Barra de título')
+    check(at('#pane-side').children.length===8,'Lista de ejemplo')
+    const editor=at('#draft')
+    const draft=editor.value
+    editor.value='Borrador de prueba'
+    editor.dispatchEvent(new Event('input'))
+    for(const key of ['classic','glass','scene','luna']){
+      await set('#skin',key)
+      check(attr('ui')===key,'Estilo '+key)
+    }
+    $('[data-wall="342"]').click()
+    await wait()
+    check(styles(at('#history')).backgroundImage.includes('bg-342.jpg'),'Imagen en la conversación')
+    await set('#fontSize',19)
+    check(styles(at('.selectable-text')).fontSize==='19px','Letra personalizada')
+    $('#classicText').click();await wait()
+    check(styles(at('.message-out')).alignSelf==='flex-end','Burbujas')
+    $('#frames').click();await wait()
+    check(styles(at('#main'),'::before').content==='none','Ocultar títulos')
+    $('#sound').click();await wait()
+    at('#notify').click()
+    check(at('#notice').textContent.includes('Avisos activados'),'Aviso habilitado')
+    $('#enabled').click();await wait()
+    check(attr('ui')===null&&!at('html').style.getPropertyValue('--mr-wall'),'Desactivar sin restos de tema')
+    check(at('#draft')===editor&&editor.value==='Borrador de prueba','Editor sin reemplazos')
+    editor.value=draft
+    editor.dispatchEvent(new Event('input'))
+    $('#reset').click();await wait()
+    check(attr('ui')==='luna'&&attr('wall')==='white'&&!$('#sound').checked,'Restaurar ajustes')
+    result.textContent=passed+' pruebas aprobadas · 0 fallas'
+  }catch(e){result.textContent='Fallo · '+e.message;log.textContent+=e.stack}
+  finally{if(stash===null)localStorage.removeItem('mrThemeV1');else localStorage.setItem('mrThemeV1',stash);test.disabled=false}
+}
+</script></body></html>

@@ -1,0 +1,36 @@
+/* El modo detallado conserva el indicador de presencia de Messenger 7 y Live 8. */
+#desk .main .roster .list.roster-details .friend:has(.roster-photo){
+  height:43px;padding:2px 4px 2px 16px;gap:9px
+}
+#desk .main .list .roster-photo{
+  display:block;position:relative;width:35px;height:35px;flex:none;
+  background:linear-gradient(#fafcff,#d3e3ff);padding:2px;border:1px solid #879ecc;
+  border-radius:4px;box-shadow:0 1px 1px #30477636,inset 0 0 0 1px white
+}
+#desk .main .list .roster-photo .portrait{
+  width:29px;height:29px;display:block;background:white;object-fit:cover;border-radius:1px
+}
+#desk .main .list .roster-photo .presence{
+  position:absolute;bottom:-3px;right:-5px;width:16px;height:16px;
+  filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)
+}
+#desk .main .list .friend.off .roster-photo .portrait{opacity:.63;filter:grayscale(60%)}
+#desk .main .list.roster-details .friend span{padding:1px 3px;line-height:16px;min-width:0}
+#desk .main .list.roster-details .friend em{display:block;font-size:11px;line-height:15px;overflow:hidden;text-overflow:ellipsis;color:#646f80}
+#desk .main .list .friend.selected span em{color:inherit}
+#desk .main .list.roster-details .friend.selected .roster-photo{border-color:#356abe}
+#desk .main .list .roster-empty{padding:8px 5px;color:#485777}
+#desk .roster-sort.popup{width:max-content;min-width:min(226px,100%);font:11px/1.3 Tahoma,Retro,Arial,sans-serif}
+#desk .roster-sort .item{height:23px;white-space:nowrap;padding:1px 18px 1px 1px;gap:7px}
+#desk .roster-sort .item>i{display:grid;place-items:center;width:21px;height:19px;flex:none}
+#desk .roster-sort .item[aria-checked=true]>i{
+  background:#dbe8fa;color:#133c7d;border:1px solid #759dcc
+}
+#desk .roster-sort .item[role=menuitemradio][aria-checked=true]>i:before{
+  content:"";width:6px;height:6px;border-radius:50%;background:currentColor
+}
+#desk .roster-sort .item[role=menuitemcheckbox][aria-checked=true]>i:before{
+  content:"";width:4px;height:9px;transform:translateY(-1px) rotate(45deg);
+  border-right:2px solid currentColor;border-bottom:2px solid currentColor
+}
+#desk .roster-sort .item:focus-visible{outline:1px dotted white;outline-offset:-2px}

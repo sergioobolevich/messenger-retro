@@ -1,0 +1,337 @@
+/* Menú Inicio de Luna. Los paneles conservan el tamaño de los bordes originales. */
+#popup.xpstart {
+  position: absolute;
+  inset: auto auto 0 0 !important;
+  display: flex;
+  flex-direction: column;
+  width: min(388px, 100%);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 7px 7px 0 0;
+  box-shadow: 2px 2px 5px #0006;
+  overflow: visible;
+  outline: none;
+  background: transparent;
+  font:
+    11px/1.24 Tahoma,
+    Retro,
+    Arial,
+    sans-serif;
+  color: #000;
+}
+.xpstart .start-user {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 63px;
+  gap: 8px;
+  padding: 0 12px 0 7px;
+  border: 1px solid transparent;
+  border-image: url('./assets/ie/start-top.png') 0 22 fill / 0 22px stretch;
+  color: #fff;
+  font-size: 15px;
+  text-shadow: 1px 2px 3px #00336e;
+}
+.xpstart .start-user img {
+  width: 48px;
+  height: 48px;
+  border: 2px solid #d4e5fa;
+  border-radius: 5px;
+  box-shadow: 0 0 3px #00357e;
+  object-fit: cover;
+}
+.xpstart .start-user strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.xpstart .start-body {
+  display: grid;
+  grid-template-columns: 50% 50%;
+  grid-template-rows: max-content;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: white;
+}
+.xpstart .start-programs {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 5px 3px 7px;
+  border: 1px solid transparent;
+  border-image: url('./assets/ie/start-left.png') 3 0 0 3 fill / 3px 0 0 3px stretch;
+}
+.xpstart .start-flex {
+  flex: 1;
+}
+.xpstart .start-places {
+  padding: 6px 6px 6px 4px;
+  border: 1px solid transparent;
+  border-image: url('./assets/ie/start-right.png') 3 3 1 1 fill / 3px 3px 1px 1px stretch;
+  color: #0a246a;
+}
+.xpstart button {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 3px;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+/* La fila entera recibe los eventos, aunque el puntero cruce el icono o el texto. */
+.xpstart button > span {
+  pointer-events: none;
+}
+.xpstart .start-programs .start-pin {
+  min-height: 43px;
+  font-weight: 700;
+}
+#popup.xpstart .start-programs button:not(.start-pin) {
+  min-height: 40px;
+  padding: 3px;
+}
+#popup.xpstart .start-programs button:not(.start-pin) img {
+  width: 32px;
+}
+.xpstart .start-pin small {
+  display: block;
+  font-size: inherit;
+  font-weight: 400;
+  margin-top: 1px;
+  color: #808080;
+}
+#popup.xpstart .start-places button {
+  min-height: 32px;
+}
+.xpstart .start-places button:nth-child(-n + 5) {
+  font-weight: 700;
+}
+.xpstart .start-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  flex: none;
+}
+.xpstart .start-icon img {
+  max-width: 100%;
+  height: auto;
+}
+.xpstart .start-places .start-icon,
+.xpstart .start-exit .start-icon {
+  width: 24px;
+}
+#popup.xpstart .start-places button img {
+  width: 24px;
+}
+#popup.xpstart hr {
+  flex: none;
+  margin: 4px 0;
+  height: 2px;
+  border: 0;
+  background: url('./assets/ie/start-separator.png') center / 100% 2px no-repeat;
+}
+#popup.xpstart .start-places hr {
+  background-image: url('./assets/ie/start-separator-right.png');
+}
+.xpstart button:enabled:is(:hover, :focus-visible, [aria-expanded='true']) {
+  color: white;
+  background-color: #316ac5;
+}
+.xpstart button:is(:hover, :focus-visible) small {
+  color: white;
+}
+.xpstart button:focus-visible {
+  outline-color: white;
+}
+.xpstart .start-exit {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 39px;
+  padding: 3px 7px;
+  gap: 4px;
+  border: 1px solid transparent;
+  border-image: url('./assets/ie/start-bottom.png') 0 16 fill / 0 16px stretch;
+  color: white;
+}
+.xpstart .start-exit button {
+  width: auto;
+  gap: 4px;
+  min-height: 31px;
+  text-shadow: 1px 1px #164e97;
+}
+.xpstart .start-exit button:enabled:is(:hover, :focus-visible) {
+  background-color: #0a56bc;
+}
+.xpstart button[data-start-menu]::after {
+  content: '';
+  display: block;
+  flex: none;
+  margin-left: auto;
+  border-left: 4px solid currentColor;
+  border-block: 4px solid transparent;
+}
+.xpstart [data-start-side='left']::after {
+  transform: rotate(180deg);
+}
+#popup.xpstart .start-programs button[data-start-menu='programs'] {
+  justify-content: center;
+  gap: 11px;
+  min-height: 27px;
+  font-weight: 700;
+  padding: 1px;
+}
+.xpstart button[data-start-menu='programs']::after {
+  width: 16px;
+  height: 24px;
+  margin: 0;
+  border: 0;
+  background: url('./assets/ie/start-arrow.png') center no-repeat;
+}
+.xpstart button[data-start-menu='programs']:is(:hover, :focus-visible, [aria-expanded='true'])::after {
+  background-image: url('./assets/ie/start-arrow-hot.png');
+}
+.xpstart .start-flyout {
+  position: absolute;
+  width: max-content;
+  min-width: min(148px, 100vw);
+  max-width: min(230px, 64vw);
+  max-height: calc(100dvh - 34px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: #000;
+  background: #fff;
+  border: 1px solid #2872d5;
+  border-left: 3px solid #2273dc;
+  padding: 2px;
+  box-shadow: 2px 2px 4px #0005;
+}
+#popup.xpstart .start-flyout hr {
+  margin: 3px 1px;
+  height: 1px;
+  background: #c6c6c6;
+}
+.xpstart .start-flyout button {
+  min-height: 22px;
+  padding: 3px 8px 3px 4px;
+  gap: 5px;
+}
+.xpstart .start-flyout .start-icon {
+  width: 16px;
+}
+.xpstart .start-flyout img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+.xpstart .start-flyout button:disabled {
+  color: #818181;
+  padding-left: 25px;
+}
+.start-window .start-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  padding: 4px;
+  border: 1px solid #7f9db9;
+  background: white;
+}
+.start-window :is(.start-tiles, .start-results, .start-power) button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+  padding: 7px;
+}
+.start-window :is(.start-tiles, .start-results, .start-power) button:is(:hover, :focus-visible) {
+  color: #fff;
+  background: #316ac5;
+}
+.start-window .start-results:not(:empty) {
+  overflow-y: auto;
+  max-height: 40vh;
+  border: 1px solid #7f9db9;
+  background: white;
+  padding: 3px;
+}
+.start-window .start-results button {
+  width: 100%;
+  padding: 3px;
+}
+.start-window .start-results img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+.start-window .start-power {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  padding: 12px;
+  color: white;
+  background: #587bdb;
+}
+.start-window .start-power button {
+  flex-direction: column;
+  font-weight: bold;
+}
+@media (max-width: 719px) {
+  #popup.xpstart .start-places button {
+    min-height: 39px;
+  }
+  #popup.xpstart .start-programs button[data-start-menu='programs'] {
+    min-height: 37px;
+  }
+  .xpstart .start-exit button,
+  .xpstart .start-flyout button {
+    min-height: 36px;
+  }
+  .xpstart .start-flyout {
+    max-width: 55vw;
+  }
+  .xpstart .start-flyout:not(#start-programs) {
+    max-width: 45vw;
+    min-width: 40vw;
+  }
+}
+@media (max-width: 378px) {
+  .xpstart .start-body button {
+    gap: 4px;
+    padding: 3px 1px;
+  }
+  .xpstart .start-programs .start-icon {
+    width: 25px;
+  }
+  .xpstart .start-places .start-icon {
+    width: 21px;
+  }
+  .xpstart .start-flyout button {
+    padding-inline: 3px;
+  }
+}
+@media (max-height: 530px) {
+  .xpstart .start-user {
+    height: 43px;
+  }
+  .xpstart .start-user img {
+    width: 35px;
+    height: 35px;
+  }
+  #popup.xpstart .start-places button {
+    min-height: 28px;
+    padding: 2px;
+  }
+  #popup.xpstart .start-programs button:not(.start-pin),
+  .xpstart .start-programs .start-pin {
+    min-height: 33px;
+  }
+  .xpstart .start-programs .start-icon {
+    width: 23px;
+  }
+  .xpstart .start-flyout button {
+    min-height: 24px;
+  }
+}

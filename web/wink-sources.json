@@ -1,0 +1,145 @@
+[
+  {
+    "id": "heart",
+    "url": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/heart.swf",
+    "sourceSha256": "352ffcf39e683ed530ace33908f52ba2b39e685eeb0cdb91792a68b170758034",
+    "files": {
+      "winks/heart.json": "98b6240e625735a98d03a892d8e4133ca1dcc93c7f737581dbab1c622fee06c9",
+      "wink-audio/heart.mp3": "9426d93c3419f0c82d1081ac1844c68711e540df25fea46e804953fc444398be"
+    }
+  },
+  {
+    "id": "kiss",
+    "url": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/kiss.swf",
+    "sourceSha256": "e457b81567c9eb8ea0008a708ae03c7bfa16d1d2524f270ccb7027d22766ac53",
+    "files": {
+      "winks/kiss.json": "cd381fe5adee233806d67f69cc17849ac420a0d94e34c3c69c31f1379f2c005f",
+      "wink-audio/kiss.mp3": "308788d35362dface47b1255893fde7e409ab6a8fedcb45a74efb2b09ba5a425"
+    }
+  },
+  {
+    "id": "bouncy_ball",
+    "url": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/bouncy_ball.swf",
+    "sourceSha256": "7e8d56d102f0a67ce686fc3d107cd64e43d1c49ca62a2856db5a2d0f3e6c1bb7",
+    "files": {
+      "winks/bouncy_ball.json": "74e92909be6cd4f602db1dbc7a0668162785d45181aab2da30d43d79d6e174a5",
+      "wink-audio/bouncy_ball.mp3": "8f676c986cbe19c875ee3fabc40c4c8fe7a4377621fa2c9fba23ee7ce42890e6"
+    }
+  },
+  {
+    "id": "bow",
+    "url": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/bow.swf",
+    "sourceSha256": "2c0705e3680f3d84b54419acc7cb2b2bb4cc01fb212daa5d0660226e663d1661",
+    "files": {
+      "winks/bow.json": "9ab07e28396b1a300de0c1b226917640ee0449c1b250ee9ef443c5071fc320c5",
+      "wink-audio/bow.mp3": "90906d5b9fc7cf499aa94cabf0504b12ff48a741a281204963d20824391437c9"
+    }
+  },
+  {
+    "id": "crying",
+    "url": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/crying.swf",
+    "sourceSha256": "bf378113608147e580b86fd03593e0aaf172a9b8fc994b52dc7bf229e29bc980",
+    "files": {
+      "winks/crying.json": "6fc4f3c0ed1892a43b220c74aa6cce982ee8e51697dc1edaafdb738e00b20044",
+      "wink-audio/crying.mp3": "0f269a409d8f6d3f18b7c9be5ca926144958b3f06e54d5e2ab9599fbd771bd74"
+    }
+  },
+  {
+    "id": "dancer",
+    "url": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/dancer.swf",
+    "sourceSha256": "6ac7b533ff39b6e6b45b2221b176f62a87a5b714b56e1d5933eb31a6c6770b00",
+    "files": {
+      "winks/dancer.json": "f604ec2a3aa15a28c1edbea7ae3c509e5bbdfa69a4251363bca73dcf2e0f9c4a",
+      "wink-audio/dancer.mp3": "2cae0f17491e61e50e3f5963194c4ab09b83a4b4cf981f2d36ef1d3dd5af2478"
+    }
+  },
+  {
+    "id": "dancing_pig",
+    "url": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/dancing_pig.swf",
+    "sourceSha256": "a5ba22e112697f57f5b292cf764d8edeac8510280660dc10849cec361b1b2f5d",
+    "files": {
+      "winks/dancing_pig.json": "456b85ab5af390562bbd6b4745c6a2db0a0a0cf8d8bb7ce9eac688c765362833",
+      "wink-audio/dancing_pig.mp3": "a581fb29fe294e1173b024634049e20c343e69f57305023d90a9abb8c6a8705c"
+    }
+  },
+  {
+    "id": "frog",
+    "url": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/frog.swf",
+    "sourceSha256": "dfa59609f394773ffdca9803dca3fe9aeb94efe221448c2a15d39e4bde996795",
+    "files": {
+      "winks/frog.json": "bb62d99e7bd16efa9d9ed46c950e0ab6fad8fa1ae95ccf2bfb69480756b06a06",
+      "wink-audio/frog.mp3": "9428dd49c30c67a6cfc9d812ced8ca4cdf8c4c238722c7f73fd2873549573593"
+    }
+  },
+  {
+    "id": "guitar_smash",
+    "url": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/guitar_smash.swf",
+    "sourceSha256": "662e8b1cf651826562fe410f7acfc980950b8f6e9fc5108e2f58193ba5bc6f8e",
+    "files": {
+      "winks/guitar_smash.json": "494dee1549ce6e54f8be06b0364e1c3086ded44bff535474473ef7bfe383239f",
+      "wink-audio/guitar_smash.mp3": "f574b0b53cb4a899714ff60c06f96ff6d677d5f92429342e1378290d2a97bdb2"
+    }
+  },
+  {
+    "id": "knock",
+    "url": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/knock.swf",
+    "sourceSha256": "33755a73a467b618973bf64bdcedea8e927e80256f76a7c5e1eb32f32210e9b7",
+    "files": {
+      "winks/knock.json": "e462ca937babe6af4ae6fc303c98a8a283deb1a88547d47b64fe94d52b16c175",
+      "wink-audio/knock.mp3": "edbacc3b225362fa03580c002acfaa5f4ad04b3b10a516f21e231a608d2de4b8"
+    }
+  },
+  {
+    "id": "laughing_girl",
+    "url": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/laughing_girl.swf",
+    "sourceSha256": "ba83513204ef183eef195262c34f156020f97234b2bf339dd12ae1a124b4f99a",
+    "files": {
+      "winks/laughing_girl.json": "50e48fbc94fef25c88a944f60c642e64574b7111717b000d0d7d647c38013bac",
+      "wink-audio/laughing_girl.mp3": "935ffef396f189c9b74cedc15af423f56c6f13ecf42212981fa3a05853f3dad9"
+    }
+  },
+  {
+    "id": "lightbulb",
+    "url": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/lightbulb.swf",
+    "sourceSha256": "5d622ebabdc951c4365e7f991d89fcedafa4319d95b18f18566738819c56fbfa",
+    "files": {
+      "winks/lightbulb.json": "1df3214961b504fb9d6c609af6d5503b3339fc2f7ce43c1894edfbb5ad30f018",
+      "wink-audio/lightbulb.mp3": "cc7549c3a274a3f637e14651a12f8b8c1dd559bb366f9bde2fd7f24ae7083371"
+    }
+  },
+  {
+    "id": "silly_face",
+    "url": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/silly_face.swf",
+    "sourceSha256": "be7c40ca166db58c963c02a9129edc1ca267ab71297371fbb4b12d787ba09ca2",
+    "files": {
+      "winks/silly_face.json": "3c81cf4660be530659e023784fc8794f1e2d303e81971a8d0978922ecec262de",
+      "wink-audio/silly_face.mp3": "72a125a26f46466fb2cb0b372b0ad10e24b262b2f07632f30f90b2222697d3e7"
+    }
+  },
+  {
+    "id": "ufo",
+    "url": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/ufo.swf",
+    "sourceSha256": "1ba336fede3728acc0dd6e4a32113cca264f3aa65d7f9dbb2e9c3cee90433a3a",
+    "files": {
+      "winks/ufo.json": "03d0eba3689591c3d66802984b00c9b461a5d719e1a9d5625237fc92f2f10299",
+      "wink-audio/ufo.mp3": "03694ce2307da7f66f6e5f6485cd03a1a481dde83d7762c29e8ebc100ec5c2b4"
+    }
+  },
+  {
+    "id": "water_balloon",
+    "url": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/water_balloon.swf",
+    "sourceSha256": "b29dffb4b547f8836e8aa01a92d69d4690551c8157bf702fee93a0f29c1449cc",
+    "files": {
+      "winks/water_balloon.json": "860d1b2e4f412a5b44c7959eb51a1aaa6448893fa7387c8472cd661c7dfc7106",
+      "wink-audio/water_balloon.mp3": "e32da15013e48196398f67dca6543514a2679b3eb01db132922e34ffa1b1f15d"
+    }
+  },
+  {
+    "id": "farting_boy",
+    "url": "https://github.com/caduHD4/backspace-prort-android/blob/f2731588da8094ba772945fac23854b33754bb8a/packages/desktop/resources/nudge-msn/fart_guy.webm",
+    "sourceSha256": "0b8b34260df7f3ece17e710a703b5de300b1df7d1c13e03c4731501bdecce4c7",
+    "files": {
+      "winks/fart_guy.webm": "0b8b34260df7f3ece17e710a703b5de300b1df7d1c13e03c4731501bdecce4c7"
+    }
+  }
+]

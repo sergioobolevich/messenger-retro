@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prueba local · Messenger Retro</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8f1ff;color:#143763;font:14px Tahoma,Arial,sans-serif}
+header{color:white;background:linear-gradient(#296ed6,#094ab2);padding:14px 22px;display:flex;align-items:center;gap:20px}
+h1{font-size:18px;margin:0 auto 0 0}button{font:inherit;color:#123770;background:#f4f8ff;border:1px solid #7586a3;border-radius:4px;padding:5px 13px;cursor:pointer}
+main{padding:12px 21px}h2{font-size:17px;margin:2px 0 10px}body[data-result="ok"] h2,.passed{color:#13713c}body[data-result="error"] h2,.failed{color:#a11724}
+ol{line-height:1.6;margin:0 0 10px;padding-left:24px}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#clients{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:15px}
+section{min-width:0}h3{font-size:14px;margin:7px 0}iframe{width:1000px;height:690px;display:block;border:0;transform-origin:top left}
+.view{position:relative;overflow:hidden;background:#d7e7ff;box-shadow:0 1px 4px #28497766}
+section:fullscreen{background:#e8f1ff;padding:12px}small{display:block;margin:7px 0}h3 button{float:right;font-size:12px;margin-top:-5px}
+</style>
+<header><h1>Messenger Retro · Prueba del cliente de escritorio</h1><button id="retry">Repetir</button></header>
+<main>
+<h2 id="state" role="status">Preparando tres sesiones…</h2>
+<ol id="steps"></ol>
+<pre id="error" role="alert" class="failed"></pre>
+<div id="clients"></div>
+<small>Cliente web compilado de la app y servidor XMPP locales. Esta prueba no usa SMS ni comprueba funciones nativas de macOS. Al cerrar la pestaña terminan las tres sesiones.</small>
+</main>
+<script type="module">
+const $ = selector => document.querySelector(selector)
+$('#retry').onclick = () => location.reload()
+const run = Math.random().toString(36).slice(2,7)
+const clients = []
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
+const elapsed = () => (performance.now()/1000).toFixed(1).replace('.',',') + ' s'
+const failures = []
+const require = (ok, explanation) => { if (!ok) throw Error(explanation) }
+const step = async (name, fn) => {
+  const li = document.createElement('li')
+  li.textContent = name + '…'
+  $('#steps').append(li)
+  try {
+    await fn()
+    li.className = 'passed'
+    li.textContent = '✓ ' + name + ' · ' + elapsed()
+  } catch (error) {
+    li.textContent = '✗ ' + name
+    li.className = 'failed'
+    throw error
+  }
+}
+async function until(label, test, ms=22000) {
+  const end = performance.now() + ms
+  do {
+    if (failures.length) throw Error(failures.join('\n'))
+    const result = test()
+    if (result) return result
+    await sleep(100)
+  } while (performance.now()<end)
+  throw Error('Se agotó el tiempo esperando ' + label + '.')
+}
+function openClient(label, room=false) {
+  const card = document.createElement('section')
+  card.innerHTML = '<h3><button>Ampliar</button><span></span></h3><div class="view"><iframe src="/index.html"></iframe></div><small></small>'
+  const name = label + ' ' + run
+  const frame = card.querySelector('iframe')
+  frame.title = name
+  card.querySelector('span').textContent = name + (room?' · Compartida':' · Visitante')
+  const view = card.querySelector('.view')
+  const resize = new ResizeObserver(() => {
+    const scale = Math.min(view.clientWidth/1000,document.fullscreenElement ? (innerHeight-105)/690 : 1)
+    frame.style.transform = 'scale(' + scale + ')'
+    view.style.height = Math.ceil(690*scale) + 'px'
+  })
+  resize.observe(view)
+  card.querySelector('button').onclick = async () => document.fullscreenElement ? document.exitFullscreen() : card.requestFullscreen()
+  $('#clients').append(card)
+  const q = selector => frame.contentDocument?.querySelector(selector)
+  const all = selector => [...frame.contentDocument.querySelectorAll(selector)]
+  const status = () => q('.msn-network')?.textContent || q('.auth-note')?.textContent || q('.login h1')?.textContent || 'Cargando'
+  const requests = () => frame.contentWindow.performance.getEntriesByName(location.origin+'/http-bind').length
+  const contacts = () => all('.roster .friend').filter(el=>/^[a-f0-9]{32}@xp\.local\/xp$/.test(el.dataset.val))
+  const friend = peer => contacts().find(el => el.title.startsWith(peer.name+' <'))
+  const conversation = peer => all('.win.chat').find(w => w.dataset.id===friend(peer)?.dataset.val)
+  const client = {name,room,frame,q,all,status,requests,contacts,friend,conversation}
+  clients.push(client)
+  setInterval(()=>{card.querySelector('small').textContent=status()+' · '+requests()+' solicitudes BOSH'},500)
+  return client
+}
+async function login(c) {
+  const form = await until('el formulario de ' + c.name,() => c.q('form.login'))
+  const win = c.frame.contentWindow
+  win.addEventListener('error',e=>failures.push(c.name + ' · ' + e.message))
+  win.addEventListener('unhandledrejection',e=>failures.push(c.name + ' · ' + String(e.reason)))
+  const field = key => form.elements.namedItem(key)
+  field('mode').value = c.room ? 'shared' : 'guest'
+  field('mode').dispatchEvent(new win.Event('change',{bubbles:true}))
+  if (c.room) field('channel').value = crypto.randomUUID()
+  field('nickname').value = c.name
+  field('status').value = 'online'
+  form.requestSubmit()
+}
+function send(from,to,text) {
+  const target = from.friend(to)
+  require(target, 'No aparece ' + to.name + ' en la lista de ' + from.name)
+  target.click()
+  const chat = from.conversation(to)
+  const area = chat?.querySelector('textarea')
+  require(area && !area.disabled && !chat.classList.contains('minimized'),'No se pudo abrir el chat de ' + to.name)
+  area.value = text
+  area.dispatchEvent(new from.frame.contentWindow.Event('input',{bubbles:true}))
+  chat.querySelector('[data-act="send"]').click()
+  require(!area.value,'El mensaje quedó en el editor.')
+}
+function received(recipient, sender, text) {
+  const chat = recipient.conversation(sender)
+  return chat && [...chat.querySelectorAll('.log article')].some(a =>
+    a.querySelector('div')?.textContent.startsWith(sender.name + ' dice') && a.querySelector('p')?.textContent===text)
+}
+async function main(){
+  require(['localhost','127.0.0.1','[::1]'].includes(location.hostname),'Esta prueba solo debe ejecutarse en localhost.')
+  require(window.crypto?.subtle,'El cliente necesita Web Crypto.')
+  const [a,b,c] = [openClient('Luz'),openClient('Nico'),openClient('Sol',true)]
+  const hello = '¿Sale un café en Córdoba? ' + run
+  const reply = '¡Dale, nos vemos ahí! ' + run
+  $('#state').textContent='Probando con tres clientes…'
+  await step('Abrir tres clientes y completar el ingreso desde la interfaz',async()=>{
+    await Promise.all(clients.map(login))
+    await until('los tres perfiles',()=>clients.every(p=>p.q('.nick b')?.textContent===p.name))
+  })
+  await step('Conectar dos visitantes al canal global y una cuenta a la sesión compartida',async()=>{
+    await until('la presencia de ambos visitantes y la conexión de la sesión compartida',()=>
+      a.friend(b) && b.friend(a) && c.status().startsWith('Sesión compartida · Estás solo') &&
+      [a,b].every(p=>p.status().startsWith('Global · ')))
+    for (const p of [a,b]) require(p.contacts().length===p.all('.roster .friend').length,'Aparecen contactos de prueba junto a contactos reales.')
+  })
+  const baseline = c.requests()
+  await step('Entregar el primer mensaje de Luz a Nico sin abrirle la conversación en primer plano',async()=>{
+    send(a,b,hello)
+    await until('el mensaje en el historial de Nico',()=>received(b,a,hello))
+    require(b.conversation(a).classList.contains('minimized'),'El chat apareció en primer plano.')
+    require(b.q('#bar .chat-task.flashing'),'Falta el aviso en la barra de conversaciones.')
+  })
+  await step('Abrir la conversación de Nico y comprobar en Luz que llegó la respuesta',async()=>{
+    send(b,a,reply)
+    await until('la respuesta en el historial de Luz',()=>received(a,b,reply))
+    for (const [p,peer] of [[a,b],[b,a]]) require(p.conversation(peer).querySelector('.log [data-act="verification"]'),'El hilo no ofrece la comprobación de cifrado.')
+  })
+  await step('Verificar que Sol permanece conectada y aislada después de dos consultas adicionales',async()=>{
+    await until('dos consultas de la sesión compartida',()=>c.requests()>=baseline+2)
+    require(!c.contacts().length && c.status().startsWith('Sesión compartida · Estás solo'),'La sesión compartida ve contactos del canal global o perdió la conexión.')
+    for (const p of [a,b]) require(!p.friend(c),'Se filtró la presencia de Sol en el canal global.')
+    for (const text of [hello,reply]) require(!c.frame.contentDocument.body.textContent.includes(text),'El texto apareció en la sesión compartida.')
+    require(!c.q('.chat[data-id$="@xp.local/xp"]'),'Se abrió una conversación global en la sesión compartida.')
+  })
+  document.body.dataset.result='ok'
+  $('#state').textContent='5 de 5 pruebas aprobadas · ' + elapsed()
+}
+main().catch(error=>{
+  document.body.dataset.result='error'
+  $('#state').textContent='La prueba se interrumpió · ' + elapsed()
+  $('#error').textContent=error.message + '\n' + clients.map(p=>p.name + ' · ' + p.status() + ' · ' + p.requests()+' solicitudes BOSH').join('\n')
+})
+</script>
+</html>

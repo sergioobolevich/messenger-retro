@@ -1,0 +1,682 @@
+/* Menús de los accesos de juegos, incluidos en XP sin cargar el sitio remoto. */
+.win:is(.cs, .gta) > .client {
+  isolation: isolate;
+  position: relative;
+  background: #071719;
+}
+.cs-stage,
+.gta-screen {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  container-type: size;
+  color: #fff;
+  overflow: hidden;
+  font:
+    14px/1.3 Tahoma,
+    Retro,
+    sans-serif;
+}
+.win.game-immersive {
+  z-index: 2147483600 !important;
+}
+:is(.cs-stage, .gta-screen):is(.game-wide, :fullscreen) {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 12;
+  background: #061217;
+}
+.cs-stage a,
+.gta-screen a {
+  color: inherit;
+  text-decoration: none;
+}
+:is(.cs-stage, .gta-screen) :is(a, button) {
+  cursor: pointer;
+}
+.cs-home,
+.gta-intro,
+.cs-game,
+.vc-remote,
+.cs-overlay {
+  position: absolute;
+  inset: 0;
+}
+.cs-stage {
+  --cs16: url('./assets/apps/cs16.webp');
+  --cs13: url('./assets/apps/cs13.webp');
+}
+.cs-home {
+  --ratio: 1.78041543;
+  --cover: var(--cs16);
+  --gold: #fff7ab;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background: #000;
+}
+.cs-home[data-skin='13'] {
+  --ratio: 1.33333333;
+  --cover: var(--cs13);
+  --gold: #ffb35c;
+}
+.cs-art {
+  position: relative;
+  width: min(100cqw, 100cqh * var(--ratio));
+  aspect-ratio: var(--ratio);
+  background: var(--cover) center / 100% 100% no-repeat;
+}
+.cs-art > * {
+  display: block;
+  position: absolute;
+  color: var(--gold);
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.cs-art > :is(:hover, :focus-visible) {
+  backdrop-filter: brightness(1.38) saturate(1.45);
+  background: linear-gradient(90deg, #ffda6525, #ffda6500);
+  box-shadow: inset 2px 0 var(--gold);
+}
+.cs-art > :focus-visible {
+  outline: thin dotted var(--gold);
+  outline-offset: -1px;
+}
+.cs-art .cs-mini,
+.cs-art .cs-x {
+  top: 1.8%;
+  width: 3.1%;
+  height: 4.6%;
+}
+.cs-art .cs-mini {
+  left: 92.3%;
+}
+.cs-art .cs-x {
+  left: 95.4%;
+}
+.cs-home[data-skin='16'] :is(.cs-mini, .cs-x),
+.cs-touch {
+  display: none;
+}
+.cs-tools {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 9px 10px 18px 20px;
+}
+.cs-home[data-skin='13'] .cs-tools {
+  bottom: 0;
+  top: auto;
+  padding: 8px;
+}
+.cs-home .cs-size {
+  position: static;
+  padding: 4px 7px;
+  opacity: 0.58;
+  font-size: 12px;
+  transition: opacity 0.14s;
+}
+.cs-tools:hover .cs-size,
+.cs-tools .cs-size:focus-visible {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .cs-stage.game-wide .cs-tools:not(:hover):not(:focus-within) .cs-size {
+    opacity: 0;
+  }
+}
+.cs-previews {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.cs-previews button,
+.cs-console button {
+  padding: 5px;
+  border: 1px solid;
+  border-color: #8b9879 #182114 #182114 #8b9879;
+  color: #e4e5d2;
+}
+.cs-previews i {
+  display: block;
+  aspect-ratio: 16/9;
+  background: #000 var(--cs16) center/contain no-repeat;
+  margin-bottom: 6px;
+}
+.cs-previews [data-skin-choice='13'] i {
+  background-image: var(--cs13);
+}
+.cs-previews [aria-pressed='true'] {
+  background: #35422f;
+  border-color: #b4bd77;
+  color: #e2ed9b;
+}
+.cs-previews button:hover,
+.cs-console button:hover {
+  background: #68775a;
+  color: #fff;
+}
+.cs-options [data-cs='pickRoom'] {
+  margin-right: auto;
+}
+.cs-box footer {
+  flex-wrap: wrap;
+}
+.cs-console pre,
+.cs-console input[type='text'] {
+  background: #161817;
+  user-select: text;
+  border: 1px inset #77826e;
+  border-radius: 0;
+  color: #f2d5a8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 7px;
+  font:
+    14px/1.45 'Courier New',
+    monospace;
+}
+.cs-console pre {
+  height: min(40cqh, 270px);
+  overflow: auto;
+  margin: 0 0 6px;
+}
+.cs-console form {
+  display: flex;
+  gap: 5px;
+}
+.cs-console input {
+  flex: 1;
+}
+.cs-console button {
+  padding-inline: 14px;
+}
+@container (aspect-ratio < 1/1) {
+  .cs-home {
+    align-content: safe center;
+    overflow: auto;
+    row-gap: 10px;
+  }
+  .cs-touch {
+    width: min(92cqw, 420px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .cs-touch button {
+    min-height: 42px;
+    border: 1px solid #555c53;
+    background: linear-gradient(#2a302d, #161b19);
+    color: #f4f2dc;
+    font-size: 15px;
+  }
+  .cs-home[data-skin='13'] .cs-touch button {
+    font:
+      bold 15px 'Courier New',
+      monospace;
+    color: var(--gold);
+    background: linear-gradient(#36281f, #160f09);
+    border-color: #714a26;
+  }
+  .cs-touch button:last-child {
+    grid-column: span 2;
+  }
+  .cs-touch button:is(:hover, :focus-visible) {
+    box-shadow: inset 0 0 0 1px var(--gold);
+  }
+  .cs-home .cs-tools {
+    position: static;
+    padding: 0 0 8px;
+  }
+  .cs-home .cs-tools .cs-size {
+    opacity: 1;
+    padding: 7px 10px;
+  }
+}
+.gta-intro nav {
+  background: transparent;
+  height: auto;
+  color: inherit;
+  position: absolute;
+  left: 6.2%;
+  bottom: 17%;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  width: max-content;
+  font:
+    bold clamp(17px, min(2.15cqw, 3.5cqh), 38px) / 1.19 Tahoma,
+    Retro,
+    sans-serif;
+}
+.gta-intro nav > :is(button, a) {
+  background: transparent;
+  position: relative;
+  color: #ebeadb;
+  text-shadow: 1px 2px 3px #000;
+  padding: 0.24em 0;
+  text-align: left;
+}
+.gta-intro nav > *:last-child {
+  margin-top: 0.62em;
+}
+.cs-size {
+  position: absolute;
+  right: 2%;
+  top: 2.6%;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font:
+    normal 13px Tahoma,
+    Retro,
+    sans-serif;
+  padding: 6px 10px;
+  border: 1px solid #d1d3c263;
+  box-shadow: 1px 1px 0 #0005;
+  background: #101a1ac4;
+  color: #f2f1e6;
+}
+.cs-size:hover {
+  background: #1a2829;
+  color: white;
+}
+.cs-size i {
+  display: block;
+  width: 14px;
+  height: 11px;
+  border: 1px solid currentColor;
+  box-shadow: inset 0 2px currentColor;
+}
+.cs-overlay {
+  display: grid;
+  place-items: center;
+  background: #02070470;
+  padding: 8px;
+  overflow: auto;
+}
+.cs-box {
+  width: min(570px, 100%);
+  min-width: 0;
+  box-sizing: border-box;
+  box-shadow: 3px 4px 8px #0009;
+  color: #e8e9dd;
+  background: #4c5945;
+  border: 1px solid;
+  border-color: #919e85 #171f16 #171f16 #919e85;
+  padding: 5px 10px 10px;
+  font:
+    13px/1.36 Tahoma,
+    Retro,
+    sans-serif;
+}
+.cs-box header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 -4px 9px -1px;
+}
+.cs-box header b {
+  font-weight: normal;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.cs-box header b:before {
+  display: inline-block;
+  content: '';
+  width: 11px;
+  height: 11px;
+  background: linear-gradient(135deg, #bbc48b 20%, #7a8745 21% 63%, #414a2b 64%);
+  border: 1px solid #222a18;
+}
+.cs-box header button,
+.cs-box footer :is(a, button),
+.cs-tab {
+  border: 1px solid;
+  border-color: #919e85 #22301e #22301e #919e85;
+  background: #4c5945;
+}
+.cs-box header button {
+  font:
+    17px/15px Tahoma,
+    Retro;
+  width: 18px;
+  height: 18px;
+  padding-bottom: 3px;
+}
+.cs-box footer :is(a, button) {
+  padding: 4px 10px;
+  text-align: left;
+  min-width: 84px;
+  text-decoration: none;
+}
+.cs-box footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  padding-top: 12px;
+}
+.cs-box footer :is(a, button):first-child,
+.cs-box legend,
+.cs-tab {
+  color: #dce791;
+}
+.cs-box footer :is(a, button):is(:hover, :focus-visible),
+.cs-box header button:hover {
+  background: #606d56;
+  color: #fff;
+}
+.cs-box :is(a, button):focus-visible,
+.cs-size:focus-visible,
+.cs-game header :focus-visible,
+.vc-remote header :focus-visible {
+  outline: 1px dotted #fff;
+  outline-offset: -3px;
+}
+.cs-box :is(button, a):active {
+  border-color: #1d2414 #909e85 #909e85 #1d2414;
+}
+.cs-tab {
+  display: block;
+  position: relative;
+  width: max-content;
+  min-width: 82px;
+  padding: 4px 11px;
+  left: 4px;
+  bottom: -1px;
+  border-bottom-color: #4c5945;
+}
+.cs-list,
+.cs-box fieldset {
+  min-width: 0;
+  border: 1px solid;
+  border-color: #919e85 #273021 #273021 #919e85;
+  padding: 9px;
+}
+.cs-list {
+  background: #374230;
+  border-color: #20291a #849276 #849276 #20291a;
+  padding: 1px;
+  box-shadow:
+    0 0 0 4px #4c5945,
+    0 -5px 0 -4px #929e8b;
+  margin-top: 5px;
+}
+.cs-columns,
+.cs-list button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16% 31%;
+  color: #fff;
+  text-align: left;
+  font: inherit;
+}
+.cs-list span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 4px 6px;
+}
+.cs-columns span {
+  background: #4c5945;
+  border: 1px solid;
+  border-color: #839277 #303c2c #303c2c #839277;
+  color: #eaeade;
+}
+.cs-list button:hover {
+  background: #576450;
+}
+.cs-list button[aria-pressed='true'] {
+  background: #968240;
+}
+.cs-box p {
+  color: #d6ddc9;
+  padding: 9px 0 2px;
+  font-size: 12px;
+}
+.cs-box legend {
+  padding-inline: 5px;
+}
+.cs-box label {
+  display: block;
+  cursor: pointer;
+  margin-top: 9px;
+}
+.cs-box input {
+  accent-color: #dcca81;
+}
+.cs-box fieldset {
+  margin-top: 10px;
+  padding: 6px 12px 12px;
+}
+.cs-game,
+.vc-remote {
+  display: flex;
+  flex-direction: column;
+  background: #080c10;
+}
+.cs-game header,
+.vc-remote header {
+  background: #34402e;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  flex: none;
+  padding: 2px 4px;
+  color: #fff;
+  font:
+    12px/1.3 Tahoma,
+    Retro,
+    sans-serif;
+}
+:is(.cs-game, .vc-remote) header :is(a, button) {
+  white-space: nowrap;
+  padding: 6px 10px;
+  text-shadow: 0 1px 2px #0008;
+}
+:is(.cs-game, .vc-remote) header :is(a, button):hover {
+  background: #fff2;
+}
+:is(.cs-game, .vc-remote) header strong {
+  white-space: nowrap;
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  font-weight: 400;
+  color: #ced8be;
+}
+:is(.cs-game, .vc-remote) header a {
+  margin-left: auto;
+}
+.cs-view,
+.vc-display {
+  flex: 1;
+  min-height: 0;
+}
+.cs-view iframe,
+.vc-display iframe {
+  height: 100%;
+  width: 100%;
+  border: 0;
+  display: block;
+}
+.vc-remote header {
+  background: #1b1230;
+  color: #85fbf8;
+}
+.vc-remote header button:first-child {
+  color: #ff92db;
+}
+.gta-screen.game-wide .vc-remote header {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  opacity: 0.8;
+  transition: opacity 0.18s;
+  background: #160b28ed;
+  z-index: 4;
+}
+.gta-screen.game-wide .vc-remote header:is(:hover, :focus-within) {
+  opacity: 1;
+}
+.gta-intro {
+  background:
+    linear-gradient(90deg, #12082966, transparent 65%),
+    url('./assets/apps/marina.png') center 55% / cover;
+}
+.vc-name {
+  position: absolute;
+  left: 6%;
+  top: 17%;
+  font:
+    italic 900 clamp(43px, min(9cqw, 14cqh), 179px) / 1 'Trebuchet MS',
+    Arial,
+    sans-serif;
+  letter-spacing: -0.08em;
+  transform: rotate(-6deg);
+  color: #ffe7ef;
+  text-shadow:
+    0 3px 0 #f12c9b,
+    0 0 18px #fc369e,
+    3px 6px 0 #421348;
+}
+.vc-name span {
+  display: block;
+  text-align: right;
+  letter-spacing: 0.32em;
+  font:
+    bold 0.28em/1.8 Tahoma,
+    Retro,
+    sans-serif;
+  color: #68fffc;
+  text-shadow:
+    0 1px 1px #120432,
+    0 0 12px #00dfff;
+}
+.gta-intro nav {
+  bottom: 25%;
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+  font-size: clamp(19px, min(2.65cqw, 4.2cqh), 47px);
+}
+.gta-intro nav :is(a, button):is(:hover, :focus-visible),
+.gta-intro nav:not(:hover) a:focus {
+  color: #70fff4;
+  outline: 0;
+  text-shadow:
+    0 0 8px #3cf2ff99,
+    1px 2px 2px #080529;
+}
+.gta-intro nav :is(a, button):is(:hover, :focus-visible):before,
+.gta-intro nav:not(:hover) a:focus:before {
+  content: '';
+  position: absolute;
+  left: -0.8em;
+  top: 0.55em;
+  border: solid transparent;
+  border-left-color: #ff62c6;
+  border-width: 0.3em 0 0.3em 0.45em;
+}
+.vc-help {
+  position: absolute;
+  left: 6.2%;
+  bottom: 6%;
+  font:
+    clamp(12px, 1.35cqw, 18px) / 1.45 Tahoma,
+    Retro,
+    sans-serif;
+  color: #ffe5f9;
+  text-shadow: 1px 1px 3px #1c0933;
+  max-width: min(84%, 34em);
+  padding-left: 10px;
+  border-left: 2px solid #f246ad;
+}
+@container (max-width:570px) {
+  .cs-box {
+    font-size: 12px;
+  }
+  .cs-box footer :is(a, button) {
+    min-width: auto;
+    padding: 6px 9px;
+  }
+  .cs-list button,
+  .cs-columns {
+    grid-template-columns: 1fr 37%;
+  }
+  .cs-list span:nth-child(2) {
+    display: none;
+  }
+  .cs-list span {
+    padding: 6px 4px;
+  }
+  :is(.cs-game, .vc-remote) header :is(a, button) {
+    font-size: 11px;
+    padding: 5px 4px;
+  }
+  .cs-game header strong {
+    display: none;
+  }
+  .cs-size {
+    font-size: 11px;
+  }
+  .gta-screen.game-wide .vc-remote header {
+    opacity: 0.9;
+  }
+}
+@container (aspect-ratio < 1/1) {
+  .gta-intro:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, #041110b0, transparent 100%), linear-gradient(0deg, #020806de, transparent 63%);
+  }
+  .gta-intro nav {
+    font-size: min(5.15cqw, 4cqh);
+    bottom: 20%;
+  }
+  .gta-intro nav > * {
+    padding: 0.41em 0;
+  }
+  .gta-intro {
+    background-position: 67% center;
+  }
+  .vc-name {
+    font-size: min(16cqw, 11cqh);
+  }
+  .vc-help {
+    font-size: 12px;
+  }
+}
+@container (max-height:425px) {
+  .vc-name {
+    top: 10%;
+  }
+  .gta-intro nav {
+    font-size: 16px;
+  }
+  .gta-intro nav > * {
+    padding: 0.16em 0;
+  }
+  .gta-intro nav > *:last-child {
+    margin-top: 0.15em;
+  }
+  .cs-box {
+    font-size: 12px;
+  }
+  .cs-list span {
+    padding-block: 2px;
+  }
+  .cs-tab {
+    display: none;
+  }
+  .vc-help {
+    font-size: 11px;
+    bottom: 4%;
+    max-width: min(94%, 39em);
+  }
+}

@@ -1,0 +1,123 @@
+body {--sidebar:336px; background:#d8e8ff}
+body #desk {position:fixed; inset:0;background:linear-gradient(#b7d1f8,#eef6ff)}
+body.shelf #desk{bottom:31px}
+body #desk .win:not(.minimized):is(.chat,.main){display:flex;height:100%!important;top:0!important;border-radius:0;box-shadow:none}
+body #desk .win.main{left:0!important;width:100%!important}
+body.wide #desk .win.main{width:var(--sidebar)!important}
+body #desk .win.chat{left:var(--sidebar)!important;width:calc(100% - var(--sidebar))!important}
+#desk .win>.caption{-webkit-app-region:drag;cursor:default}
+#desk .win>.caption button{-webkit-app-region:no-drag}
+#desk .main>.caption{padding-left:81px}
+#desk .win>.grip{display:none}
+#desk .main .login{padding:clamp(9px,4vh,38px) 10px 15px;gap:10px}
+#desk .main .login-art{height:clamp(72px,15vh,130px);min-height:65px}
+#desk .main .login-art img{width:79px}
+#desk .main .login label,#desk .main .login h1{width:232px}
+#desk .login select[name=mode]{display:block;margin-top:3px;width:100%;height:24px}
+#desk .login label>input{height:24px}
+#desk .auth-note{max-width:237px;min-height:34px;overflow-wrap:anywhere}
+#desk .login .xp{min-height:24px}
+#desk .login:has([name=phone]:not(:disabled)):has(label:not([hidden])>[name=code]){gap:6px;padding-top:5px}
+#desk .login:has(label:not([hidden])>[name=code]) .login-art{height:60px}
+#desk .login:has(label:not([hidden])>[name=code]) .login-art img{width:54px}
+#bar{display:none}
+body.shelf #bar{height:31px;display:flex;padding:3px;gap:3px;overflow-x:auto;scrollbar-width:none;background:linear-gradient(#e5f1ff,#a3c3ee);border-top:1px solid #749bca}
+#bar button.chat-task{background:linear-gradient(#fff,#d6e7ff);color:#173976;border:1px solid #7397c8;text-shadow:none;padding:2px 8px;min-width:76px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;border-radius:3px}
+#bar button.chat-task img{width:16px;margin-right:5px}
+#bar button.current{box-shadow:inset 1px 1px 3px #4460a6;background:#c5d9f8}
+#bar button.flashing{background:linear-gradient(#ffdd8e,#ffab4a);color:#402600}
+#bar button:hover{border-color:#1458ab}
+#desk #channel-tip{max-width:calc(100% - 20px);right:10px;bottom:12px}
+@media(max-height:605px){#desk .main .login{padding-top:7px;gap:7px}#desk .main .login-art{height:65px}}
+@media(prefers-reduced-motion:no-preference){#bar button.flashing{animation:pending-chat 950ms steps(2,end) 8 alternate}}
+@keyframes pending-chat{to{background:#ffe4a2}}
+#desk .main.news-open .msn-news{width:42%}
+#desk .main.news-open .msn-news .news-person{flex-wrap:wrap}
+#desk .main.news-open .msn-news .news-person>span{overflow:hidden;text-overflow:ellipsis}
+#desk .win.chat .caption>.close{display:block}
+#desk .win.chat .caption>.min{display:block}
+/* A desktop document contains a single conversation and its own menu/tool panels. */
+body.chat-host #desk .win.chat{left:0!important;right:0!important;width:100%!important;height:100%!important}
+body.chat-host #desk .win.chat>.caption{padding-left:81px}
+body.chat-host #desk .win.chat.msn-frameless>.caption{display:flex!important}
+body.chat-host #desk .win.chat.msn-frameless>.caption :is(img,strong){visibility:hidden}
+html:not([data-platform=win]) body.chat-host #desk .win.chat>.caption>button{display:none!important}
+html[data-platform=win] body #desk .win:is(.main,.chat)>.caption{padding-left:5px}
+html[data-platform=win] body #desk .win:is(.main,.chat)>.caption>button{display:grid!important;app-region:no-drag;-webkit-app-region:no-drag}
+html[data-platform=win] .win:is(.main,.chat)>.caption>button{user-select:none}
+html[data-platform=mac] #desk .win:is(.main,.chat)>.caption{min-height:27px}
+html[data-platform=mac] .win:is(.main,.chat).maximized>.caption{min-height:27px}
+#desk .main .brand .news-toggle{display:block!important;margin-left:3px;cursor:pointer}
+#desk .main .brand .news-toggle:hover{border-color:#71a3d2;background:linear-gradient(#fff,#d1e8fa)}
+#desk .win.main.news-open:not(.maximized){width:100%!important}
+#desk .main.news-open .msn-news{display:block;flex:none;width:46%;overflow:auto;background:white;border-right:1px solid #cedbe5}
+#desk .main.news-open .msn-news h3{font:19px 'Segoe UI',Arial,sans-serif;color:#4076a0;padding:10px}
+#desk .main.news-open .news-person{display:flex;width:100%;align-items:flex-start;text-align:left;gap:8px;padding:9px 6px;border-top:1px solid #e7eef4;overflow-wrap:anywhere}
+#desk .main.news-open .news-person>span{flex:1;min-width:80px}
+#desk .main.news-open .news-person:hover{background:#eaf5fc}
+#desk .main.news-open .news-person img.portrait{width:39px;height:39px;border:2px solid #96ca4a;border-radius:5px}
+#desk .news-person small{display:block;color:#647785;margin:2px 0 5px}
+#desk .news-person b{color:#205b89}
+@media(max-width:519px){
+  #desk .main.news-open .roster {flex-wrap:wrap}
+  #desk .main.news-open .msn-news{width:100%;height:36%;border-bottom:1px solid #cbdae5}
+  #desk .main.news-open .roster>.list{height:62%}
+  #desk .main.news-open .roster>aside{height:62%}
+}
+body #desk nav,body #desk nav *,#popup,#popup *,dialog,dialog *{-webkit-app-region:no-drag;app-region:no-drag}
+body #desk .win>header.caption{app-region:drag}
+body #desk nav button[aria-expanded=true]{color:white;background:#316ac5}
+@media(max-width:719px){
+  body.chat-host .chat{font-size:11px}
+  body.chat-host .chat nav{height:21px}
+  body.chat-host .chat .format{height:22px}
+  body.chat-host .chat .format button{height:21px}
+  body.chat-host .chat .tabs{height:18px}
+}
+
+/* Retain mouse-sized rows in desktop windows even when the viewport is narrow. */
+@media(max-width:719px){
+  #desk .main .list .friend:not(:has(.live-contact-photo)),#desk .main .list .group{height:23px}
+  #desk .main .list .friend:not(:has(.live-contact-photo)) span{font-size:12px}
+  #desk .main nav{height:21px;font-size:11px}
+}
+.live-preview{position:absolute;z-index:900000;width:244px;max-width:94%;background:linear-gradient(#e4f4ff,#fff 64px,#fff);padding:5px 4px 4px;border:1px solid #80adc8;box-shadow:1px 3px 7px #1c3f613d;border-radius:4px;color:#264864;font:12px 'Segoe UI',Tahoma,Retro,sans-serif}
+.live-preview section{display:flex;align-items:flex-start;gap:10px;padding:6px 6px 10px;margin-bottom:3px;border-bottom:1px solid #d5e6f1}
+.live-preview .portrait{width:54px;height:54px;object-fit:cover;flex:none;border:2px solid #a2cc50;border-radius:5px;background:white;box-shadow:0 1px 1px #5873434f}
+.live-preview section>div{min-width:0;overflow-wrap:anywhere}
+.live-preview b{font-size:14px}
+.live-preview small{display:block;color:#658197;font-size:11px;margin-top:2px}
+.live-preview p{margin:4px 0 0;color:#505968;max-height:46px;overflow:hidden}
+.live-preview button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;padding:4px;border:1px solid transparent}
+.live-preview button img{width:16px;height:16px;object-fit:contain}
+.live-preview button:hover,.live-preview button:focus-visible{background:linear-gradient(#f2faff,#dceffa);border-color:#bdddee;border-radius:2px}
+.msn-options .pref-page .pref-clips p{margin:4px 0 0;color:#405778;font-size:11px}
+
+/* Conversaciones de Live 2011 y 2012 */
+.msn-tabs .tab-pair{display:flex;align-items:center;flex:0 0 auto;border:1px solid #abc4d4;border-bottom:0;border-radius:4px 4px 0 0;background:linear-gradient(#f6fcff,#d4e3ee);padding:0 3px 0 0}
+.msn-tabs .tab-pair:hover{background:#edf8ff}
+.msn-tabs .tab-pair.selected{background:white}
+.msn-tabs .tab-pair.waiting{background:linear-gradient(#fff7c5,#ffcf62)}
+.msn-tabs .tab-pair .msn-tab{border:0;min-width:52px;padding:1px 7px;background:transparent}
+.msn-tabs .msn-tab-close{display:grid;place-content:center;font:bold 15px/1 Arial;color:#527896;border:1px solid transparent;border-radius:3px;width:16px;height:16px}
+.msn-tabs .msn-tab-close:hover{background:linear-gradient(#ff9b7d,#d03114);color:white;border-color:#b84028}
+.msn-tabs .msn-tab-close:active{background:#a02e17}
+.msn-tabs button:focus-visible{outline:1px dotted #3e5b73;outline-offset:-2px}
+.msn-options .pref-tabs button,.msn-options .pref-tabs button[aria-selected=true]{font:11px Tahoma,Arial,sans-serif;padding-inline:6px;white-space:nowrap}
+.msn-options .pref-idle select{width:auto;margin:6px 0}
+.msn-options .pref-idle select:disabled{background:#ece9d8;color:#7d7b72}
+.msn-options .pref-idle p{font:11px/1.36 Tahoma,Arial,sans-serif;margin:7px 0 3px;color:#3b527a}
+@media(max-width:360px){.msn-options .pref-tabs button,.msn-options .pref-tabs button[aria-selected=true]{padding-inline:3px}}
+/* Desplegables de Opciones con el botón integrado en el borde del campo. */
+.msn-options .pref-page select:not([size]){
+  padding:2px 24px 2px 4px;min-height:22px;
+  background-image:linear-gradient(45deg,transparent 45%,#315691 46% 70%,transparent 71%),linear-gradient(-45deg,transparent 45%,#315691 46% 70%,transparent 71%),linear-gradient(135deg,#e5efff,#bad2fa 60%,#88abeb);
+  background-size:5px 6px,5px 6px,17px calc(100% - 2px);
+  background-position:right 9px center,right 5px center,right 1px center;
+  background-repeat:no-repeat;
+}
+.msn-options .pref-page select:disabled{opacity:.7}
+.msn-options .pref-idle label{line-height:1.45}
+.win.chat .statusline button[data-act=latest]{font-size:11px;text-align:left;color:#093b9f;text-decoration:underline}
+.win.chat .who button[data-act=getPortrait]{flex:none;width:auto;min-width:49px;padding:1px 3px;color:#064a9f;text-decoration:underline;white-space:nowrap;font:11px Tahoma,Arial,sans-serif}
+.win.chat .who small{white-space:nowrap;color:#23426a}

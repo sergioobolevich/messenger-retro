@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Messenger · Prueba de dos sesiones</title>
+<style>
+  body{margin:18px auto;padding:0 16px;max-width:1350px;color:#17324e;background:#eef4fa;font:15px/1.45 system-ui,sans-serif}
+  h1{margin:0 0 .35em;font-size:21px}
+  p{margin:0 0 12px}
+  header{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+  button{font:inherit;cursor:pointer;padding:6px 16px}
+  button:disabled{cursor:progress}
+  output{font-weight:bold}
+  [data-state="ok"]{color:#165c33}
+  [data-state="error"]{color:#a61e12}
+  ol{padding-left:1.5em;margin:12px 0}
+  main:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  section{min-width:0}
+  h2{font-size:14px;margin:0 0 4px}
+  .screen{overflow:hidden;background:#d8e4ef;aspect-ratio:1024/750;box-shadow:0 0 0 1px #a7c0d6}
+  iframe{border:0;display:block;transform-origin:0 0}
+  @media(max-width:680px){main{grid-template-columns:1fr}}
+</style>
+<h1>MSN Messenger · Dos visitantes en Windows XP</h1>
+<p>Esta prueba usa el servicio local de chat. Cerrá otras sesiones del mismo servidor antes de empezar.</p>
+<header>
+  <button id="run" type="button">Probar dos sesiones</button>
+  <output id="result" role="status" aria-live="polite">Listo para probar</output>
+</header>
+<ol id="checks" aria-label="Pasos de la prueba" aria-live="polite"></ol>
+<main hidden>
+  <section><h2>Sesión A</h2><div class="screen"><iframe title="Windows XP de A" width="1024" height="750"></iframe></div></section>
+  <section><h2>Sesión B</h2><div class="screen"><iframe title="Windows XP de B" width="1024" height="750"></iframe></div></section>
+</main>
+<script>
+  'use strict'
+  const run = document.querySelector('#run')
+  const result = document.querySelector('#result')
+  const checks = document.querySelector('#checks')
+  const screens = document.querySelector('main')
+  const [a,b] = screens.querySelectorAll('iframe')
+  const service = new URL('/http-bind', location.href).href
+  const connected = f => f.contentWindow.performance.getEntriesByName(service).some(e => e.initiatorType === 'fetch')
+  const find = (f,s) => f.contentDocument.querySelector(s)
+  const all = (f,s) => [...f.contentDocument.querySelectorAll(s)]
+  const text = (f,s) => find(f,s)?.textContent.trim() || ''
+  const people = f => all(f,'.main .roster .friend')
+  const network = f => text(f,'.msn-network')
+  const solo = f => network(f).includes('Estás solo') && people(f).length > 0 &&
+    people(f).every(row => row.dataset.val.endsWith('@example.test'))
+  const peer = (f,name) => {
+    const rows = people(f)
+    return network(f).includes('1 persona') && rows.length === 1 &&
+      /^[a-f0-9]{32}@xp\.local\/xp$/.test(rows[0].dataset.val) &&
+      rows[0].title.startsWith(name + ' <') && rows[0].dataset.val
+  }
+  const assert = (ok,reason) => { if (!ok) throw new Error(reason) }
+  function click(f,s) {
+    const control = find(f,s)
+    assert(control && !control.disabled, 'Control no disponible ' + s)
+    control.click()
+  }
+  function write(f,s,value) {
+    const input = find(f,s)
+    assert(input && !input.readOnly && !input.disabled, 'Campo no editable ' + s)
+    input.value = value
+    input.dispatchEvent(new f.contentWindow.Event('input', {bubbles:true}))
+  }
+  function resize() {
+    for (const f of [a,b]) f.style.transform = 'scale(' + (f.parentElement.clientWidth / f.width) + ')'
+  }
+  window.addEventListener('resize', resize)
+  async function step(label, action) {
+    const item = document.createElement('li')
+    item.textContent = label + '…'
+    checks.append(item)
+    result.textContent = 'En curso · Paso ' + checks.childElementCount
+    const end = performance.now() + 12000
+    async function until(condition,reason) {
+      while (!condition()) {
+        if (performance.now() >= end) throw new Error(reason)
+        await new Promise(resolve => setTimeout(resolve,75))
+      }
+    }
+    try {
+      await action(until)
+      item.dataset.state = 'ok'
+      item.textContent = '✓ ' + label
+    } catch (error) {
+      item.dataset.state = 'error'
+      item.textContent = '✗ ' + label + ' · ' + error.message
+      throw error
+    }
+  }
+  async function enter(f,until) {
+    f.src = '/index.html?view=main'
+    await until(() => find(f,'#welcome [data-welcome=guest]'), 'Falta la bienvenida de XP')
+    assert(find(f,'meta[name=xp-live]'), 'Esta versión de XP no tiene habilitado el chat en vivo')
+    assert(!find(f,'#welcome [name=nickname], #welcome [data-welcome=register]'), 'XP aún pide un apodo u ofrece registrarse')
+    click(f,'[data-welcome=guest]')
+    await until(() => find(f,'form.login input[name=nickname]'), 'No apareció el inicio de MSN')
+    const assigned = find(f,'form.login input[name=nickname]').value.trim()
+    assert(assigned, 'MSN no recibió el apodo automático de visitante')
+    assert(find(f,'#tray .net-offline') && !people(f).length, 'MSN se conectó antes de iniciar sesión')
+    return assigned
+  }
+  async function login(f,name,until) {
+    write(f,'form.login input[name=nickname]',name)
+    click(f,'form.login [type=submit]')
+    click(f,'.dialup input[value=fast]')
+    click(f,'.dialup [data-net=connect]')
+    await until(() => text(f,'.main .nick b') === name && find(f,'#tray .net-online'),
+      'MSN no inició sesión con el apodo elegido')
+  }
+  function send(f,body) {
+    write(f,'.chat textarea',body)
+    click(f,'.chat [data-act=send]')
+  }
+  function received(f,from,body) {
+    return all(f,'.chat .log article').filter(row =>
+      row.querySelector('div').textContent === from + ' dice:' && row.querySelector('p').textContent === body
+    ).length === 1
+  }
+  function leave(f) {
+    f.contentWindow.location.replace('about:blank')
+  }
+  async function execute() {
+    run.disabled = true
+    checks.replaceChildren()
+    screens.hidden = false
+    resize()
+    result.dataset.state = 'running'
+    const session = crypto.getRandomValues(new Uint16Array(1))[0].toString(16).padStart(4,'0')
+    const ana = 'Ana ' + session, sol = 'Sol ' + session, nuevo = 'Sol de Córdoba ' + session
+    const msg = 'Hola desde XP ' + session, reply = 'Te leo en Córdoba ' + session
+    let idA, idB, demos
+    const prefs = new Map()
+    try {
+      for (const key of ['msn-retro-v1:signed','msn-retro-v1:profile']) prefs.set(key,localStorage.getItem(key))
+      await step('A entra como Visitante y elige su apodo en MSN', async until => {
+        await enter(a,until)
+        await login(a,ana,until)
+      })
+      await step('A está solo y ve únicamente contactos de prueba', async until => {
+        await until(() => solo(a) && connected(a), 'Falta el estado de usuario único o la conexión a /http-bind')
+        demos = people(a).map(row => row.dataset.val).sort().join(',')
+      })
+      await step('A detecta a B en XP antes de que B inicie MSN', async until => {
+        const assignedB = await enter(b,until)
+        await until(() => peer(a,assignedB) && connected(b), 'No apareció B con su apodo automático')
+        idB = peer(a,assignedB)
+        assert(find(b,'form.login [type=submit]') && find(b,'#tray .net-offline'), 'B ya inició MSN')
+      })
+      const early = 'Antes del login · ' + session
+      await step('B recibe un aviso en el escritorio antes de abrir MSN', async until => {
+        click(a,'.main .roster .friend')
+        send(a,early)
+        await until(() => text(b,'#toast').includes('Te escribió por Messenger'), 'No llegó el aviso previo al acceso a MSN')
+        assert(!find(b,'.chat textarea') && !!find(b,'form.login'),'Abrió un chat antes de entrar')
+      })
+      await step('Ambos ven solo al otro visitante y conservan identidades distintas', async until => {
+        await login(b,sol,until)
+        await until(() => peer(b,ana) && peer(a,sol) === idB, 'No coinciden las listas de contactos')
+        await until(()=>received(b,ana,early),'No llegó el mensaje en espera al entrar a MSN')
+        idA = peer(b,ana)
+        assert(idA !== idB && text(a,'.main .nick b') === ana, 'Se mezclaron las dos sesiones')
+      })
+      await step('B recibe el mensaje enviado por A', async until => {
+        click(a,'.main .roster .friend')
+        send(a,msg)
+        await until(() => received(b,ana,msg), 'No llegó el mensaje de A')
+        assert(find(b,'.chat').dataset.id === idA, 'Se abrió el chat de otra persona')
+      })
+      await step('A recibe la respuesta de B', async until => {
+        send(b,reply)
+        await until(() => received(a,sol,reply), 'No llegó la respuesta de B')
+      })
+      await step('B recibe el zumbido de A', async until => {
+        click(a,'.chat [data-act=nudge]')
+        await until(() => all(b,'.chat .log .sys').some(item =>
+          item.textContent.includes(ana + ' te ha enviado un zumbido.')), 'B no recibió el zumbido')
+      })
+      await step('El nuevo apodo de B llega a la lista y al chat de A', async until => {
+        click(b,'.main .profile [data-act=profile]')
+        write(b,'dialog[open] input[name=name]',nuevo)
+        click(b,'dialog[open] [type=submit]')
+        await until(() => peer(a,nuevo) === idB && text(a,'.chat .who').includes(nuevo),
+          'El apodo no se actualizó en la conversación existente')
+        assert(peer(b,ana) === idA && received(b,ana,msg), 'Se perdió la conversación al cambiar el nombre')
+      })
+      await step('B sale de XP y A recupera sus contactos de prueba', async until => {
+        leave(b)
+        await until(() => b.contentWindow.location.href === 'about:blank' && solo(a) &&
+          find(a,'.chat textarea')?.disabled, 'A no volvió al modo de usuario único tras la salida de B')
+        assert(demos === people(a).map(row => row.dataset.val).sort().join(','), 'Cambió la lista de prueba')
+      })
+      result.dataset.state = 'ok'
+      result.textContent = checks.childElementCount + '/' + checks.childElementCount + ' aprobadas · 0 fallas'
+    } catch (error) {
+      result.dataset.state = 'error'
+      const status = [network(a),network(b)].filter(Boolean).join(' · ')
+      result.textContent = ['Fallo',error.message,status].filter(Boolean).join(' · ')
+    } finally {
+      for (const f of [a,b]) if (f.contentWindow.location.href !== 'about:blank') leave(f)
+      for (const [key,value] of prefs) {
+        if (value === null) localStorage.removeItem(key)
+        else localStorage.setItem(key,value)
+      }
+      screens.hidden = true
+      run.disabled = false
+    }
+  }
+  run.onclick = execute
+</script>
+</html>

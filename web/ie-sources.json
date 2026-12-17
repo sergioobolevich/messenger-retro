@@ -1,0 +1,410 @@
+{
+  "back.png": {
+    "gitSha": "a88978edc0b473889c3d4d23d89d7d537b738156",
+    "height": 32,
+    "sha256": "61dad80dd52b14a52a23f29bbb67f1ca44c43a178fd5dbe3b4e9396d929c34ee",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/back.png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/back.png",
+    "width": 32
+  },
+  "bin.png": {
+    "gitSha": "3fe8f3a3dfef5ca870f534c98b080dfc530cf357",
+    "height": 32,
+    "sha256": "335c7b4f41d739d463a95292880d9eef279f18d3893fd0812d9d711b840958c4",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/360(32x32).png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/360(32x32).png",
+    "width": 32
+  },
+  "calculator.png": {
+    "gitSha": "9a1b09327a3a36a73a33035ebd64f54a4a5402e1",
+    "height": 32,
+    "sha256": "dbf3289520d52fdf77866ce549b1c3b57834a62072de134e91ded065f08b51d3",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/74(32x32).png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/74(32x32).png",
+    "width": 32
+  },
+  "computer.png": {
+    "gitSha": "bb97407af72eac3c7ef55b37185b7553f3ab2850",
+    "height": 32,
+    "sha256": "15b828aa31556d65579fdd443b86a3018990cee12300ca9656f3d0467e82481d",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/676(32x32).png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/676(32x32).png",
+    "width": 32
+  },
+  "connect.png": {
+    "gitSha": "ab5eb9a0f730d74c0705b40fe9675eb64674ace0",
+    "height": 32,
+    "sha256": "c61463e3a3a5416212bb1eab699c0f56d06771c44e3a9d5ad09da2dcec2aa9f5",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/309(32x32).png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/309(32x32).png",
+    "width": 32
+  },
+  "control-panel.png": {
+    "gitSha": "ff4b0280f61157243d91ee26c4cb2f9813a25880",
+    "height": 32,
+    "sha256": "b3e4a9af7eb86095791da456ccccd7fc7b5b6d5255e7219a6f9cadbaa35ce622",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/300(32x32).png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/300(32x32).png",
+    "width": 32
+  },
+  "documents.png": {
+    "gitSha": "e3728d83203210785eb106739d1fd1a3a25bdd7f",
+    "height": 32,
+    "sha256": "f3438c56070832f337e8365f87d1af58b235536610bbf15586da01d5733c3737",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/308(32x32).png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/308(32x32).png",
+    "width": 32
+  },
+  "dropdown.png": {
+    "gitSha": "2671a00ac2444dbf69be664082008e14c38e0f97",
+    "height": 18,
+    "sha256": "b8fe49e74e111c6544734453ce196b829bf9566c21c558fba40bc1a65481cd21",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/dropdown.png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/dropdown.png",
+    "width": 15
+  },
+  "earth.png": {
+    "gitSha": "8979690f5b4bf6d541901f906dbf1af5a14796be",
+    "height": 16,
+    "sha256": "21310dfc774c84e69fc98b8a364dd5f7cb783fc17cc1feb894ee0d2c1031ed8a",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/earth.png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/earth.png",
+    "width": 16
+  },
+  "edit.png": {
+    "gitSha": "8b1d93c6f85fa715200c3bab1e6ab038adef0975",
+    "height": 32,
+    "sha256": "f92ebb918efb6164b24f2b74fe412d9b5945f77f1ec869b9d9670a8a4507ed8b",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/edit.png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/edit.png",
+    "width": 32
+  },
+  "favorites.png": {
+    "gitSha": "0b55e77b5c54e9a85d501d3be66cc8c38c01c203",
+    "height": 32,
+    "sha256": "fca4f82102240390152b08eec5f1a5d7a7fc5dc814c78632bc0c351f3cd676ef",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/744(32x32).png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/744(32x32).png",
+    "width": 32
+  },
+  "folder.png": {
+    "gitSha": "fdc4eab7e2846b74f03b028a2f50798028ba005c",
+    "height": 32,
+    "sha256": "d9fc5ff7edd0b43b04df5bb96ccfa3b21c06ac6b8c099bdc667e25757d7c10f0",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/318(32x32).png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/318(32x32).png",
+    "width": 32
+  },
+  "forward.png": {
+    "gitSha": "585ec97f49349b4d491a78fccd1ae12adcb72f62",
+    "height": 32,
+    "sha256": "becf03ee6422cb3ed713df8e6b71f042aa462ed34c1743e548ace9619c3ed24e",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/forward.png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/forward.png",
+    "width": 32
+  },
+  "go.png": {
+    "gitSha": "635629b7ac393dacf4eec31d9d7ed4feb56a2b18",
+    "height": 14,
+    "sha256": "da75e1356a1c2cd4ba83bd770fadd77961242288edca5059e030b5eb7d552a77",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/290.png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/290.png",
+    "width": 14
+  },
+  "help.png": {
+    "gitSha": "8a2d632789d7bbc4b4223f2ac3466275223e3f0e",
+    "height": 32,
+    "sha256": "9de9027d81dd35a9b149bc796b6c94ef77cc6298d22c75a1559ee2f19a6c424e",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/747(32x32).png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/747(32x32).png",
+    "width": 32
+  },
+  "history.png": {
+    "gitSha": "a072e794fd0426b290d0b6213caeadc54e2d781e",
+    "height": 32,
+    "sha256": "9d2584473f6daa443f5d3cf354d1cba86d6f9cc5440b029a4a60c5898dbd5503",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/history.png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/history.png",
+    "width": 32
+  },
+  "home.png": {
+    "gitSha": "f9e2495ced9282debad3ab2f33b7a0cbd26899cb",
+    "height": 32,
+    "sha256": "77b651d0e48c7a2fee1235bb24a1680bc1ff3c297898b757e61eccfc54fc6f41",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/home.png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/home.png",
+    "width": 32
+  },
+  "ie-book.png": {
+    "gitSha": "ca10da19352e7e52118da03bf54ba6cdb9a60784",
+    "height": 16,
+    "sha256": "aa47e82ab15ede3f22c491d53565aadbdf1d433f1cb14298589d036c46a34832",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/ie-book.png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/ie-book.png",
+    "width": 16
+  },
+  "ie-paper.png": {
+    "gitSha": "89c64551590e024a76019cef2158ecc4aee65359",
+    "height": 16,
+    "sha256": "53d19586c138c0d6fd4d9010993c9bb920ba5dd416a19031ec68f9b9a464fa16",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/ie-paper.png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/ie-paper.png",
+    "width": 16
+  },
+  "ie-small.png": {
+    "gitSha": "b3067dfd9a93c254ed0b2469832deaa4180c4d4c",
+    "height": 16,
+    "sha256": "d16baa847c2ea05dbe2ad4119e291161e739567413d2c07cabec6c459dc72ca5",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/896(16x16).png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/896(16x16).png",
+    "width": 16
+  },
+  "ie.png": {
+    "gitSha": "ec1dc99af8ae0e7adde23fbe97a1204c35b37871",
+    "height": 32,
+    "sha256": "5f02b0236a17532884cba97a5af39c927a3cdfd5052365ca7a028a51714d9460",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/ie.png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/ie.png",
+    "width": 32
+  },
+  "links.png": {
+    "gitSha": "5ca7328b08e2edb541092d8bb786918b3b8de0f3",
+    "height": 5,
+    "sha256": "01e675b16c552fc9cd40ac16410a513600cd6d0c7c971d6fa553b5adffcee317",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/links.png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/links.png",
+    "width": 8
+  },
+  "logoff.png": {
+    "gitSha": "67c69f81e4e62e7dbb82112f013fae2293af48f4",
+    "height": 32,
+    "sha256": "81b6df6ac70ca2a9822e4c07af07dc842b4596da2f28803dd912566a0ec07c90",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/546(32x32).png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/546(32x32).png",
+    "width": 32
+  },
+  "mail.png": {
+    "gitSha": "ebff7850571cb88fbb23e486c37e596cac3b75b5",
+    "height": 32,
+    "sha256": "140011802815b070241fa78f089759b3ab1ab9f75692be064d63ab11039a90e5",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/mail.png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/mail.png",
+    "width": 32
+  },
+  "media-player.png": {
+    "gitSha": "e26326084ef43fcb55aabdbc93bd1d20a9aca3bb",
+    "height": 32,
+    "sha256": "f63f618e12c84344b151b920ab9904eaef5c1e7c1ce19279cd1e1daf5629f5b3",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/846(32x32).png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/846(32x32).png",
+    "width": 32
+  },
+  "music.png": {
+    "gitSha": "4d4ecc75a786ef990d7b25c49584df5e876c131c",
+    "height": 32,
+    "sha256": "93cf5067b975087f7f0826ac6d4eba3d0f98493789fce04656d692eec08d507a",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/550(32x32).png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/550(32x32).png",
+    "width": 32
+  },
+  "notepad.png": {
+    "gitSha": "7453a566e9d85b1c004de3c57e8fd8b09949a0ee",
+    "height": 32,
+    "sha256": "233239127b80c43e92ab6aee6b1c8199c8051e6567a3798f129aa23be44b17ad",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/327(32x32).png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/327(32x32).png",
+    "width": 32
+  },
+  "outlook.png": {
+    "gitSha": "2d67f9ef17e7d097fce999559bb6b156d19eb63c",
+    "height": 32,
+    "sha256": "e5a4d7fbab28634d650e0c82baf03565ac65b941df4e6be5ba7c20ae2e41ae2e",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/887(32x32).png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/887(32x32).png",
+    "width": 32
+  },
+  "paint.png": {
+    "gitSha": "c0126bae3b7616c7c82c1830cac21cb9b4191342",
+    "height": 32,
+    "sha256": "084d0fd0e422e5d4933c0548dee313283d7731738ab307398ca1bed5162c5907",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/680(32x32).png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/680(32x32).png",
+    "width": 32
+  },
+  "pictures.png": {
+    "gitSha": "fe22253d0edd2c2e685cfa8d885c5729c446cf15",
+    "height": 32,
+    "sha256": "f9ae1f444a8d7528b3399d8de9361c7f7ed950073c71f67fa9637cb5aefd2e32",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/307(32x32).png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/307(32x32).png",
+    "width": 32
+  },
+  "print.png": {
+    "gitSha": "b868af04ccb6c312b715d6c4b86fcb159d5a2bcd",
+    "height": 32,
+    "sha256": "e3bd996c0de76290c717b00f657ca14b654005660d3b5f35d2af5eee7f56c6d3",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/17(32x32).png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/17(32x32).png",
+    "width": 32
+  },
+  "recent.png": {
+    "gitSha": "e9251f404b8cdaa6f480e656d8c92c6b26f0bcf7",
+    "height": 32,
+    "sha256": "7f5e537004ef9f2835a22cbdea245547ad570a4e2e0e72a1cab41769ec9e7764",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/301(32x32).png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/301(32x32).png",
+    "width": 32
+  },
+  "refresh.png": {
+    "gitSha": "c1a4ecf1c033729f9412650efe59b6855281c122",
+    "height": 32,
+    "sha256": "e1f5ee28e69b4969f98fbc7047ab6bf74eaea172aaea90193a27733734dd55f5",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/refresh.png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/refresh.png",
+    "width": 32
+  },
+  "run.png": {
+    "gitSha": "1d1b1bb5fe612dca661acbf1e6cfa49c2e9187cf",
+    "height": 32,
+    "sha256": "b3e840f17063d73c71ffc1b2d23dcb1dc5062ea02b7eabfc425cc08f0b56fd64",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/743(32x32).png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/743(32x32).png",
+    "width": 32
+  },
+  "search.png": {
+    "gitSha": "4277c9c8dd79fa69b9656ff2994dac174ab03250",
+    "height": 32,
+    "sha256": "26af3f47ae86756a21999bfbaf15f8f5f0f9da67af2bc50cf27c3b72f04915f1",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/299(32x32).png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/299(32x32).png",
+    "width": 32
+  },
+  "shutdown.png": {
+    "gitSha": "8643fc2b3246fd28571936aea804851882994e73",
+    "height": 32,
+    "sha256": "db5dd6b856fe08cdf720aa1777285c3244a03619185b36c16a367de40957dd36",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/310(32x32).png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/310(32x32).png",
+    "width": 32
+  },
+  "start-arrow-hot.png": {
+    "gitSha": "c3d5cc8ae7214fadb20628099d0c5f05fd078afe",
+    "height": 24,
+    "sha256": "6398eada3a34bf5ec2f2e0075d506726f932e3c7a1108dc6cb295c86a72a5966",
+    "source": "https://github.com/aduncandev/web-xp/blob/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartPanelMoreProgArrowHot.png",
+    "url": "https://raw.githubusercontent.com/aduncandev/web-xp/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartPanelMoreProgArrowHot.png",
+    "width": 16
+  },
+  "start-arrow.png": {
+    "gitSha": "3af320c084a497b686adb2a812e472373316e565",
+    "height": 24,
+    "sha256": "93b19c4e86713fd506fdac565a938f0aeb190c451471bd26b3eb40f4d682affe",
+    "source": "https://github.com/aduncandev/web-xp/blob/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartPanelMoreProgArrow.png",
+    "url": "https://raw.githubusercontent.com/aduncandev/web-xp/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartPanelMoreProgArrow.png",
+    "width": 16
+  },
+  "start-bottom.png": {
+    "gitSha": "128449f6111aa36afdc6820091965bb05eaa5abc",
+    "height": 39,
+    "sha256": "21508202c46ac5bf0efdb1bea25c895cc30715d91972c42f4abf2764d2fd07b2",
+    "source": "https://github.com/aduncandev/web-xp/blob/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartPanelLogoffBackground.png",
+    "url": "https://raw.githubusercontent.com/aduncandev/web-xp/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartPanelLogoffBackground.png",
+    "width": 97
+  },
+  "start-left.png": {
+    "gitSha": "291b3c4d44e14bd49636936fbea04e886d5cb5b5",
+    "height": 4,
+    "sha256": "e429e33f89a925b3cf845c9e72de87ff61325f532893a0a2f13665d07aca908d",
+    "source": "https://github.com/aduncandev/web-xp/blob/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartPanelMFUBackground.png",
+    "url": "https://raw.githubusercontent.com/aduncandev/web-xp/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartPanelMFUBackground.png",
+    "width": 156
+  },
+  "start-logoff-hot.png": {
+    "gitSha": "78467f83e0391d77ae2a1a51c0e58594e1c74b2e",
+    "height": 24,
+    "sha256": "6dbad1bbc2fd2bf07f7dc06f40ac7930cf38a6e1f574a396a6ee23e1dccfd7c3",
+    "source": "https://github.com/aduncandev/web-xp/blob/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartPanelLogoffButtonsHot.png",
+    "url": "https://raw.githubusercontent.com/aduncandev/web-xp/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartPanelLogoffButtonsHot.png",
+    "width": 72
+  },
+  "start-logoff.png": {
+    "gitSha": "7a90c6f6de9fae4835a4ff7738e68625352e3044",
+    "height": 24,
+    "sha256": "eb36345fc87f35c49379937dd29735ad568848ff0f5c39299c2f10a776c26059",
+    "source": "https://github.com/aduncandev/web-xp/blob/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartPanelLogoffButtons.png",
+    "url": "https://raw.githubusercontent.com/aduncandev/web-xp/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartPanelLogoffButtons.png",
+    "width": 72
+  },
+  "start-right.png": {
+    "gitSha": "b2a1b8931db3dbf74c3f4a05ca6edfeaf93c7d75",
+    "height": 6,
+    "sha256": "ca93ddc60a1fd2dfb0f7f16ebcc7bfd6c6f85a71f1dc29c8effcc18829c4b8e0",
+    "source": "https://github.com/aduncandev/web-xp/blob/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartPanelPlacesBackground.png",
+    "url": "https://raw.githubusercontent.com/aduncandev/web-xp/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartPanelPlacesBackground.png",
+    "width": 180
+  },
+  "start-separator-right.png": {
+    "gitSha": "ff1ba95a4403c882d12babc1a4adb8ae7a409d54",
+    "height": 2,
+    "sha256": "4cda311b19d6ae53a91c10f771b549bde460feafcf45e98a14ad08a294b344ad",
+    "source": "https://github.com/aduncandev/web-xp/blob/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartPlacesSeparator.png",
+    "url": "https://raw.githubusercontent.com/aduncandev/web-xp/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartPlacesSeparator.png",
+    "width": 134
+  },
+  "start-separator.png": {
+    "gitSha": "df8185b3d8903dbe6fae80dd13973974664a86cd",
+    "height": 2,
+    "sha256": "f39f0c193117e9242ba244eb49c77d2c60c55691d00c06d5796f2e83f894b33e",
+    "source": "https://github.com/aduncandev/web-xp/blob/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartProgramsSeparator.png",
+    "url": "https://raw.githubusercontent.com/aduncandev/web-xp/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartProgramsSeparator.png",
+    "width": 172
+  },
+  "start-top.png": {
+    "gitSha": "25389bc3e4f89686b90f8dbfbca5143826f39c90",
+    "height": 63,
+    "sha256": "68632815a6495568bb131a717a485c00ef609f904dc83acceaecdedd2e15430b",
+    "source": "https://github.com/aduncandev/web-xp/blob/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartUserPanel.png",
+    "url": "https://raw.githubusercontent.com/aduncandev/web-xp/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartUserPanel.png",
+    "width": 120
+  },
+  "stop.png": {
+    "gitSha": "4efc37f1b9de0df8cdaefbff8ba2845810f73589",
+    "height": 32,
+    "sha256": "9dc12a7d9b292867c3aef9b8c47dafb75fdc8c174591db900527eef60897034b",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/stop.png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/stop.png",
+    "width": 32
+  },
+  "up.png": {
+    "gitSha": "e2fe8014159ef6d3891951ce35243f143bad9aee",
+    "height": 26,
+    "sha256": "745a1645ea24b43817e5d0ec661f9a55b083019b725454b38fdfce4dc96a5765",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/up.png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/up.png",
+    "width": 26
+  },
+  "user.png": {
+    "gitSha": "7d54ecab25bd7c0ed8bc049a99260ccc44e195ab",
+    "height": 53,
+    "sha256": "b433dd05647fc0fbe7aed834cc674ea34889cde0b4c8595fd98f7afbf4524455",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/user.png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/user.png",
+    "width": 53
+  },
+  "winamp.png": {
+    "gitSha": "25ef7238787b53bb173dd7d33553b60e7e0e98c0",
+    "height": 32,
+    "sha256": "03fa08dc9eb8ef2b33258db959892c8d4cfed8102118f27bebfd2d639d1362d8",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/winamp.png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/winamp.png",
+    "width": 32
+  },
+  "windows.png": {
+    "gitSha": "2a4e07a088fd1dc3e1a7a56298ddc1b69392ea02",
+    "height": 22,
+    "sha256": "71c8b4114797cf5c42d0f6e5ab7d3ec81bc73e7c10dd68911fc26796af2e7a9c",
+    "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/windows.png",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/windows.png",
+    "width": 39
+  }
+}

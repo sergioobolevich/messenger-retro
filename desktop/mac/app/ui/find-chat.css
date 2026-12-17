@@ -1,0 +1,14 @@
+dialog.win.find-chat {width:min(378px,96vw);font:11px/1.32 Tahoma,Retro,Arial,sans-serif}
+.find-chat form.client {gap:6px}
+.find-chat .matches {height:172px;max-height:35vh;flex:0 1 auto;min-height:40px;border:1px solid #7695bf;background:white;box-shadow:inset 1px 1px #d3deef}
+.find-chat .matches:empty {height:60px}
+.find-chat small {font-size:11px;color:#163b71}
+.find-chat .matches button {color:#222;text-align:left;width:100%;display:block;padding:4px 7px;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #e3e7f2}
+.find-chat .matches b {display:block;color:#194784;margin-bottom:2px}
+.find-chat .matches mark {background:#ffed94;color:#000}
+.find-chat .matches button:hover {background:#e5efff}
+.find-chat .matches button[aria-current] {background:#316ac5;color:white}
+.find-chat .matches button[aria-current] b {color:white}
+.find-chat .actions button {min-width:82px}
+.chat .log article.find-hit {background:#fff6bf;outline:1px dotted #be8d32}
+.chat .log article.find-hit * {color:#18263f!important}

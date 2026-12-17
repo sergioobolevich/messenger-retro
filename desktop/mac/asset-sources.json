@@ -1,0 +1,740 @@
+{
+  "invite.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/invite.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/invite.png",
+    "gitSha": "1f923a8d4ea763640d1a18b214aa967caaaf3595",
+    "sha256": "a0096a0738566f9eff94c370f5a76a14207e29c204a8497f41a72bea572a9bcd",
+    "width": 32,
+    "height": 29
+  },
+  "file.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/send.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/send.png",
+    "gitSha": "1321ff7895ca0607e23a7462c8d0b4758f29220a",
+    "sha256": "819758bb70098dd4acc7867d8a5994bd871580b666ef99fa510a737daffdf3b7",
+    "width": 31,
+    "height": 29
+  },
+  "camera.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/video.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/video.png",
+    "gitSha": "c58725b6b40dfb656c72c99095f3eec930c359c6",
+    "sha256": "45c0f9b29d5b047c0d35415914962964a92d1c2f1ef23b5136a3dbd9ecc7c475",
+    "width": 45,
+    "height": 29
+  },
+  "voice.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/voice.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/voice.png",
+    "gitSha": "8d6c67cd279b21ecb95fbd275d8403fa7d4940b2",
+    "sha256": "bfdc4fd137078d9e63d39a11c065dc964c38c7dc655fe973fb073256144bbd5a",
+    "width": 28,
+    "height": 27
+  },
+  "activities.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/activities.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/activities.png",
+    "gitSha": "a703bad52ebd35edf6e0fb8ea63f0750bbd781fc",
+    "sha256": "319cfe1a520751bd01beddd08ed7ca4ddd7cf26e4933fd1b028ad069b20816d1",
+    "width": 32,
+    "height": 29
+  },
+  "game.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/games.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/games.png",
+    "gitSha": "063f75a5f6d227f46d9e5a17cba26458c273f96a",
+    "sha256": "37da20ba45b4f6a82804ae708db3b6a8670ce03a8624aec33d0ef9f17c25e8d4",
+    "width": 32,
+    "height": 29
+  },
+  "logo.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/msn-logo.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/msn-logo.png",
+    "gitSha": "ec4e314b73ef7cd0d3eb331bd8ea019a5a11afcf",
+    "sha256": "a8044f3602808a89f01610415a6390e6f8da4edb23665eb8cd22f1b7a738851f",
+    "width": 50,
+    "height": 21
+  },
+  "border-left.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/main-left.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/main-left.png",
+    "gitSha": "22d2ad5a7192b298ff617fd88f7c7985eb59ed7c",
+    "sha256": "674c95f87db74fe2eae7b60d43d8740824ef88561682dfca74b2248f3b77f89a",
+    "width": 4,
+    "height": 14
+  },
+  "border-right.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/main-right.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/main-right.png",
+    "gitSha": "a41832ea55c9083544b3c47f516e3338afd9795f",
+    "sha256": "c92b6f10cf7da723e5f7724dfcdb98a0cdc412734b1a65b8c65c8744808a7ec0",
+    "width": 7,
+    "height": 15
+  },
+  "border-bottom.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/main-bottom.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/main-bottom.png",
+    "gitSha": "1651ece894a33c90d2c1b6aa2e7c82fa20528e35",
+    "sha256": "6ab06cd6aeabddfedd23d55ec1189f6484c72e8126b10c8d11ed35b3dd016934",
+    "width": 12,
+    "height": 7
+  },
+  "border-corner.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/main-corner-left.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/main-corner-left.png",
+    "gitSha": "626d321dbfe00c3759438588bd6aa8a2aaaa890d",
+    "sha256": "6d058f2d3613a1db8c7adad9e5b3428163c85ae625d815a2f076c9e7e589d05a",
+    "width": 10,
+    "height": 10
+  },
+  "toolbar-background.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/small-toolbar-center-background.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/small-toolbar-center-background.png",
+    "gitSha": "b3b6660c07c21f12b219ab69e7895708d6872833",
+    "sha256": "debcf78295895b995698ab375abc98b73003776c4c0e18940d8a6b1c6f049e4f",
+    "width": 6,
+    "height": 60
+  },
+  "avatar-default.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/msn.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/msn.png",
+    "gitSha": "99c60ebc27e0dd07711cd6fedeea359e17da4e56",
+    "sha256": "4e3c4062c09304641b5abe6152b3c94c47cb5e59a7ec96045481183de18fc22e",
+    "width": 96,
+    "height": 96
+  },
+  "emo-0.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/smile.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/smile.png",
+    "gitSha": "3050300ee8d186b7c1988deeeeb05f3c3c196fc4",
+    "sha256": "ddeee2152ded03a56500b64d92cce935c7e8a29a2bc4bbeeac0c3f33ace9f1c7",
+    "width": 19,
+    "height": 19
+  },
+  "emo-1.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/open-mouthed-smile.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/open-mouthed-smile.png",
+    "gitSha": "5ce30e02306134cdd1d75f4ca8134d24fdfffc3c",
+    "sha256": "bb41b5ddb5452052493678c516136f9e5afb09ceb116f29ae5675ead0ce2000d",
+    "width": 19,
+    "height": 19
+  },
+  "emo-2.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/winking-smile.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/winking-smile.png",
+    "gitSha": "a89d9a6096d5049c34cc27734190c2f306a717c2",
+    "sha256": "3cd384ceb801540223df2a8d941ccadca0e1b7befae8edfe8fe0ae4e9b49e75a",
+    "width": 19,
+    "height": 19
+  },
+  "emo-3.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/smile-with-tongue-out.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/smile-with-tongue-out.png",
+    "gitSha": "9a1f6855bfd923ace8dc23100afd9762ce9b1ebd",
+    "sha256": "8f6536aa1ea738f09123acddd9a7fa9b60add31516430df9e8cfad6f56ada465",
+    "width": 19,
+    "height": 19
+  },
+  "emo-4.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/surprised-smile.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/surprised-smile.png",
+    "gitSha": "3669da41af209b709621429a14dee71b052f36ee",
+    "sha256": "b3e1df8c32f7a3974abae11dc5a29d092ba38e44434948e93553e33da76da36c",
+    "width": 19,
+    "height": 19
+  },
+  "emo-5.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/sad-smile.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/sad-smile.png",
+    "gitSha": "e25aa8c4b6ca1f47a7aa8a6ff4d129fb07987617",
+    "sha256": "5bd6f9b1ed7fe48b43080c09d2c742885cccd71bb6404593dcbf9a9351a356b7",
+    "width": 19,
+    "height": 19
+  },
+  "emo-6.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/crying-face.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/crying-face.png",
+    "gitSha": "622ab72fe3a4e1fa7e9e0b1f3f56eacf947039b2",
+    "sha256": "4f7f97be7cb7dc4ea2ac9736ed025c1737e535bcc45a4a5ea907ac765302d427",
+    "width": 19,
+    "height": 19
+  },
+  "emo-7.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/angry-smile.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/angry-smile.png",
+    "gitSha": "a4194529be5395a94805f7d28c28f8cae2e83b45",
+    "sha256": "a2a2f13d1d54d28daf4605e6a837091d67cc5df40b41cda61996e33a205c61c2",
+    "width": 19,
+    "height": 19
+  },
+  "emo-8.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/confused-smile.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/confused-smile.png",
+    "gitSha": "2b0ac0d2b41eeb9578e2c0094d5d976cdf5c1fb2",
+    "sha256": "0bc217c9bac51ce58fc7ccaa7a27d9e1d311c7390ff42b4b31b25d962de192b3",
+    "width": 19,
+    "height": 19
+  },
+  "emo-9.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/disappointed-smile.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/disappointed-smile.png",
+    "gitSha": "7addfbc4b101979a4f3cabbbd5d81a942dff4bcd",
+    "sha256": "c465676ac50076e79798c4f97a8b626664ad154d774601363c1d433f3ced336a",
+    "width": 19,
+    "height": 19
+  },
+  "emo-10.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/hot-smile.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/hot-smile.png",
+    "gitSha": "4b93696e2b3b5c81eb20ba274a6222c74f78e191",
+    "sha256": "3247302f32275b198c87b1aec8285b272122408cde7a5b67b0d4aa2e97b5f472",
+    "width": 19,
+    "height": 19
+  },
+  "emo-11.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/red-heart.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/red-heart.png",
+    "gitSha": "058d12f6f201ae8386169dbeec94880a95de362c",
+    "sha256": "0da615e521dac877545619a0bb00c7dc1b72fedb3da3c7c718cf2252a7efa31e",
+    "width": 19,
+    "height": 19
+  },
+  "emo-12.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/broken-heart.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/broken-heart.png",
+    "gitSha": "dd7285d43a04e1c1e896401a3a880131cbaf5951",
+    "sha256": "94b3d30cf2d4ba5f94b0ebca7de84d012b8b95d217509c4e65e841437e07991a",
+    "width": 19,
+    "height": 19
+  },
+  "emo-13.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/red-lips.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/red-lips.png",
+    "gitSha": "4bc0176932834868f4c39998e746513beba66420",
+    "sha256": "bebd6992401f05adb744fcb37d7cdf4f58de210a64635bd6ebd14bc8883d60e4",
+    "width": 19,
+    "height": 19
+  },
+  "emo-14.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/red-rose.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/red-rose.png",
+    "gitSha": "c24f37f43d42000a56893c59fff4812639ce2265",
+    "sha256": "90089d42b1c6390a49ca9efbeb35c9c6d47d649492bd1f2674d98afe1b8738fc",
+    "width": 19,
+    "height": 19
+  },
+  "emo-15.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/note.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/note.png",
+    "gitSha": "13e93d7335d4e98dbfebae42d91d86283f0c8435",
+    "sha256": "70e973f40774e841c8fc313c8f954f672a6a02549da39d271ba2f1c469a4656c",
+    "width": 19,
+    "height": 19
+  },
+  "emo-16.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/coffee-cup.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/coffee-cup.png",
+    "gitSha": "50615f4badfd9d0b1356c3dc3c042524c88bc247",
+    "sha256": "54fbd44c2c75a74b8e9b562f50ccd78a90f216acb3fd9b360a8322c91a2415e8",
+    "width": 19,
+    "height": 19
+  },
+  "emo-17.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/gift-with-a-bow.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/gift-with-a-bow.png",
+    "gitSha": "2c4135552beb17ba0550e8caf7263c889848d5ff",
+    "sha256": "33e2da7cdaa7ec4d88a97c68383762f2ead8b2ab9956942bec4dace8e0083f3b",
+    "width": 19,
+    "height": 19
+  },
+  "emo-18.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/thumbs-up.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/thumbs-up.png",
+    "gitSha": "bf997c0c7acfb863f5ff66b715ac90f756eb0b1c",
+    "sha256": "5e843acc33c10196be06252fc4c4fb484cdf385d10a0433f1f13766fd0a5097f",
+    "width": 19,
+    "height": 19
+  },
+  "emo-19.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/thumbs-down.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/thumbs-down.png",
+    "gitSha": "3d5994ee78ad347e5230bd2db2c3342519435267",
+    "sha256": "56dfe6f99e750aece164d4df91fe427f8977a7171df164d7f4e3e2b4801dbbf6",
+    "width": 19,
+    "height": 19
+  },
+  "emo-20.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/angel.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/angel.png",
+    "gitSha": "b8145b561805c602ac31d84161326d7c11ebc121",
+    "sha256": "42f759677ac5c321d6d1533826578abca22ef2a5da5104f5e212ec2ee9c5e8aa",
+    "width": 19,
+    "height": 19
+  },
+  "emo-21.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/devil.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/devil.png",
+    "gitSha": "3946ec41fcc3692612ca7b9900c198afb37a54b2",
+    "sha256": "7121ccbbce3f6d944cbaefbe508d66d9b325e754e75a648ef556e5992958e5dc",
+    "width": 19,
+    "height": 19
+  },
+  "emo-22.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/star.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/star.png",
+    "gitSha": "6762e9f95d1b4cc5542599bf871a793917830122",
+    "sha256": "a6a62399ca9de673f121b978ba2281df077f96f68c2cd6aa3ad919551dde519d",
+    "width": 19,
+    "height": 19
+  },
+  "emo-23.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/messenger.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/messenger.png",
+    "gitSha": "774bc4f33f2610cdc127a8af800c501cf87eddc0",
+    "sha256": "826f7651629df962b6a33b1e914bcd92a1cda89d1e860ec6e69bbf62e8a5e0fa",
+    "width": 19,
+    "height": 19
+  },
+  "message.wav": {
+    "url": "https://raw.githubusercontent.com/Lisandro46/retroskin-msn-icq-for-wsp/c689fca327b33970997a68457b0e616c139a43f2/resources/sounds/msn/message.wav",
+    "source": "https://github.com/Lisandro46/retroskin-msn-icq-for-wsp/blob/c689fca327b33970997a68457b0e616c139a43f2/resources/sounds/msn/message.wav",
+    "gitSha": "5ccb8720121b99148774ee91770ba6f558d96c18",
+    "sha256": "8bcf8a20233df9d942d0e90bfe4c7b930c7e7742c3fba1e907ab66bbc69a4b06"
+  },
+  "nudge.wav": {
+    "url": "https://raw.githubusercontent.com/Lisandro46/retroskin-msn-icq-for-wsp/c689fca327b33970997a68457b0e616c139a43f2/resources/sounds/msn/nudge.wav",
+    "source": "https://github.com/Lisandro46/retroskin-msn-icq-for-wsp/blob/c689fca327b33970997a68457b0e616c139a43f2/resources/sounds/msn/nudge.wav",
+    "gitSha": "0bc0494c3ffc26c7c5a548c1c578a68bd497814a",
+    "sha256": "776f0a33522e4d295b3aff264cd7d24cb44092841eb2213f864689241cff153a"
+  },
+  "online.wav": {
+    "url": "https://raw.githubusercontent.com/Lisandro46/retroskin-msn-icq-for-wsp/c689fca327b33970997a68457b0e616c139a43f2/resources/sounds/msn/online.wav",
+    "source": "https://github.com/Lisandro46/retroskin-msn-icq-for-wsp/blob/c689fca327b33970997a68457b0e616c139a43f2/resources/sounds/msn/online.wav",
+    "gitSha": "5c1fb3f92eee19f0167d7a9ece0d9c7d1a15459a",
+    "sha256": "908f2a96cde0b2b0d7b05cce61e4e72de00bbeb459c1465d9302a639789d785b"
+  },
+  "toolbar-end.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/small-toolbar-end-background.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/small-toolbar-end-background.png",
+    "gitSha": "7d90bd0085f0e17b2152742ecf43aa2a8139ddd6",
+    "sha256": "e50452adb84ab179ef93860f036b0d537b23636fdafd786dabcfce22fbfc6ef3",
+    "width": 25,
+    "height": 60
+  },
+  "emo-24.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/embarrassed-smile.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/embarrassed-smile.png",
+    "gitSha": "f3d713106ba21f44a536a2105220fba19aa1a394",
+    "sha256": "8d464f7a923804ab21cb97e4de4b056cb1d9cf9c782f6f36dbb37c4c0f01a2ae",
+    "width": 19,
+    "height": 19
+  },
+  "emo-25.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/cat-face.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/cat-face.png",
+    "gitSha": "b574491add646e23af74b65a0558b594a41bf948",
+    "sha256": "c37c24c390e734d47e9443d5a3c622dcea8631c9c039c6a7a0304076ae93025b",
+    "width": 19,
+    "height": 19
+  },
+  "emo-26.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/dog-face.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/dog-face.png",
+    "gitSha": "5fdcb196d52ec780feebfec302aa217b22689500",
+    "sha256": "cf257625fdfc68c91a299fcd49fc1124724c2e134cc59957815ec05a3ccaeff2",
+    "width": 19,
+    "height": 19
+  },
+  "emo-27.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/sleeping-half-moon.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/sleeping-half-moon.png",
+    "gitSha": "60d85d0929c4c003df3bf0914d0ae25ad15f47ac",
+    "sha256": "b6a4dd32347cda2afeb4f62b55d04cdab4c16a191daa855de2b15d4fd24932bb",
+    "width": 19,
+    "height": 19
+  },
+  "emo-28.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/filmstrip.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/filmstrip.png",
+    "gitSha": "faf3e36e671c5e53d2679bee3d8ed3c76ea6c319",
+    "sha256": "80e5d462aaaad6bd49513681c8f168e3dbda238bfc574410b4f57aae2b2f22e4",
+    "width": 19,
+    "height": 19
+  },
+  "emo-29.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/e-mail.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/e-mail.png",
+    "gitSha": "6f4dff9c7270237a0385741d2367f095a7035804",
+    "sha256": "23dd5f4853a13d4aba1ecaf47f67f509aa83d23f20f66e9c05c5663e4d4b0a7c",
+    "width": 19,
+    "height": 19
+  },
+  "emo-30.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/wilted-rose.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/wilted-rose.png",
+    "gitSha": "9cc08e417dc05e921074cdea2a51ab0c2167c8da",
+    "sha256": "2e273fd4cb8a48230cd434486626f98c99b3ce84fad076a506b0e5422ac9f1cc",
+    "width": 19,
+    "height": 19
+  },
+  "emo-31.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/clock.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/clock.png",
+    "gitSha": "ee13e151371bd49ffc5f7221273a0e941f3dbf16",
+    "sha256": "db1e7a551d420236243bd68404a88e8289c0779a4a1097a87d5def6513be5b2c",
+    "width": 19,
+    "height": 19
+  },
+  "emo-32.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/birthday-cake.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/birthday-cake.png",
+    "gitSha": "e458df9c70708d2f55f21f8befac76f52b551bbc",
+    "sha256": "1a9ae20b384f960b56cf7e3f40fa37826edad822a01e4aa0c13f6a68ab9c9f7a",
+    "width": 17,
+    "height": 19
+  },
+  "emo-33.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/camera.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/camera.png",
+    "gitSha": "1367a351498efd32bc500f0317e1136cf1b40982",
+    "sha256": "69b8486d183fbad820c8a97d64194c751047e213d9a25b42a806e35220a72a13",
+    "width": 19,
+    "height": 19
+  },
+  "emo-34.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/light-bulb.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/light-bulb.png",
+    "gitSha": "73fc25897cce7886cc9b0eb82b77270ab68e8bdf",
+    "sha256": "eadd23f39d5a5e7ed3d4b5e4ab71f1cd9d0779c5e8e5d4803812933b2e410a41",
+    "width": 19,
+    "height": 19
+  },
+  "emo-35.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/telephone-receiver.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/telephone-receiver.png",
+    "gitSha": "145c573c6bf42c475e152e8ed6008ab2538e6712",
+    "sha256": "799ec3b13f81c05cd5597257bc1517c239bdd5d24ab2313a1840f031b782d9e2",
+    "width": 19,
+    "height": 19
+  },
+  "emo-36.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/left-hug.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/left-hug.png",
+    "gitSha": "d7d61fbadef3d9197f1f2ed4f3f9aaa34702425a",
+    "sha256": "01546cd39b73c6970e8aa80d90ded2ab3ed194a1ad6a614781b10bb77ad602d1",
+    "width": 19,
+    "height": 19
+  },
+  "emo-37.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/right-hug.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/right-hug.png",
+    "gitSha": "c6017f9b76eae015ad9742220513e6e807349eb9",
+    "sha256": "962d029bc088d209d87105bd5670f059f62b0f68345108c6364183ec24d47571",
+    "width": 19,
+    "height": 19
+  },
+  "emo-38.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/beer-mug.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/beer-mug.png",
+    "gitSha": "c71409390d381d382e966d376fc381ffb7ce87e3",
+    "sha256": "9dd58ea68dc142f21b42576f260ede98794bbb4398341c483c9323c9529abf3c",
+    "width": 19,
+    "height": 19
+  },
+  "emo-39.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/martini-glass.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/martini-glass.png",
+    "gitSha": "aab03cc5bf1fd12f7410cf6e9e32f395cb987a04",
+    "sha256": "48823d7e9efe64072f3d34d34f8d342829d38394695dfe23d513210baffa047a",
+    "width": 19,
+    "height": 19
+  },
+  "emo-40.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/boy.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/boy.png",
+    "gitSha": "c220e7b788c925c502f16752bf17c3c7a8dab949",
+    "sha256": "deed0ee4b627a44c6a023997c2b07ad21cd9c6682826d6c8c4b26cb224465e95",
+    "width": 19,
+    "height": 19
+  },
+  "emo-41.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/girl.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/girl.png",
+    "gitSha": "1b597b3c85445a5b715307901e4f94765b72a1aa",
+    "sha256": "997422a07ac9939bdcd861bf1bf8f4d24c98f76ede4a3f7732661cb5fb372b54",
+    "width": 19,
+    "height": 19
+  },
+  "emo-42.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/vampire-bat.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/vampire-bat.png",
+    "gitSha": "7acd1bb12710e0ace2428c6c4cb3899e66623e82",
+    "sha256": "169a5f44f85f6cd1d473d23c32dd3c0cb7bf2e53598c5531b89158ef4cb04d2c",
+    "width": 19,
+    "height": 19
+  },
+  "emo-43.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/goat.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/goat.png",
+    "gitSha": "8b969f5398fd6f1ddff2bab813aab1f36c855c80",
+    "sha256": "2f37f4bcecba3d176a43f96c4fce289a8af7c782ca859a8e88d2f1ca81b141b2",
+    "width": 19,
+    "height": 19
+  },
+  "emo-44.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/sun.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/sun.png",
+    "gitSha": "9a0fbca0df335f03301b55e7f2f0528af9fd5285",
+    "sha256": "167e50cdafa06f1d68bcd056543469677adb7146f3e2d42a4b548c3618128f1d",
+    "width": 19,
+    "height": 19
+  },
+  "emo-45.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/rainbow.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/rainbow.png",
+    "gitSha": "40a7546c7686fee762013bb2cf45ac3e70b3dd26",
+    "sha256": "4b9dc9f6220b9c169ee1d54c465ffd480827d42270c475c213ad6bf33363372d",
+    "width": 19,
+    "height": 19
+  },
+  "emo-46.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/dont-tell-anyone-smile.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/dont-tell-anyone-smile.png",
+    "gitSha": "d62be295e351323387ba50612a03bdae0e4588ba",
+    "sha256": "a5cd0ea6f82c12417d6ccae8d47ed75d2ded7c9384becf54680d3d19d8eb6eba",
+    "width": 19,
+    "height": 19
+  },
+  "emo-47.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/baring-teeth-smile.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/baring-teeth-smile.png",
+    "gitSha": "6aa19ef07dd2f3a32484843ae9a0dd907912873c",
+    "sha256": "dfea09fa9e3041383de879c72d218a82092b83fc6c4019d8ac9f27ec5ce388f2",
+    "width": 19,
+    "height": 19
+  },
+  "emo-48.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/nerd-smile.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/nerd-smile.png",
+    "gitSha": "6cdf1f3d6d24d199ebec36b360b12cd78cf7af51",
+    "sha256": "2e93ecc587020fc3f07d1487adfe34263fcd8962fd76410962ca61ab9fe90b97",
+    "width": 19,
+    "height": 19
+  },
+  "emo-49.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/sarcastic-smile.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/sarcastic-smile.png",
+    "gitSha": "810830798ca9e13a1ffb7e14739a1de1c72adb36",
+    "sha256": "3dcde8797aa9b7be29fd6efe8f57d9e8a7c5a84c3b406d33e62c72da779042df",
+    "width": 19,
+    "height": 19
+  },
+  "emo-50.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/secret-telling-smile.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/secret-telling-smile.png",
+    "gitSha": "bbe01a2b9aaf409b386d3e0823c15cee49df6513",
+    "sha256": "2390981d4b1ccaee424c1cdbd3d988448d93d9edd4da95d1f1264ed89a1e6091",
+    "width": 19,
+    "height": 19
+  },
+  "emo-51.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/sick-smile.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/sick-smile.png",
+    "gitSha": "935a9806547d71d1184230ac4146f3699f56debb",
+    "sha256": "4957aa3dd12fa1b8c78a7179bbdc57c59a6e980fcb1d93d070cf8e6cea8a0e39",
+    "width": 19,
+    "height": 19
+  },
+  "emo-52.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/snail.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/snail.png",
+    "gitSha": "02116162513edf2d4fbe235718b91e0dce5d7aeb",
+    "sha256": "bb8825a6bffb044ca2c7ea9d17983c272108954fea367fe2d4c02ca52d1729de",
+    "width": 19,
+    "height": 19
+  },
+  "emo-53.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/turtle.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/turtle.png",
+    "gitSha": "b255b942e5eae01d91263cef460554ed38a3bf57",
+    "sha256": "9f75f4c6bb53305c5b09792fe9f1c1a1bde28d26e99c9dd72d2caa3eb0eaa908",
+    "width": 19,
+    "height": 19
+  },
+  "emo-54.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/plate.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/plate.png",
+    "gitSha": "12214cdd71d9e1c7282bfea5bd3e5033ae794bb0",
+    "sha256": "7acb9c0143db318413184058048bacd2d5ff049851db26335ca6b612cf8ea40e",
+    "width": 19,
+    "height": 19
+  },
+  "emo-55.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/bowl.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/bowl.png",
+    "gitSha": "e5d98de6bcbe02e11ece45c1e0a35bf3f00ce622",
+    "sha256": "005564eb2fe983550db41ce6b7a488aed7ed81908bdb16e89aff0ee3394f4250",
+    "width": 19,
+    "height": 19
+  },
+  "emo-56.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/pizza.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/pizza.png",
+    "gitSha": "5519a073c45ea06ffa68dfb11b21eabafc2269c7",
+    "sha256": "7bf56676f0d529fea86987cb8df04d11d03d264a2913cc0b0fc80d3a77eb0ce0",
+    "width": 19,
+    "height": 19
+  },
+  "emo-57.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/soccer-ball.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/soccer-ball.png",
+    "gitSha": "a8e158623a0eaa5e2a169427144be42aee689d89",
+    "sha256": "fad0cb2283a1651234714111fed3dd102180c59d0db2d6b506ec89c7e981df19",
+    "width": 19,
+    "height": 19
+  },
+  "emo-58.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/auto.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/auto.png",
+    "gitSha": "6cd41339aaa38eddc66ab84bb3181647501e941f",
+    "sha256": "b54de0e5e476797b91e842d1dae1b517c96f3e85fba9979374284761699ad70a",
+    "width": 19,
+    "height": 19
+  },
+  "emo-59.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/airplane.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/airplane.png",
+    "gitSha": "96be11eb458be8d9494cfdbf05d76a74b3211a1b",
+    "sha256": "abe41e40d01999522ca1e0ea4c052db99df1ab49304013b96eaab33bdae2a710",
+    "width": 19,
+    "height": 19
+  },
+  "emo-60.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/umbrella.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/umbrella.png",
+    "gitSha": "ad9f72d09309c6b6f3da8f04818aa72fa0918777",
+    "sha256": "7b4fc659737aa5578bdc791a0c748140a990d64b2346c8dc4a5dbd08da3e2b78",
+    "width": 19,
+    "height": 19
+  },
+  "emo-61.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/island-with-a-palm-tree.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/island-with-a-palm-tree.png",
+    "gitSha": "77e0702e0c7039d469acbde3e217fc31e778f3b2",
+    "sha256": "0e784664a110dbbe94368b50e7133e7d02661837384cd1e77e7de1c43a0f1230",
+    "width": 19,
+    "height": 19
+  },
+  "emo-62.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/computer.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/computer.png",
+    "gitSha": "47d448daa843c325229acd6c1c097fdddf017a25",
+    "sha256": "fe449d565315f546e3391129d3f1e706f2798197b5eecdaf5665867ea1555461",
+    "width": 19,
+    "height": 19
+  },
+  "emo-63.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/mobile-phone.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/mobile-phone.png",
+    "gitSha": "9e11c1f76606b911de3b8a11ed4b738958050ea6",
+    "sha256": "f7feeb2ba4c0d073e6119f5345a7b2d1685ac335ccf40236976876ba3526a54d",
+    "width": 19,
+    "height": 19
+  },
+  "emo-64.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/be-right-back.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/be-right-back.png",
+    "gitSha": "948ec78bfa5b72b8c387886f19bc49b2ce6f84fb",
+    "sha256": "9fdcb5292acb0beac29cf1de06288d93a87e4626f82032c196f70dafe623880e",
+    "width": 19,
+    "height": 19
+  },
+  "emo-65.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/storm-cloud.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/storm-cloud.png",
+    "gitSha": "0a56fedb2d402bceaec68ca367d3fab32988634e",
+    "sha256": "fcccac6ce1b9cc3832469b8b230bc6330f84e1c56b8c52e1c82ff478ab2007be",
+    "width": 19,
+    "height": 19
+  },
+  "emo-66.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/high-five.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/high-five.png",
+    "gitSha": "ddf26561fb5ba5ef15bcabf28eb04394ccc98cc0",
+    "sha256": "1c35c548b4f8219cbff3199f372916a8fe3220f8c21d56082bf9868cbd0b8a35",
+    "width": 19,
+    "height": 19
+  },
+  "emo-67.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/money.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/money.png",
+    "gitSha": "7bc837600065210042b09b921aa07c78767a37f7",
+    "sha256": "6a8ba11a7ab531af27e7db8b45f4ca84bee88ecc2a1708d26390b26a4505c9f7",
+    "width": 19,
+    "height": 19
+  },
+  "emo-68.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/black-sheep.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/black-sheep.png",
+    "gitSha": "dc1f121dec932813072ae1c32569eaf05500fe04",
+    "sha256": "7f38d14ba8cacc1d38651dbba462acd5106c060de986c5b269249681ac8e6bb6",
+    "width": 19,
+    "height": 19
+  },
+  "emo-69.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/i-dont-know-smile.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/i-dont-know-smile.png",
+    "gitSha": "4dac731a26d34fff9b9f533f3985d25d3268d5ad",
+    "sha256": "cdba10ea8df10ed354a1e516b943d2c95bf2f7edab8ab4b9c88b3cc9df291ffc",
+    "width": 19,
+    "height": 19
+  },
+  "emo-70.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/thinking-smile.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/thinking-smile.png",
+    "gitSha": "c7d6b7ef7f9a8515adbb75b7d52e24a18e1f0d13",
+    "sha256": "2d6c4a047995cfe1c096f1ac2f032c7d6a6d887abf34c53bb75ad084618684a5",
+    "width": 19,
+    "height": 19
+  },
+  "emo-71.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/lightning.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/lightning.png",
+    "gitSha": "593d9e401c7c0c3680ae11d1b911d0b298ca5e4d",
+    "sha256": "7cd164257b32f0f666cd933ffcbfae135f71e9f2866e2339b3c6a9e6f7c13393",
+    "width": 19,
+    "height": 19
+  },
+  "emo-72.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/party-smile.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/party-smile.png",
+    "gitSha": "33f73f2b3572852b8aa7927e70dc5b6cf769ebde",
+    "sha256": "1dd4a435c2b3ab3dde11480b93be325297c35c0238618df4d1db5757518bf5aa",
+    "width": 19,
+    "height": 19
+  },
+  "emo-73.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/eye-rolling-smile.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/eye-rolling-smile.png",
+    "gitSha": "13e408f09f81328064c0d05928e25b29931a849d",
+    "sha256": "0fea943ae8b3ae85a5d36011269708f6288685d3e78553437f07968c81ace604",
+    "width": 19,
+    "height": 19
+  },
+  "emo-74.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/sleepy-smile.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/sleepy-smile.png",
+    "gitSha": "25acc82c0d537b16b6386f7e598ea8f98a71fd6f",
+    "sha256": "7d9a6d9f87fb4006e763e404e299f0c931fc377dcd34038f4ea5bda418068422",
+    "width": 19,
+    "height": 19
+  },
+  "emo-75.png": {
+    "url": "https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/bunny.png",
+    "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/bunny.png",
+    "gitSha": "8f61ad65a0d95748952ca1295a1a44b41f96b6e0",
+    "sha256": "2108995f74559cb1003043da3f6126d5a29575fd53abb631f9b10beb8f08eea6",
+    "width": 19,
+    "height": 19
+  }
+}

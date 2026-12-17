@@ -1,0 +1,18 @@
+# Copy locally to wrangler.toml, use your own domain and D1 ID. Do not commit actual account configuration.
+name = "modern-times-msn"
+main = "worker/index.js"
+compatibility_date = "2025-06-01"
+workers_dev = false
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = true
+[vars]
+RETRO_ORIGIN = "https://retro.example.com"
+[[d1_databases]]
+binding = "DB"
+database_name = "modern-times-msn"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "drizzle"
+[triggers]
+crons = ["*/5 * * * *"]

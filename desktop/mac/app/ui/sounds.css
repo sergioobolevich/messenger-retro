@@ -1,0 +1,40 @@
+/* Common XP list view and group box in the native Messenger properties window. */
+dialog.win.event-sounds{width:min(358px,96vw);font:11px/1.36 Tahoma,Retro,Arial,sans-serif}
+dialog.win.event-sounds form.client{padding:12px;gap:10px;background:#ece9d8;color:#111}
+.event-sounds form>*{flex:none}
+.event-sounds .event-guide{display:flex;align-items:center;gap:10px}
+.event-sounds .event-guide img{width:32px;height:32px;flex:none}
+.event-sounds .event-grid{background:white;border:1px solid #7f9db9;padding:1px}
+.event-sounds .event-grid :is(.event-columns,button){display:grid;grid-template-columns:minmax(0,1fr) 106px;text-align:left;align-items:stretch;width:100%}
+.event-sounds .event-grid button[hidden]{display:none}
+.event-sounds .event-columns{background:linear-gradient(#fff,#f1efe8);border-bottom:1px solid #c6c2b8;margin-bottom:1px}
+.event-sounds .event-columns span{padding:3px 5px 2px;box-shadow:inset 0 -2px #e2dfd5}
+.event-sounds .event-columns span+span{border-left:1px solid #c6c2b8}
+.event-sounds .event-grid button{min-height:23px;white-space:nowrap}
+.event-sounds .event-grid button span{display:flex;gap:5px;align-items:center;padding:3px 5px}
+.event-sounds .event-grid button i{display:grid;place-items:center;width:24px}
+.event-sounds .event-grid button:hover{background:#edf5ff}
+.event-sounds .event-grid [role=option][aria-selected=true]{color:white;background:#316ac5}
+.event-sounds .event-grid button:focus-visible{outline:1px dotted white;outline-offset:-1px}
+.event-sounds fieldset{display:grid;gap:8px;min-width:0;padding:7px 10px 10px;box-shadow:inset 1px 1px #fff,1px 1px #fff;border:1px solid #c0bdb0;border-radius:3px}
+.event-sounds fieldset legend{color:#0046d5;padding:0 4px}
+.event-sounds .event-sample,.event-sounds .event-volume{display:flex;align-items:center;gap:8px}
+.event-sounds select{flex:1;height:23px}
+.event-sounds .event-play{display:flex;gap:6px;align-items:center;justify-content:center;width:84px;padding:3px}
+.event-sounds .event-play i{width:0;height:0;border-block:5px solid transparent;border-left:8px solid #167000}
+.event-sounds .event-play.playing i{width:8px;height:8px;background:#183592;border:0}
+.event-sounds .event-play:disabled i{border-left-color:#a1a192}
+.event-sounds .event-volume label{margin:0}
+.event-sounds #event-level{appearance:none;min-width:0;flex:1;padding:0;border:none;height:21px;background:transparent;outline-offset:1px;touch-action:none}
+.event-sounds #event-level:focus-visible{outline:1px dotted #555}
+.event-sounds #event-level::-webkit-slider-runnable-track{height:4px;border:1px inset #faf9f3;border-radius:1px;background:#d9d9d3}
+.event-sounds #event-level::-webkit-slider-thumb{appearance:none;width:12px;height:20px;margin-top:-9px;border:1px solid #14508b;border-radius:3px 3px 6px 6px;box-shadow:inset 1px 1px #fff8;background:linear-gradient(#66bd66 0 3px,transparent 3px 15px,#65bb64 15px),linear-gradient(90deg,#fff,#d8e4f2)}
+.event-sounds #event-level:enabled:hover::-webkit-slider-thumb{background:linear-gradient(#f9a824 0 3px,transparent 3px 15px,#f9a824 15px),linear-gradient(90deg,#fff,#d8e4f2)}
+.event-sounds #event-level:disabled::-webkit-slider-thumb{background:#eae8db;border-color:#a7a594}
+.event-sounds .event-volume output{width:40px;text-align:right}
+.event-sounds .event-feedback{display:flex;align-items:center;gap:10px;min-height:28px}
+.event-sounds .event-feedback small{font:inherit;color:#434343;line-height:1.2}
+.event-sounds .actions{margin:0;border-top:1px solid #c1bdb0;box-shadow:inset 0 1px white;padding-top:10px}
+@media (max-height:445px){
+  dialog.win.event-sounds form.client{padding:9px;gap:7px}
+}

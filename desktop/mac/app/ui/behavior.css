@@ -1,0 +1,35 @@
+#tray .xp-speaker{position:relative;touch-action:manipulation}
+#tray .xp-speaker[aria-expanded=true]{background:#045dc76b;box-shadow:inset 1px 1px 1px #264e9a}
+.xp-speaker.is-muted:after{content:"";position:absolute;width:6px;height:6px;border:2px solid #ec100e;border-radius:100%;right:0;bottom:2px;background:linear-gradient(45deg,#fff 39%,#e81709 40% 60%,#fff 61%);box-shadow:0 0 0 1px #fff9}
+#xp-volume:not([hidden]){position:fixed;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:space-between;width:86px;height:min(183px,100vh - 44px);padding:10px 3px 8px;box-sizing:border-box;background:#ece9d8;border:1px solid #716f64;border-top-color:#fff;border-left-color:#fff;box-shadow:inset -1px -1px #aca899,inset 1px 1px #f8f7ef,2px 2px 4px #0006;color:black;font:11px Tahoma,Arial,sans-serif;user-select:none}
+#xp-volume label{display:flex;align-items:center;gap:4px;color:black;line-height:15px;white-space:nowrap}
+#xp-master-mute{margin:0;width:13px;height:13px;accent-color:#2460af;appearance:auto}
+#xp-volume .xp-fader{flex:1;min-height:28px;position:relative;margin:11px 0 12px;width:42px;background:repeating-linear-gradient(#79776f 0 1px,transparent 1px 10%) 34px 50% / 4px 100% no-repeat}
+#xp-volume .xp-fader:after{content:"";position:absolute;inset:0 0 0 auto;width:8px;pointer-events:none;border-block:1px solid #77756a}
+#xp-master-level{position:absolute;appearance:none;writing-mode:vertical-lr;direction:rtl;width:28px;height:calc(100% + 12px);left:3px;top:-6px;padding:0;margin:0;border:0;background:none;cursor:default;touch-action:none}
+#xp-master-level:focus-visible{outline:1px dotted #555}
+#xp-master-level::-webkit-slider-runnable-track{width:4px;background:#d9d9d3;border:1px inset #f9f8f2;border-radius:1px}
+#xp-master-level::-webkit-slider-thumb{appearance:none;width:22px;height:12px;margin-left:-10px;background:linear-gradient(90deg,#66bd66 0 3px,transparent 3px 15px,#65bb64 15px),linear-gradient(#fff,#d8e4f2);border:1px solid #14508b;box-shadow:inset 0 1px white;border-radius:3px 7px 7px 3px}
+#xp-master-level::-moz-range-track{width:3px;background:#ddd;border:1px inset #fff}
+#xp-master-level::-moz-range-thumb{width:20px;height:10px;border:1px solid #14508b;border-radius:3px 7px 7px 3px;background:linear-gradient(90deg,#66bd66 0 3px,#e4effa 3px 16px,#65bb64 16px)}
+#xp-volume output{display:none;pointer-events:none;position:absolute;right:42px;transform:translateY(-50%);border:1px solid #171615;white-space:nowrap;padding:2px 5px;background:#ffffe1;box-shadow:1px 2px 2px #0004}
+#xp-volume output.show{display:block}
+.win .caption a.web-classic-btn{display:flex;align-items:center;box-sizing:border-box;text-decoration:none;gap:3px;padding:0 5px 0 3px;height:20px;background:linear-gradient(#81adf3,#2161de 68%,#397ff0);border:1px solid #fff;border-radius:3px;margin-right:4px;font:11px Tahoma,Arial,sans-serif;color:#fff;white-space:nowrap;width:auto;flex:none}
+.win .caption a.web-classic-btn:before{display:none}
+.win .caption a.web-classic-btn img{width:14px;height:14px}
+.win .caption a.web-classic-btn:hover{filter:brightness(1.12)}
+.volume-menu .item{white-space:nowrap}.volume-menu img{width:16px;height:16px}
+#popup .msn-colors{display:grid;grid-template-columns:repeat(5,26px);padding:3px}
+#popup .msn-colors button{padding:2px;width:26px;height:26px;display:grid;place-items:center}
+#popup .msn-colors i{display:block;border:1px solid #8296ad;width:20px;height:20px;box-shadow:inset 0 2px 3px #fffa;line-height:18px;text-align:center;font-style:normal}
+.win.chat .corner .restore-chrome{display:none}
+.win.chat.msn-frameless>.caption,.win.chat.msn-frameless .client>nav{display:none!important}
+.win.chat.msn-frameless{padding:1px;border:1px solid #6584a5;border-radius:4px}
+.win.chat.msn-frameless .toolbar .corner{display:flex!important}
+.win.chat.msn-frameless .corner .restore-chrome{display:inline-flex;align-items:center;justify-content:center;color:#26446f;font:16px Arial}
+.win.chat.msn-frameless .toolbar{cursor:move}
+.win.main.msn-tinted .client>.profile,.win.msn-tinted .client>.brand,.win.chat.msn-tinted .client>.toolbar{background:linear-gradient(#fff9,transparent 65%,#ffffff45),var(--msn-tint)!important}
+.win.chat.msn-tinted .conversation,.win.chat.msn-tinted :is(.who,.format,.tabs,.statusline){background:linear-gradient(#fff9,#fff3),var(--msn-tint)!important}
+#popup .picker.recent{display:flex;justify-content:flex-start;height:auto}
+.chat [data-act=clip]{touch-action:none;user-select:none}
+.win.chat .msn-tab.unread{color:#8d3800;background:#ffdfa1}

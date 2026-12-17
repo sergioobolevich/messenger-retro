@@ -1,0 +1,16 @@
+{
+  "name": "messenger-retro-desktop",
+  "version": "0.1.8",
+  "author": "Sergio Obolevich (https://sergio.obolevich.dev)",
+  "private": true,
+  "description": "Cliente autónomo de Messenger Retro para Windows y macOS",
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run build && electron app",
+    "test": "npm run build && node --test tests/*.test.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "typescript": "5.8.3"
+  }
+}

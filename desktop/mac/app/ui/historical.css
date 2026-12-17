@@ -1,0 +1,35 @@
+/* MSN 7.5: paneles de herramientas (captura y manual de 2005). */
+.historical-assets-dialog .client{min-width:min(450px,calc(100vw - 45px));max-width:560px}
+.historical-assets-dialog p{font:11px/1.45 Tahoma,Arial,sans-serif;margin:7px 9px}
+.historical-emoticons{display:grid;grid-template-columns:repeat(7,minmax(36px,1fr));gap:3px;max-height:286px;overflow:auto;background:white;border:1px solid #8a9caf;padding:6px;margin:8px}
+.historical-emoticons button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:42px;padding:2px;gap:2px;font:10px Tahoma,Arial,sans-serif}
+.historical-emoticons img{width:19px;height:19px;object-fit:contain}
+.historical-emoticons button:hover{background:#dceaff;border-color:#4976b7}
+.historical-alert-log{margin:9px;padding:0;border:1px solid #98abbf;background:white;max-height:260px;overflow:auto;list-style:none}
+.historical-alert-log li{display:grid;grid-template-columns:117px 1fr;gap:2px 7px;border-bottom:1px solid #e0e5ec;padding:7px;font:11px Tahoma,Arial,sans-serif}
+.historical-alert-log time{color:#526378;grid-row:span 2}
+.historical-alert-log span{overflow-wrap:anywhere}
+.historical-note{color:#657082}
+.av-setup-dialog .client{min-width:min(480px,calc(100vw - 42px));max-width:560px;padding:0}
+.av-setup{display:flex;background:white;min-height:245px;font:12px/1.45 Tahoma,Arial,sans-serif}
+.av-step-icons{width:121px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:space-around;background:linear-gradient(90deg,#d6ebff,#eef6ff);border-right:1px solid #a5bed5}
+.av-step-icons img{width:52px;height:52px;object-fit:contain;background:#fff;border:5px solid #fff;border-radius:13px}
+.av-setup section{flex:1;min-width:0;padding:19px 18px}
+.av-setup h3{font:700 14px Tahoma,Arial,sans-serif;margin:0 0 19px}
+.av-copy{min-height:66px}
+.av-preview{margin-top:14px}
+.av-preview video{max-width:200px;width:100%;max-height:130px;object-fit:contain;border:1px solid #9db7cd;background:#14293b;display:block;margin-top:8px}
+.av-preview video[hidden]{display:none}
+.av-feedback{color:#3b5680;font:11px Tahoma,Arial,sans-serif;min-height:28px}
+.av-setup-dialog .actions{margin:0;padding:9px;background:#e9e8e3;border-top:1px solid #c2c2c2;justify-content:flex-end}
+
+/* MSN 6.x/7.0: acceso a Agregar contacto debajo de la lista.
+   En 7.5 aparece arriba, junto a Buscar, conforme al cambio de 2005. */
+.main .bottom-add{order:3;flex:none;display:flex;align-items:center;min-height:24px;
+  padding:2px 9px 2px 38px;border-top:1px solid #b1c6e4;
+  background:linear-gradient(#edf5ff,#dbeafb);font:11px Tahoma,Arial,sans-serif}
+.main .bottom-add [data-act=add]{display:flex;align-items:center;gap:5px;color:#165091;
+  padding:2px 5px;text-align:left;border:1px solid transparent}
+.main .bottom-add [data-act=add] img{width:16px;height:16px;object-fit:contain}
+.main .bottom-add [data-act=add]:hover,.main .bottom-add [data-act=add]:focus-visible{
+  background:#d6e8ff;border-color:#86a8d6}

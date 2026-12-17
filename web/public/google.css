@@ -1,0 +1,224 @@
+/* Google Argentina, 2009. La vista se adapta al ancho de IE, no al escritorio. */
+.g09 {
+  background: #fff;
+  color: #000;
+  text-align: center;
+  font:
+    13px/1.25 Arial,
+    sans-serif;
+}
+.g09 a,
+.g09 summary,
+.g09 a:hover {
+  color: #00c;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.g09 a:active {
+  color: #c00;
+}
+.g09-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #c9d7f1;
+  padding: 0 5px 2px;
+  text-align: left;
+}
+.g09-bar > div:first-child {
+  position: relative;
+  display: flex;
+  gap: 2px 7px;
+  flex-wrap: wrap;
+}
+.g09-bar > div:last-child {
+  margin-left: auto;
+  text-align: right;
+}
+.g09-bar > div:last-child a:last-child {
+  font-weight: bold;
+}
+.g09 summary {
+  list-style: none;
+}
+.g09 summary::-webkit-details-marker {
+  display: none;
+}
+.g09 summary::after {
+  display: inline-block;
+  content: '';
+  border: 4px solid transparent;
+  border-top-color: currentColor;
+  margin: 0 0 -2px 2px;
+}
+.g09 details > div {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 116px;
+  padding: 4px 0;
+  border: 1px solid #a2bae7;
+  background: white;
+  z-index: 2;
+  box-shadow: 2px 2px 1px #aaa;
+}
+.g09 details a {
+  display: block;
+  padding: 2px 8px;
+  text-decoration: none;
+}
+.g09 details a:hover,
+.g09 details a:focus-visible {
+  background: #36c;
+  color: white;
+}
+.g09-logo {
+  position: relative;
+  margin: 36px auto 13px;
+  width: min(276px, 85%);
+}
+.g09-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.g09-logo span {
+  position: absolute;
+  right: -2%;
+  bottom: 8%;
+  color: #777;
+  font:
+    bold min(16px, 5cqw) / 1 Arial,
+    sans-serif;
+}
+.g09-form {
+  margin: 0 12px;
+}
+.g09-row {
+  position: relative;
+  margin: auto;
+  max-width: min(510px, calc(100cqw - 264px));
+}
+.g09 .g09-form input[name='q'] {
+  display: block;
+  width: 100%;
+  height: 32px;
+  padding: 2px 5px;
+  border: 1px solid #7f9db9;
+  border-radius: 0;
+  background: white;
+  color: #000;
+  font:
+    18px Arial,
+    sans-serif;
+}
+.g09 .g09-form input[name='q']:focus {
+  border-color: #4d78c8;
+  outline: none;
+}
+.g09-tools {
+  font-size: 11px;
+  line-height: 16px;
+  text-align: left;
+  position: absolute;
+  left: 100%;
+  top: 0;
+  white-space: nowrap;
+  padding-left: 10px;
+}
+.g09-actions,
+.g09-scope {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+.g09-actions {
+  margin: 5px 0 7px;
+  gap: 4px;
+}
+.g09 .g09-actions .xp {
+  font:
+    15px/20px Arial,
+    sans-serif;
+  padding: 3px 9px 4px;
+  color: #000;
+  text-decoration: none;
+  cursor: default;
+}
+.g09-scope {
+  gap: 3px 8px;
+}
+.g09-scope label {
+  white-space: nowrap;
+}
+.g09-scope input {
+  vertical-align: -2px;
+  accent-color: #277a21;
+}
+#g09-note {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.g09-footer {
+  margin: 43px auto 16px;
+  padding: 0 8px;
+  line-height: 1.5;
+}
+.g09-footer a {
+  white-space: nowrap;
+}
+.g09-footer p {
+  font-size: 11px;
+  color: #666;
+  margin-top: 15px;
+}
+@container (max-width: 605px) {
+  .g09-bar {
+    padding: 3px 7px;
+    font-size: 12px;
+  }
+  .g09-logo {
+    margin: 25px auto 12px;
+  }
+  .g09-form {
+    display: flex;
+    flex-direction: column;
+    max-width: 424px;
+    padding: 0 8px;
+    margin: auto;
+  }
+  .g09-row {
+    display: contents;
+  }
+  .g09-tools {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px 12px;
+    text-align: center;
+    padding: 0;
+    order: 1;
+    margin-top: 12px;
+  }
+  .g09-tools br {
+    display: none;
+  }
+  .g09-scope {
+    font-size: 12px;
+  }
+  .g09 .g09-actions .xp {
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+  .g09-footer {
+    font-size: 12px;
+    margin-top: 24px;
+  }
+}

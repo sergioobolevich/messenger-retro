@@ -1,0 +1,69 @@
+/* Ink controls occupy the normal formatting strip. No drawing space is lost. */
+.chat .ink-tools{display:none}
+.chat .compose:has(.ink:not([hidden])) .format>.ink-tools{
+  display:flex;align-items:center;flex:none;gap:0;height:100%
+}
+.chat .compose:has(.ink:not([hidden])) .format>[data-act=font],
+.chat .compose:has(.ink:not([hidden])) .format>[data-act=emotes]{display:none!important}
+.chat .compose .format .ink-tools button{
+  display:flex;align-items:center;justify-content:center;gap:3px;padding:0 2px;
+  height:21px;width:22px;margin:0;line-height:1;flex:none;color:#1b3e70;
+  box-sizing:border-box;border:1px solid transparent;border-radius:2px;
+}
+.chat .compose .format .ink-tools [data-ink=width]{width:28px}
+.chat .compose .format .ink-tools [data-ink=color]{width:29px}
+.chat .compose .format .ink-tools [data-ink=erasers]{width:11px}
+.chat .compose .format .ink-tools [data-ink=clear]{width:39px;font-size:11px}
+.chat .compose .format .ink-tools button span{margin:0;font-size:11px;display:block}
+.chat .compose .format .ink-tools [aria-pressed=true],
+.chat .compose .format .ink-tools [aria-expanded=true]{
+  border-color:#7b99bd;background:linear-gradient(#bed6f8,#f2f7ff);box-shadow:inset 1px 1px 1px #647fa150
+}
+.chat .compose .format .ink-tools button:hover:not(:disabled){
+  border-color:#cf9638;background:linear-gradient(#fffae0,#ffdc8c)
+}
+.chat .compose .format .ink-tools button:disabled{filter:grayscale(1);opacity:.48}
+.ink-tools [data-ink=redo] svg{transform:scaleX(-1)}
+.ink-tools [data-ink=width] i:first-child{display:block;background:var(--ink-tone);height:var(--ink-size);width:14px;border-radius:2px}
+.ink-tools [data-ink=color] i:first-child{display:block;border:1px solid #536480;background:var(--ink-tone);height:13px;width:14px;box-shadow:inset 0 0 0 1px #fff}
+.ink-tools .ink-down{display:block;width:0;height:0;border:3px solid transparent;border-top-color:#344b61;transform:translateY(2px)}
+.ink-tools .ink-sep{height:15px;border-left:1px solid #acc1d9;border-right:1px solid white;margin:0 2px}
+.chat .compose .ink-tools :is(img,svg){width:16px;height:16px;object-fit:contain;margin:0}
+.chat .compose .ink canvas{
+  object-fit:contain;outline-offset:-1px;outline-color:#9db5d2;
+  -webkit-user-select:none;user-select:none;touch-action:none
+}
+.chat .ink canvas[data-instrument=small]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Ccircle cx='5' cy='5' r='4' fill='white' stroke='black'/%3E%3C/svg%3E") 5 5,crosshair}
+.chat .ink canvas[data-instrument=large]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='21' height='21'%3E%3Ccircle cx='10' cy='10' r='9' fill='white' stroke='black'/%3E%3C/svg%3E") 10 10,crosshair}
+.chat .ink canvas[data-instrument=stroke]{cursor:cell}
+.chat .ink-limit{pointer-events:none;position:absolute;left:2px;bottom:2px;background:#ffffe1;border:1px solid #333;color:#111;padding:3px 6px;font-size:11px}
+.chat .compose:has(.ink canvas[data-pending]) .ink-tools{pointer-events:none;opacity:.55}
+.ink-fly:popover-open{
+  position:fixed;inset:auto;margin:0;min-width:116px;max-width:95vw;
+  border:1px solid #697f9e;box-shadow:2px 2px 4px #26374b4d;padding:2px;
+  background:linear-gradient(90deg,#e7ebf3 25px,white 25px);color:#162944;
+  font:11px Tahoma,Retro,Arial,sans-serif;app-region:no-drag
+}
+.ink-fly[data-menu=color]:popover-open{
+  display:grid;grid-template-columns:repeat(8,20px);background:#f9fbfe;padding:3px
+}
+.ink-fly [data-ink]{
+  border:1px solid transparent;display:flex;align-items:center;gap:7px;text-align:left;
+  height:22px;padding:1px 5px;white-space:nowrap;width:100%;font:inherit;
+}
+.ink-fly[data-menu=color] button{width:20px;height:20px;padding:2px}
+.ink-fly[data-menu=color] i{border:1px solid #617088;width:14px;height:14px}
+.ink-fly[data-menu=width] i{width:15px;background:#18263c;border-radius:3px}
+.ink-fly[data-menu=erasers] button:before{content:"";width:14px;font-weight:bold;line-height:1}
+.ink-fly[data-menu=erasers] button[aria-pressed=true]:before{content:"✓"}
+.ink-fly button[aria-pressed=true]{border-color:#89a4c6;background:#e4efff}
+.ink-fly button:is(:hover,:focus-visible):not(:disabled){background:#ffd992;color:#121212;outline:0;border-color:#dd9d3b}
+.ink-fly button:disabled{color:#777}
+.ink-fly [data-ink=clear]{border-top:1px solid #bcbcbc}
+@media(max-width:625px){
+  .chat .compose:has(.ink:not([hidden])) .format>[data-act=clip] span{display:none}
+  .chat .compose:has(.ink:not([hidden])) .format>button{padding-inline:2px}
+}
+@media(forced-colors:active){
+  .ink-tools [data-ink=color] i:first-child,.ink-fly[data-menu=color] i{forced-color-adjust:none}
+}

@@ -1,0 +1,303 @@
+body.locked :is(#desk, #bar) {
+  display: none;
+}
+#welcome {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 12.2% minmax(0, 1fr) 12.2%;
+  background: #00309c;
+  color: white;
+  font-family: Tahoma, Retro, Arial, sans-serif;
+}
+.welcome-body {
+  position: relative;
+  background: radial-gradient(ellipse 51% 99% at 0 0, #a8c5fa 0%, #83a9f3 33%, #5a7edc 77%, #5a7edc 100%);
+  display: grid;
+  place-items: center;
+  overflow: auto;
+}
+.welcome-top {
+  border-bottom: 2px solid;
+  border-image: linear-gradient(to right, #4f83eb, #f0feff 29%, #6389ee 75%, #1d50ac) 1;
+}
+#welcome footer {
+  border-top: 3px solid;
+  border-image: linear-gradient(to right, #0645bd, #faa24d 29%, #fcbd59 32%, #a6847e 65%, #2856be) 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: linear-gradient(100deg, #00309c 37%, #3860c7);
+  padding: 0 4%;
+}
+#welcome footer button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 16px;
+  text-shadow: 1px 2px #17389b;
+  white-space: nowrap;
+}
+#welcome footer button:hover {
+  text-decoration: underline;
+}
+#welcome footer p {
+  width: 345px;
+  font-size: 13px;
+}
+.welcome-core {
+  width: min(880px, 99%);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  position: relative;
+  padding: 64px 0;
+}
+.welcome-core:before {
+  content: '';
+  width: 1px;
+  inset: 0 auto 0 50%;
+  position: absolute;
+  background: linear-gradient(transparent, #a2c0fd 20%, #f9feff, #a2c0fd 80%, transparent);
+}
+.welcome-brand {
+  text-align: right;
+  padding: 0 43px 16px 8px;
+}
+.welcome-brand p {
+  font:
+    500 21px/1.28 Tahoma,
+    Retro,
+    sans-serif;
+  text-wrap: balance;
+  max-width: 324px;
+  margin-left: auto;
+  text-shadow: 1px 1px #2457b1;
+}
+.wx-logo {
+  position: relative;
+  display: inline-block;
+  height: 133px;
+  width: 222px;
+  text-align: left;
+  filter: drop-shadow(1px 2px 1px #214ba670);
+  font:
+    15px Arial,
+    sans-serif;
+}
+.wx-logo svg {
+  position: absolute;
+  right: 22px;
+  top: 0;
+  overflow: visible;
+}
+.wx-logo small {
+  position: absolute;
+  left: 6px;
+  top: 68px;
+  font-size: 14px;
+  letter-spacing: -0.5px;
+}
+.wx-logo sup {
+  font-size: 7px;
+}
+.wx-logo b {
+  font:
+    600 45px/0.96 'Trebuchet MS',
+    Arial,
+    sans-serif;
+  letter-spacing: -2.8px;
+  position: absolute;
+  left: 3px;
+  top: 82px;
+}
+.wx-logo strong {
+  font:
+    700 29px/1 Arial,
+    sans-serif;
+  color: #ff760b;
+  letter-spacing: -2px;
+  position: absolute;
+  right: 5px;
+  top: 74px;
+}
+.welcome-list {
+  padding-left: 36px;
+  display: grid;
+  gap: 6px;
+  width: min(100%, 367px);
+}
+.welcome-list > button {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-radius: 8px;
+  text-align: left;
+  text-shadow: 1px 1px 2px #163f9c;
+  border: 1px solid transparent;
+  padding: 6px;
+  font-size: 20px;
+  opacity: 0.86;
+}
+.welcome-list > button:first-child,
+.welcome-list > button:is(:hover, :focus-visible) {
+  opacity: 1;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(90deg, #0b399fff, #214bbaab, transparent) padding-box,
+    linear-gradient(90deg, #b9d6ff88, transparent 98%) border-box;
+}
+.welcome-list:has(> button:not(:first-child):is(:hover, :focus-visible)) > button:first-child {
+  background: none;
+}
+.welcome-list .account-pic {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  padding: 5px;
+  border-radius: 6px;
+  background: linear-gradient(145deg, #e3f4ff, #6198e0);
+  box-shadow: 1px 2px 3px #123e9488;
+  border: 2px solid #d2e6fe;
+}
+.welcome-list > button:first-child .account-pic {
+  padding: 0;
+}
+.welcome-list > button:is(:hover, :focus-visible, :first-child) .account-pic {
+  border-color: #ffda49;
+}
+.welcome-list > button i {
+  display: none;
+  font:
+    23px/26px Arial,
+    sans-serif;
+  border-radius: 6px;
+  margin-left: auto;
+  border: 2px solid white;
+  background: linear-gradient(150deg, #aee974, #42ae2d 46%, #24930b);
+  box-shadow: 1px 1px 3px #123880;
+  min-width: 30px;
+  text-shadow: 1px 1px #327605;
+  text-align: center;
+  margin-right: 14px;
+}
+.welcome-list > button:is(:hover, :focus-visible) i {
+  display: block;
+}
+.welcome-note {
+  padding: 12px 14px;
+  border-radius: 4px;
+  color: #132c53;
+  background: #ffffdf;
+  box-shadow: 2px 3px 5px #1543a5a8;
+  border: 1px solid #333;
+  font-size: 12px;
+}
+.welcome-note p {
+  margin: 6px 0 9px;
+}
+.welcome-wait {
+  font:
+    bold italic 42px Tahoma,
+    Retro,
+    sans-serif;
+  text-shadow: 2px 3px 1px #1e4fa7;
+}
+#welcome [hidden],
+#welcome.poweroff > *:not(.off-message) {
+  display: none;
+}
+#welcome.poweroff {
+  background: #070708;
+  display: grid;
+  grid-template-rows: 1fr;
+  place-items: center;
+}
+.off-message {
+  color: #f38322;
+  font:
+    18px Arial,
+    sans-serif;
+  text-align: center;
+}
+.off-message button {
+  display: block;
+  margin: 25px auto;
+  color: #111;
+  font-size: 12px;
+}
+@media (max-width: 719px) {
+  #welcome {
+    grid-template-rows: 8% minmax(0, 1fr) 9%;
+  }
+  .welcome-core {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 18px 0;
+  }
+  .welcome-core:before {
+    display: none;
+  }
+  .welcome-brand {
+    text-align: center;
+    padding: 0;
+  }
+  .welcome-brand p {
+    margin: auto;
+    font-size: 16px;
+  }
+  .welcome-list {
+    width: min(94%, 300px);
+    margin: auto;
+    padding: 0;
+  }
+  .welcome-list > button {
+    font-size: 18px;
+  }
+  .welcome-list .account-pic {
+    width: 46px;
+    height: 46px;
+  }
+  #welcome footer p {
+    display: none;
+  }
+  #welcome footer button {
+    font-size: 14px;
+  }
+}
+@media (max-height: 530px) {
+  #welcome {
+    grid-template-rows: 5% minmax(0, 1fr) 44px;
+  }
+  .welcome-core {
+    padding: 9px 0;
+  }
+  .welcome-list > button {
+    padding: 4px;
+  }
+  #welcome footer p {
+    display: none;
+  }
+}
+.welcome-list .xp-nick {
+  display:block;
+  font:13px/1.25 Tahoma,Retro,sans-serif;
+  text-shadow:1px 1px #194397;
+  margin:-4px 0 5px 78px;
+}
+.welcome-list .xp-nick input[type=text] {
+  display:block;
+  width:min(100%,212px);
+  margin:4px 0;
+  background:#fff;
+  border:1px solid #163ba2;
+  box-shadow:inset 1px 1px 2px #a7bcda,0 1px 1px #f8fdff;
+  border-radius:3px;
+  padding:4px 6px;
+  font:14px Tahoma,Retro,sans-serif;
+  color:#123276;
+}
+.xp-nick small {display:block;font-size:12px;line-height:1.3;max-width:220px}
+@media (max-width:720px){.welcome-list .xp-nick{margin-left:68px}}
+@media (max-height:560px){.xp-nick small{display:none}.welcome-list .xp-nick {margin:0 4px}}

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MercadoLibre · Prueba en Internet Explorer</title>
+<style>
+ body{margin:10px;background:#eef4fb;color:#163650;font:14px system-ui,sans-serif}
+ header,#checks{display:flex;align-items:center;gap:5px 14px;flex-wrap:wrap}
+ button{font:inherit;padding:5px 10px;cursor:pointer}
+ #checks{margin:8px 0}
+ #checks,.ok{color:#12652a}
+ .error{color:#a01410;font-weight:bold}
+ main{overflow:hidden;margin:auto}
+ iframe{border:0;transform-origin:top left}
+</style>
+<header>
+ <button id="run">Probar MercadoLibre</button>
+ <button data-page="home" disabled>Portada</button>
+ <button data-page="category" disabled>Categoría</button>
+ <button data-page="product" disabled>Publicación</button>
+ <output id="result" aria-live="polite">Prueba local con datos temporales. Sin pagos reales.</output>
+</header>
+<div id="checks"></div>
+<main><iframe width="1200" height="850" title="Escritorio de prueba"></iframe></main>
+<script>
+'use strict'
+const $=s=>document.querySelector(s), frame=$('iframe'), out=$('#result'), run=$('#run'), checks=$('#checks')
+const win=()=>frame.contentWindow, doc=()=>frame.contentDocument, q=s=>doc()?.querySelector(s)
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+function fit(){
+ const k=Math.min(1,document.body.clientWidth/frame.width,Math.max(.25,(innerHeight-$('main').offsetTop-8)/frame.height))
+ frame.style.transform='scale('+k+')'
+ Object.assign($('main').style,{width:frame.width*k+'px',height:frame.height*k+'px'})
+}
+addEventListener('resize',fit)
+fit()
+function check(ok,reason){if(!ok)throw Error(reason)}
+function pass(label){
+ const result=document.createElement('span')
+ result.textContent='✓ '+label
+ checks.append(result)
+ fit()
+}
+function get(s){const el=q(s);check(el,'Falta '+s);return el}
+function visible(s){return !!q(s)?.getClientRects().length}
+function click(s){const el=get(s);check(!el.disabled&&visible(s),'No se puede pulsar '+s);el.click()}
+async function until(test,reason,ms=8000){
+ const end=performance.now()+ms
+ while(!test()){
+   check(performance.now()<end,reason)
+   await delay(35)
+ }
+}
+function fakeStorage(){
+ window.externalAttempts=0
+ window.open=()=>{window.externalAttempts++;return null}
+ for(const name of ['localStorage','sessionStorage']){
+ const values=new Map([['msn-retro-v1:sound','false'],['msn-retro-v1:alerts','false']])
+ Object.defineProperty(window,name,{configurable:true,value:{
+   get length(){return values.size},
+   key:i=>[...values.keys()][i]??null, getItem:k=>values.get(String(k))??null,
+   setItem:(k,v)=>values.set(String(k),String(v)), removeItem:k=>values.delete(String(k)),clear:()=>values.clear()
+ }})
+ }
+}
+async function test(){
+ const response=await fetch('./index.html',{cache:'no-store'})
+ check(response.ok,'No se pudo cargar el escritorio')
+ const source=(await response.text()).replace(/<meta\s+name=["']xp-live["'][^>]*>/gi,'')
+ // Sólo para el documento descartable de prueba. No se toca el perfil de XP del navegador.
+ const previous=doc()
+ check(source.includes('<head>'),'No se pudo aislar el escritorio')
+ frame.srcdoc=source.replace('<head>','<head><meta http-equiv="Content-Security-Policy" content="form-action \'none\'; connect-src \'self\'; img-src \'self\' data: blob:"><script>('+fakeStorage.toString()+')()<\/script>')
+ await until(()=>doc()!==previous&&visible('[data-welcome=guest]'),'No se cargó la bienvenida de XP',15000)
+ check(!q('meta[name=xp-live]'),'No se desactivó XMPP para la prueba')
+ click('[data-welcome=guest]')
+
+ await until(()=>visible('.main .login')&&visible('#tray [data-act=network]'),'No se inició el escritorio')
+ click('#tray [data-act=network]')
+ click('.dialup input[value=fast]')
+ click('.dialup [data-net=connect]')
+ await until(()=>visible('#tray .net-online'),'Falta la conexión de banda ancha')
+ const ie=get('.shortcut[data-act=ie]')
+ ie.click()
+ check(!q('.fotolog'),'Un clic abrió Internet Explorer')
+ ie.dispatchEvent(new (win().MouseEvent)('dblclick',{bubbles:true,cancelable:true,detail:2}))
+ await ready('.ie-tool[data-fl=favorites]')
+ pass('XP e Internet Explorer')
+
+ click('.ie-tool[data-fl=favorites]')
+ click('.ie-pane [data-fl="to:ml"]')
+ if(visible('.ie-pane [data-fl=hide]'))click('.ie-pane [data-fl=hide]')
+ await ready(views.home)
+ check(address()==='http://www.mercadolibre.com.ar/','Dirección de portada incorrecta')
+ pages.home=address()
+ await photos('.ml-home .ml-card img')
+ check(visible('.ml-home .ml-price'),'Faltan precios en la portada')
+ pass('Favoritos y portada')
+
+ click('[data-ml="ml/c/celulares"]')
+ await ready(views.category)
+ check(address().endsWith('/categorias/celulares'),'Dirección incorrecta de Celulares')
+ pages.category=address()
+ await photos('.ml-result img')
+ pass('Celulares')
+
+ const search=get('form.ml-search input[name=q]')
+ search.value='Nokia'
+ search.dispatchEvent(new (win().Event)('input',{bubbles:true}))
+ check(visible('.ml-suggest [data-ml]'),'Faltan sugerencias')
+ search.form.requestSubmit()
+ await ready('.ml-result .ml-price')
+ pages.search=address()
+ check(pages.search.includes('listado.mercadolibre.com.ar/Nokia'),'Dirección de búsqueda incorrecta')
+ const rows=Array.from(doc().querySelectorAll('.ml-result'))
+ check(rows.length>0&&rows.every(r=>/Nokia/i.test(r.textContent)),'La búsqueda devuelve resultados ajenos a Nokia')
+ pass('Búsqueda y sugerencias')
+
+ const price=get('.ml-result .ml-price').textContent
+ click('.ml-result [data-ml^="ml/p/"]')
+ await ready(views.product)
+ pages.product=address()
+ check(pages.product.includes('articulo.mercadolibre.com.ar/MLA-'),'Dirección de artículo incorrecta')
+ check(get('.ml-product .ml-price').textContent===price&&/Nokia/i.test(get('.ml-product h1').textContent),'El artículo o precio cambió')
+ await photos('.ml-product img')
+ click('.ml-tabs [data-action=ficha]')
+ check(visible('[data-tab=ficha]')&&!visible('[data-tab=descripcion]'),'No cambió la ficha')
+ pass('Publicación y ficha')
+
+ click('[data-action=ask]')
+ const field=get('.ml-question textarea')
+ check(doc().activeElement===field,'No se enfocó la pregunta')
+ const message='¿Incluye <cargador> y manuales?'
+ field.value=message
+ click('.ml-question button')
+ const reply=get('.ml-question [role=status]')
+ check(reply.textContent.includes(message)&&!reply.querySelector('cargador')&&!field.value,'La pregunta no aparece como texto')
+ pass('Pregunta local')
+
+ click('.ml-buy')
+ check(visible('.ml-confirm')&&get('.ml-confirm').textContent.includes(price),'Precio de prueba incorrecto')
+ click('.ml-confirm [data-action=cancel]')
+ check(!visible('.ml-confirm')&&visible('.ml-buy'),'No se canceló la compra de prueba')
+ click('.ml-buy')
+ click('.ml-confirm [data-action=confirm]')
+ check(!visible('.ml-buy')&&/ningún pago/i.test(get('.ml-confirm').textContent),'Falló la confirmación simulada')
+ pass('Compra simulada')
+
+ click('.ie-tool[data-fl=back]')
+ await ready('.ml-result')
+ check(address()===pages.search&&get('form.ml-search input[name=q]').value==='Nokia','Atrás no volvió a los resultados')
+ click('.ie-tool[data-fl=forward]')
+ await ready(views.product)
+ check(address()===pages.product&&!get('.ml-question [role=status]').textContent&&get('.ml-confirm').hidden,'Adelante no restauró la publicación limpia')
+ pass('Atrás y Adelante')
+
+ await go('category')
+ await go('product')
+ await go('home')
+ pass('Barra de direcciones')
+ get('#fl-addr').value='google.com.ar'
+ get('form.ie-location').requestSubmit()
+ await ready('.g09-form')
+ get('.g09-form input[name=q]').value='Mercado Libre Nokia'
+ get('.g09-form').requestSubmit()
+ await ready('.ml-result')
+ check(address()===pages.search,'Google no devolvió el catálogo local')
+ pass('Google Argentina')
+ const old=[frame.width,frame.height]
+ frame.width='390';frame.height='844';fit()
+ await until(()=>win().innerWidth===390,'No se ajustó la vista móvil')
+ for(const id of ['home','category','product']){
+   await go(id)
+   const viewport=get('.fl-view')
+   check(viewport.scrollWidth<=viewport.clientWidth+2,'Desborde horizontal en '+id+' de '+(viewport.scrollWidth-viewport.clientWidth)+' px')
+ }
+ pass('Móvil a 390 px')
+ frame.width=old[0];frame.height=old[1];fit()
+ await go('home')
+}
+const pages={}
+const views={home:'.ml09 .ml-home',category:'.ml09 .ml-catbar',product:'.ml09 .ml-buy'}
+const address=()=>get('#fl-addr').value
+async function ready(selector){
+ await until(()=>visible(selector)&&!q('.fl-view[aria-busy=true]'),'No se cargó '+selector)
+ check(win().externalAttempts===0,'Se intentó abrir un sitio externo')
+}
+async function photos(selector){
+ await until(()=>{
+   const images=doc().querySelectorAll(selector)
+   return images.length&&Array.from(images).every(i=>i.complete&&i.naturalWidth>0)
+ },'Faltan fotos en '+selector)
+}
+async function go(id){
+ get('#fl-addr').value=pages[id]
+ get('form.ie-location').requestSubmit()
+ await ready(views[id])
+ check(address()===pages[id],'Se modificó la dirección de '+id)
+}
+const buttons=[...document.querySelectorAll('button[data-page]')]
+function controls(active){for(const b of buttons)b.disabled=!active}
+function fail(error){
+ out.className='error'
+ out.textContent='Fallo · '+error.message
+ fit()
+}
+for(const b of buttons)b.onclick=async()=>{
+ controls(false)
+ run.disabled=true
+ try{await go(b.dataset.page)}
+ catch(error){fail(error)}
+ finally{controls(true);run.disabled=false}
+}
+run.onclick=async()=>{
+ run.disabled=true
+ controls(false)
+ checks.replaceChildren()
+ out.className=''
+ out.textContent='Probando MercadoLibre…'
+ fit()
+ try{
+   await test()
+   out.className='ok'
+   out.textContent=checks.childElementCount+' pruebas aprobadas · 0 fallas'
+   controls(true)
+ }catch(error){fail(error)}
+ finally{run.disabled=false;fit()}
+}
+</script>
+</html>

@@ -1,0 +1,103 @@
+from pathlib import Path
+root=Path(__file__).resolve().parents[1]
+p=root/'shared/i18n.ts'
+s=p.read_text()
+translations={
+ 'Idioma de la aplicación':'Application language',
+ 'El idioma no cambia el teclado ni traduce los mensajes.':'Changing the language does not change your keyboard or translate messages.',
+ 'Tu sesión compartida de Messenger':'Your Shared Messenger Session',
+ 'Invitá a tus amigos. Quien tenga el enlace podrá entrar directamente a esta sesión, sin escribir la contraseña.':'Invite your friends. Anyone with this link can join your session without entering a password.',
+ 'Al abrir este enlace entrarán directamente a tu sesión compartida de Windows XP. Cualquiera que lo reciba puede entrar. Compartilo solo con personas de confianza.':'Opening this link joins your shared Windows XP session. Anyone with the link can enter. Only share it with people you trust.',
+ 'Compartir fondo':'Share Background',
+ 'Se enviará una invitación. Cada persona puede aceptar o rechazar el fondo.':'An invitation will be sent. Each person can accept or decline the background.',
+ 'Al compartir tu imagen se usará una conexión directa que puede revelar tu IP.':'Sharing your picture uses a direct connection that may reveal your IP address.',
+ 'Fondos de conversación':'Conversation Backgrounds',
+ 'Las imágenes que agregues se borran al cerrar sesión.':'Images you add are deleted when you sign out.',
+ 'Se enviará la imagen a quienes la acepten. La conexión directa puede revelar tu IP.':'The image will be sent to people who accept it. A direct connection may reveal your IP address.',
+ 'Iniciando sesión...':'Signing in...',
+ 'Para conversar en grupo, entrá con otras personas a la misma sesión de XP y abrí un chat con una de ellas.':'To start a group conversation, join the same XP session as other people and open a chat with one of them.',
+ 'No hay más personas disponibles en tu sesión. Cuando se conecte alguien más, podrás invitarlo desde aquí.':'No other people are available in your session. When someone joins, you can invite them from here.',
+ 'Seleccioná las personas que querés invitar a esta conversación.':'Select the people you want to invite to this conversation.',
+ 'Para llamar necesitás otro usuario conectado a la misma sesión. Los contactos de prueba no atienden llamadas.':'To make a call, another user must be connected to the same session. Demo contacts cannot answer calls.',
+ 'Todavía no hay otros participantes en esta conversación.':'There are no other participants in this conversation yet.',
+ 'El contacto salió de Windows XP.':'The contact has left Windows XP.',
+ 'El contacto salió de Messenger.':'The contact has left Messenger.',
+ 'El contacto está sin conexión. El mensaje quedará en el historial local.':'The contact is offline. Your message will remain in the local conversation history.',
+ 'Tu turno. Jugás con X.':'Your turn. You are X.',
+ '¿Desea cerrar la sesión de Visitante?':'Do you want to log off Guest?',
+ 'Se cerrarán todas las ventanas. Guardá tus archivos antes de continuar.':'All windows will close. Save your files before continuing.',
+ 'Cerrar sesión de Windows':'Log Off Windows',
+ 'Al compartir, el título reemplaza tu mensaje personal. Puede incluir nombres de archivos de tu PC.':'When sharing, the title replaces your personal message. It may include names of files on your computer.',
+ 'Todavía no hay alertas en esta sesión.':'There are no alerts in this session yet.',
+ 'MSN Direct era un servicio de Microsoft de la época. Ya no existe y no se conecta a ningún servidor en este emulador.':'MSN Direct was a Microsoft service of that era. It no longer exists and this emulator does not contact its servers.',
+ 'Permití cámara y micrófono desde el navegador cuando iniciás una llamada. Usá los controles de la conversación para comprobar el audio y la imagen. Los dispositivos se liberan al terminar.':'Allow browser access to the camera and microphone when starting a call. Use the conversation controls to test audio and video. Devices are released when the call ends.',
+ 'La cámara se configura desde los permisos del navegador y los controles de videollamada. No se inicia automáticamente.':'Camera settings use browser permissions and video-call controls. The camera never starts automatically.',
+ 'Elegí un evento para escuchar el sonido.':'Choose an event to preview its sound.',
+ 'El código cambia al volver a entrar a XP. El apodo por sí solo no confirma la identidad.':'The code changes whenever you re-enter XP. A nickname alone does not verify identity.',
+ 'Elegí una imagen JPG, PNG o WebP, o un audio MP3, WAV, Ogg, WebM o M4A de hasta 2 minutos. Máximo 8 MB por archivo.':'Choose a JPG, PNG, or WebP image, or MP3, WAV, Ogg, WebM, or M4A audio up to 2 minutes. Maximum 8 MB per file.',
+ 'El archivo se vuelve a codificar en tu navegador. Cada destinatario debe aceptar la conexión directa, que puede revelar tu IP. El archivo se pierde al cerrar sesión.':'The file is re-encoded in your browser. Each recipient must accept a direct connection, which may reveal your IP address. Files are lost when you sign out.',
+ 'Con un contacto de prueba solo verás una vista previa local.':'With a demo contact you will only see a local preview.',
+ 'No tenés mensajes nuevos.':'You have no new messages.',
+ 'El correo está simulado en esta versión.':'Mail is simulated in this version.',
+ 'Microsoft, Windows, Windows XP, MSN y Windows Live son marcas de Microsoft Corporation. Proyecto independiente, sin afiliación con Microsoft. El arte y los sonidos de Windows XP y MSN pertenecen a Microsoft; los demás recursos, a sus autores (ver CREDITS.md).':'Microsoft, Windows, Windows XP, MSN and Windows Live are trademarks of Microsoft Corporation. Independent project, not affiliated with Microsoft. Windows XP and MSN artwork and sounds belong to Microsoft; other assets belong to their respective authors (see CREDITS.md).',
+ 'Abre un sitio externo en otra pestaña.':'Opens an external website in another tab.',
+ 'El enlace es de otra sesión. Al cambiar se cerrará este escritorio y perderás los adjuntos sin guardar.':'This link belongs to a different session. Switching closes this desktop and you will lose unsaved attachments.',
+ 'Los enlaces abren otra pestaña con su propio sonido.':'Links open a separate tab with its own audio.',
+ 'Doble clic para conversar. Mensajes en texto simple y estados de presencia.':'Double-click to chat. Plain-text messages and presence states.',
+ 'Elegí fuente, color y estilo para los mensajes. Doble clic para conversar.':'Choose message font, color, and style. Double-click to chat.',
+ 'Voz y envío de archivos. Escribí :) y vas a ver el emoticono al enviar.':'Voice and file transfers. Type :) to see an emoticon when you send.',
+ 'Grupos de contactos, selector de emoticonos y aviso de escritura.':'Contact groups, emoticon picker, and typing notifications.',
+ 'El mensajero integrado en XP, con conversaciones de vídeo y voz.':'The messenger built into XP, with video and voice conversations.',
+ 'Contactos y tareas en dos paneles. Cámara web desde la conversación.':'Contacts and tasks in two panels. Webcam from the conversation window.',
+ 'Imágenes para mostrar, fondos y acceso a juegos desde Iniciar sitio.':'Display pictures, backgrounds, and access to games from Launch Site.',
+ 'Elegí el estado antes de entrar. Mensaje personal, zumbidos, guiños y dibujos.':'Choose your status before signing in. Personal messages, nudges, winks, and drawings.',
+ 'Mantené F2 para grabar hasta 15 segundos. Fondos dinámicos y clips de voz.':'Hold F2 to record up to 15 seconds. Dynamic backgrounds and voice clips.',
+ 'Personalizá el color de Messenger y filtrá los contactos mientras escribís.':'Customize Messenger colors and filter contacts as you type.',
+ 'Emoticonos y guiños recientes. Cerrá sesión desde el menú de estado.':'Recently used emoticons and winks. Sign out from the status menu.',
+ 'Estilo de Windows Vista y un nuevo emoticono de conejo.':'Windows Vista style and a new rabbit emoticon.',
+ 'Escenas, favoritos, cuatro estados y tamaño de contactos personalizable.':'Scenes, Favorites, four presence states, and adjustable contact sizes.',
+ 'Pestañas y vistas compacta o ampliada. Se retiró la escritura a mano.':'Tabbed conversations and compact or expanded layouts. Handwriting was removed.',
+ 'Conserva las pestañas y las novedades de 2011. Elegí entre vista ampliada y compacta.':'Keeps tabs and the 2011 features. Choose expanded or compact view.',
+ 'Elegí Archivo → Cerrar sesión para ver el inicio.':'Choose File → Sign Out to return to the sign-in screen.',
+ 'Tu apodo es visible en esta sesión':'Your nickname is visible in this session',
+ 'Visitante · Modo local':'Guest · Local Mode',
+ 'No hay contactos para mostrar.':'No contacts to display.',
+ 'No hay contactos conectados.':'No contacts online.',
+ 'Sin resultados.':'No results.',
+ 'Un contacto':'A Contact',
+ 'Contactos conectados':'Online Contacts',
+ 'Mostrar todos los contactos':'Show All Contacts',
+ 'Todos los contactos':'All Contacts',
+ 'Otros contactos':'Other Contacts',
+ 'Ordenar por nombre':'Sort by Name',
+ 'Ordenar por grupos':'Sort by Groups',
+ 'Ordenar por estado':'Sort by Status',
+ 'Lista de contactos':'Contact List',
+ 'Leer mensajes pendientes':'Read Pending Messages',
+ 'Ocultar Messenger Retro':'Hide Messenger Retro',
+ 'Salir de Messenger Retro':'Quit Messenger Retro',
+ 'Ventana':'Window',
+ 'Cerrar ventana':'Close Window',
+ 'Solicitando código…':'Requesting Code…',
+ 'Ingresá el número completo con + y el código de país.':'Enter your full phone number, including + and country code.',
+ 'No se pudo iniciar la sesión. Intentá de nuevo.':'Could not sign in. Please try again.',
+ 'Tipo de sesión':'Session Type',
+ 'Solo verás a quienes usen esta clave.':'You will only see people using this key.',
+ 'Tu apodo será visible para los demás visitantes.':'Other visitors will see your nickname.',
+ 'Modo local · Contactos de prueba':'Local Mode · Demo Contacts',
+ 'Contraseña o enlace de invitación':'Password or Invitation Link',
+ 'Conversaciones abiertas':'Open Conversations',
+}
+import re
+existing=set(re.findall(r"'((?:[^'\\]|\\.)*)'\s*:\s*'",s.split('export const uiEn:',1)[1].split('\n}',1)[0]))
+insert=[]
+for k,v in translations.items():
+ if k in existing:continue
+ if '\n' in k+v:raise Exception(k)
+ def js(x):return "'"+x.replace('\\','\\\\').replace("'","\\'")+"'"
+ insert.append('  '+js(k)+':'+js(v)+',')
+needle='\n}\n\n/** Browser/OS language, with an explicit preference taking precedence. */'
+assert needle in s
+s=s.replace(needle,'\n  // Additional English UI, historical edition descriptions and contextual help.\n'+'\n'.join(insert)+needle)
+p.write_text(s)
+print('Added',len(insert),'translations')

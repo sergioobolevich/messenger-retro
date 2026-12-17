@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Messenger · Prueba de cuatro sesiones</title>
+<style>
+  body{margin:18px auto;padding:0 16px;max-width:1350px;color:#17324e;background:#eef4fa;font:15px/1.45 system-ui,sans-serif}
+  h1{margin:0 0 .35em;font-size:21px}
+  p{margin:0 0 12px}
+  header{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+  button{font:inherit;cursor:pointer;padding:6px 16px}
+  button:disabled{cursor:progress}
+  output{font-weight:bold}
+  [data-state="ok"]{color:#165c33}
+  [data-state="error"]{color:#a61e12}
+  ol{padding-left:1.5em;margin:12px 0}
+  main:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  section{min-width:0}
+  h2{font-size:14px;margin:0 0 4px}
+  .screen{overflow:hidden;background:#d8e4ef;aspect-ratio:1024/750;box-shadow:0 0 0 1px #a7c0d6}
+  iframe{border:0;display:block;transform-origin:0 0}
+  @media(max-width:680px){main{grid-template-columns:1fr}}
+</style>
+<h1>MSN Messenger · Sesiones compartidas e invitaciones</h1>
+<p>Esta prueba usa el servicio local de chat. Cerrá otras sesiones del mismo servidor antes de empezar.</p>
+<header>
+  <button id="run" type="button">Probar cuatro sesiones</button>
+  <output id="result" role="status" aria-live="polite">Listo para probar</output>
+</header>
+<ol id="checks" aria-label="Pasos de la prueba" aria-live="polite"></ol>
+<main hidden>
+  <section><h2>Sesión A</h2><div class="screen"><iframe title="Windows XP de A" width="1024" height="750"></iframe></div></section>
+  <section><h2>Sesión B</h2><div class="screen"><iframe title="Windows XP de B" width="1024" height="750"></iframe></div></section>
+<section><h2>Sesión C</h2><div class="screen"><iframe title="Windows XP de C" width="1024" height="750"></iframe></div></section>
+<section><h2>Sesión D</h2><div class="screen"><iframe title="Windows XP de D" width="1024" height="750"></iframe></div></section>
+</main>
+<script>
+  'use strict'
+  const run = document.querySelector('#run')
+  const result = document.querySelector('#result')
+  const checks = document.querySelector('#checks')
+  const screens = document.querySelector('main')
+  const [a,b,c,d] = screens.querySelectorAll('iframe')
+  const service = new URL('/http-bind', location.href).href
+  const connected = f => f.contentWindow.performance.getEntriesByName(service).some(e => e.initiatorType === 'fetch')
+  const find = (f,s) => f.contentDocument?.querySelector(s)
+  const all = (f,s) => [...f.contentDocument.querySelectorAll(s)]
+  const text = (f,s) => find(f,s)?.textContent.trim() || ''
+  const people = f => all(f,'.main .roster .friend')
+  const network = f => text(f,'.msn-network')
+  const solo = f => network(f).includes('Estás solo') && people(f).length > 0 &&
+    people(f).every(row => row.dataset.val.endsWith('@example.test'))
+  const peer = (f,name) => {
+    const rows = people(f)
+    return network(f).includes('1 persona') && rows.length === 1 &&
+      /^[a-f0-9]{32}@xp\.local\/xp$/.test(rows[0].dataset.val) &&
+      rows[0].title.startsWith(name + ' <') && rows[0].dataset.val
+  }
+  const assert = (ok,reason) => { if (!ok) throw new Error(reason) }
+  function click(f,s) {
+    const control = find(f,s)
+    assert(control && !control.disabled, 'Control no disponible ' + s)
+    control.click()
+  }
+  function write(f,s,value) {
+    const input = find(f,s)
+    assert(input && !input.readOnly && !input.disabled, 'Campo no editable ' + s)
+    input.value = value
+    input.dispatchEvent(new f.contentWindow.Event('input', {bubbles:true}))
+  }
+  function resize() {
+    for (const f of [a,b,c,d]) f.style.transform = 'scale(' + (f.parentElement.clientWidth / f.width) + ')'
+  }
+  window.addEventListener('resize', resize)
+  async function step(label, action) {
+    const item = document.createElement('li')
+    item.textContent = label + '…'
+    checks.append(item)
+    result.textContent = 'En curso · Paso ' + checks.childElementCount
+    const end = performance.now() + 33000
+    async function until(condition,reason) {
+      while (!condition()) {
+        if (performance.now() >= end) throw new Error(reason)
+        await new Promise(resolve => setTimeout(resolve,75))
+      }
+    }
+    try {
+      await action(until)
+      item.dataset.state = 'ok'
+      item.textContent = '✓ ' + label
+    } catch (error) {
+      item.dataset.state = 'error'
+      item.textContent = '✗ ' + label + ' · ' + error.message
+      throw error
+    }
+  }
+  async function enter(f,until) {
+    f.src = '/index.html?view=main'
+    await until(() => find(f,'#welcome [data-welcome=guest]'), 'Falta la bienvenida de XP')
+    assert(find(f,'meta[name=xp-live]'), 'Esta versión de XP no tiene habilitado el chat en vivo')
+    assert(!find(f,'#welcome [name=nickname], #welcome [data-welcome=register]'), 'XP aún pide un apodo u ofrece registrarse')
+    click(f,'[data-welcome=guest]')
+    await until(() => find(f,'form.login input[name=nickname]'), 'No apareció el inicio de MSN')
+    const assigned = find(f,'form.login input[name=nickname]').value.trim()
+    assert(assigned, 'MSN no recibió el apodo automático de visitante')
+    assert(find(f,'#tray .net-offline') && !people(f).length, 'MSN se conectó antes de iniciar sesión')
+    return assigned
+  }
+  async function login(f,name,until) {
+    write(f,'form.login input[name=nickname]',name)
+    click(f,'form.login [type=submit]')
+    click(f,'.dialup input[value=fast]')
+    click(f,'.dialup [data-net=connect]')
+    await until(() => text(f,'.main .nick b') === name && find(f,'#tray .net-online'),
+      'MSN no inició sesión con el apodo elegido')
+  }
+  function send(f,body) {
+    write(f,'.chat textarea',body)
+    click(f,'.chat [data-act=send]')
+  }
+  function received(f,from,body) {
+    return all(f,'.chat .log article').filter(row =>
+      row.querySelector('div').textContent === from + ' dice:' && row.querySelector('p').textContent === body
+    ).length === 1
+  }
+  function leave(f) {
+    f.contentWindow.location.replace('about:blank')
+  }
+  async function execute(){
+    if(!['127.0.0.1','localhost'].includes(location.hostname))return
+    run.disabled=true; screens.hidden=false; resize(); checks.replaceChildren()
+    const pass=crypto.randomUUID(),session=pass.slice(1,5),ana='Ana '+session,caro='Caro '+session
+    let link,blob,other,tempBackground
+    const enterPrivate=async(f,wait)=>{
+      f.src='/index.html'
+      await wait(()=>find(f,'#welcome [data-welcome=login]'),'Falta la bienvenida de XP')
+      assert(text(f,'[data-welcome=login] span')==='Sesión compartida','Falta la opción Sesión compartida')
+      click(f,'[data-welcome=login]')
+      assert(text(f,'.xp-channel label')==='Contraseña' && text(f,'.xp-channel small')==='Usen la misma clave para encontrarse.','Texto incorrecto de la sesión compartida')
+      write(f,'#welcome [name=channel]',pass)
+      click(f,'[data-welcome=join]')
+      await wait(()=>find(f,'form.login [name=nickname]') && find(f,'#channel-tip'),'No apareció el globo')
+    }
+    const form='dialog[open]'
+    const address='.share-address[aria-label="Enlace de la sesión compartida"]'
+    const wallpaper=f=>find(f,'.chat .log').style.backgroundImage
+    const close=f=>click(f,form+' [data-act=cancel]')
+    const real=f=>people(f).length===2 && people(f).every(p=>p.dataset.val.endsWith('@xp.local/xp'))
+    const joined=f=>all(f,'.multi .msn-people .room-person').length
+    const prefs = new Map()
+    try {
+      for (const key of ['msn-retro-v1:signed','msn-retro-v1:profile','msn-retro-v1:defaultWall','msn-retro-v1:autoWinks','msn-retro-v1:edition']) {prefs.set(key,localStorage.getItem(key));localStorage.removeItem(key)}
+      await step('XP muestra la invitación con un enlace sin contraseña en claro',async wait=>{
+        await enterPrivate(a,wait)
+        click(a,'#channel-tip [data-act=share-channel]')
+        link=find(a,address)?.value||''
+        assert(link.startsWith(location.origin+'/')&&/#canal=[0-9a-f]{64}$/.test(link)&&!link.includes(pass),'Enlace inválido')
+        close(a)
+        await login(a,ana,wait)
+        await wait(()=>solo(a)&&network(a).includes('Sesión compartida'),'Falló el primer acceso a la sesión compartida')
+      })
+      await step('El enlace entra directo a XP y MSN, sin dejar la invitación en la barra',async wait=>{
+        b.src=link
+        await wait(()=>text(b,'.main .nick b') && network(b).includes('1 persona') && peer(b,ana),'B no entró automáticamente')
+        other=text(b,'.main .nick b')
+        await wait(()=>peer(a,other),'A no detectó a B');assert(!b.contentWindow.location.hash&&!find(b,'#welcome'),'Falta limpiar el enlace o la bienvenida')
+      })
+      await step('A y C usan la misma clave, B el enlace. D queda en Global',async wait=>{
+        await Promise.all([enterPrivate(c,wait),enter(d,wait)])
+        await Promise.all([login(c,caro,wait),login(d,'Dani '+session,wait)])
+        await wait(()=>[a,b,c].every(f=>real(f)&&network(f).includes('Sesión compartida'))&&solo(d)&&network(d).includes('Global'),'Hay mezcla de canales')
+        assert(!find(d,'#channel-tip'),'Invitó a la sesión compartida a un visitante')
+      })
+      await step('Las dos simulaciones son locales y no se atribuyen a un visitante',async wait=>{
+        for(const k of ['simulate','buzz']){
+          click(a,'.main [data-act=menu][data-val=Acciones]')
+          click(a,'#popup [data-act='+k+']')
+          await wait(()=>find(a,'.chat[data-simulation=local].minimized')&&find(a,'.task.unread'),'Falta la prueba en segundo plano')
+        }
+        click(a,'.task.unread')
+        const log=text(a,'.chat[data-simulation=local] .log')
+        assert(log.includes('¿Estás ahí?') && log.includes('te ha enviado un zumbido') && !log.includes(ana+' dice:'),'Remitente o mensaje de prueba incorrecto')
+        assert([a,b,c].every(real)&&[b,c,d].every(f=>!find(f,'.chat')),'La prueba apareció en la lista o en otro escritorio')
+        click(a,'.chat[data-simulation=local] [data-act=close]')
+      })
+      await step('El primer mensaje llega minimizado con alerta y botón naranja',async wait=>{
+        people(a).find(p=>p.title.startsWith(other+' <')).click()
+        send(a,'mensaje privado '+session)
+        await wait(()=>received(b,ana,'mensaje privado '+session),'B no recibió el mensaje')
+        assert(find(b,'.chat.minimized')&&find(b,'.task.unread')&&find(b,'#toast'),'Se abrió el chat o faltó la alerta')
+        click(b,'.task.unread')
+        assert(!find(b,'.chat.minimized')&&!find(b,'.task.unread'),'El mensaje no se marcó como leído')
+        assert(!find(c,'.chat')&&!find(d,'.chat'),'Se filtró la conversación individual')
+      })
+      await step('B recibe la invitación y el fondo se aplica solo cuando acepta',async wait=>{
+        click(a,'.chat .format [data-act=wall]')
+        click(a,'#popup .wall [data-val="3"]')
+        await wait(()=>find(a,form+' .actions button[type=submit]'),'Falta la primera confirmación para compartir el fondo')
+        click(a,form+' .actions button[type=submit]')
+        await wait(()=>find(b,'.chat [data-act=wallAccept]'),'B no recibió la invitación de fondo')
+        assert(['','none'].includes(wallpaper(b)),'El fondo cambió antes de aceptar la invitación')
+        click(b,'.chat [data-act=wallAccept]')
+        await wait(()=>wallpaper(b).includes('bg-342.jpg'),'B no recibió el fondo Corazones')
+        assert(!find(c,'.chat')&&!find(d,'.chat'),'Se compartió el fondo fuera de la conversación')
+      })
+      await step('A comparte otro fondo desde el selector y B lo rechaza sin perder el anterior',async wait=>{
+        click(a,'.chat .format [data-act=wall]')
+        click(a,'#popup .wall [data-val="2"]')
+        assert(!find(a,form),'La confirmación inicial se repitió al cambiar de fondo')
+        click(a,'.chat .format [data-act=wall]')
+        click(a,'#popup [data-act=wallShare]')
+        assert(!find(a,form),'Compartir desde el selector abrió otra confirmación')
+        await wait(()=>find(b,'.chat [data-act=wallDecline]'),'No llegó la segunda invitación de fondo')
+        assert(wallpaper(b).includes('bg-342.jpg'),'La invitación reemplazó el fondo anterior')
+        click(b,'.chat [data-act=wallDecline]')
+        await wait(()=>!find(b,'.chat [data-act=wallDecline]'),'La segunda invitación quedó pendiente')
+        assert(wallpaper(b).includes('bg-342.jpg'),'Al rechazar se perdió el fondo Corazones')
+      })
+      await step('Código de cifrado coincidente en ambos extremos',async wait=>{
+        for(const f of [a,b])click(f,'.chat [data-act=verification]')
+        await wait(()=>[a,b].every(f=>/^[0-9A-F]{4}( [0-9A-F]{4}){4}$/.test(text(f,'.msn-code'))),'Falta el código')
+        assert(text(a,'.msn-code')===text(b,'.msn-code'),'Códigos distintos')
+        close(a);close(b)
+      })
+      await step('Un guiño no restaura el chat y se reproduce al abrir',async wait=>{
+        click(b,'.chat [data-act=min]')
+        click(a,'.chat [data-act=winks]');click(a,'.winks [data-act=wink]')
+        await wait(()=>find(b,'.chat [data-act=replay]'),'No llegó el guiño')
+        assert(find(b,'.chat.minimized')&&find(b,'.task.unread'),'El guiño interrumpió el escritorio')
+        click(b,'.task.unread')
+        await wait(()=>find(b,'.winkFX[data-playing] canvas'),'No hay animación')
+        for(const f of [a,b])find(f,'.winkFX [data-act=skip]')?.click()
+      })
+      await step('Con reproducción automática desactivada se puede repetir el guiño',async wait=>{
+        click(b,'.chat nav [data-val=Herramientas]')
+        click(b,'#popup [data-act=options]')
+        click(b,'.msn-options .pref-tabs button:nth-child(3)')
+        click(b,'.msn-options [name=autoWinks]')
+        click(b,'.msn-options [type=submit]')
+        click(a,'.chat [data-act=winks]');click(a,'.winks [data-act=wink][data-val="1"]')
+        await wait(()=>find(b,'.chat [data-act=replay][data-val="1"]'),'No llegó el segundo guiño')
+        assert(!find(b,'.winkFX')&&find(a,'.winkFX'),'Se omitió la preferencia o se ocultó el guiño al remitente')
+        click(b,'.chat [data-act=replay][data-val="1"]')
+        await wait(()=>find(b,'.winkFX[data-playing] canvas'),'Falta la reproducción manual')
+        for(const f of [a,b])find(f,'.winkFX [data-act=skip]')?.click()
+      })
+      await step('Dibujo enviado entre sesiones, aceptado y disponible para guardar',async wait=>{
+        click(a,'.chat [data-act=ink]')
+        const cv=find(a,'.chat .ink canvas')
+        cv.getContext('2d').fillRect(10,10,80,36);cv.dataset.dirty='yes'
+        click(a,'.chat [data-act=send]')
+        await wait(()=>find(b,'.msn-attachment [data-act=x-accept]'),'No llegó el dibujo')
+        click(b,'.msn-attachment [data-act=x-accept]')
+        await wait(()=>find(b,'.msn-attachment .drawing')?.naturalWidth>0&&find(b,'.msn-attachment [data-act=x-save]'),'No se recibió el archivo')
+        blob=find(b,'.msn-attachment .drawing').src
+        assert(blob.startsWith('blob:'),'El recurso no es local')
+      })
+      async function selectAttachment(file){
+        const w=a.contentWindow, proto=w.HTMLInputElement.prototype
+        const original=proto.click
+        try {
+          proto.click=function(){
+            if(this.type!=='file')return original.call(this)
+            const data=new w.DataTransfer()
+            data.items.add(file)
+            this.files=data.files
+            this.dispatchEvent(new w.Event('change'))
+          }
+          click(a,'.chat [data-act=file]')
+          click(a,form+' [type=submit]')
+        } finally {proto.click=original}
+      }
+      await step('Un ejecutable camuflado se rechaza antes de invitar',async wait=>{
+        await selectAttachment(new a.contentWindow.File(['MZ'],'vacaciones.exe.jpg',{type:'image/jpeg'}))
+        await wait(()=>text(a,'#toast').includes('Por seguridad'),'Faltó el aviso sobre la extensión no permitida')
+        assert(all(b,'.msn-attachment').length===1,'Llegó una invitación de archivo no permitido')
+      })
+      await step('Una foto JPG aceptada se valida y se puede guardar sin perder el dibujo',async wait=>{
+        const cv=a.contentDocument.createElement('canvas')
+        cv.width=240;cv.height=140
+        const ctx=cv.getContext('2d');ctx.fillStyle='teal';ctx.fillRect(0,0,240,140)
+        const image=await new Promise(resolve=>cv.toBlob(resolve,'image/jpeg'))
+        await selectAttachment(new a.contentWindow.File([image],'vacaciones.jpg',{type:'image/jpeg'}))
+        await wait(()=>find(b,'.msn-attachment [data-act=x-accept]'),'No llegó la invitación JPG')
+        click(b,'.msn-attachment [data-act=x-accept]')
+        await wait(()=>all(b,'.msn-attachment [data-act=x-save]').length===2 && all(b,'.msn-attachment .drawing').some(i=>i.naturalWidth===240),'La imagen recibida no está disponible para guardar')
+        assert(all(c,'.msn-attachment').length===0,'El archivo apareció en otra sesión')
+      })
+      await step('Soltar y compartir un fondo personal requiere autorización y se limita al destinatario',async wait=>{
+        const w=a.contentWindow,cv=a.contentDocument.createElement('canvas')
+        cv.width=160;cv.height=85
+        const ctx=cv.getContext('2d');ctx.fillStyle='#5c94db';ctx.fillRect(0,0,160,85)
+        const photo=await new Promise(resolve=>cv.toBlob(resolve,'image/png'))
+        const items=new w.DataTransfer()
+        items.items.add(new w.File([photo],'paisaje.png',{type:'image/png'}))
+        find(a,'.chat .log').dispatchEvent(new w.DragEvent('drop',{bubbles:true,cancelable:true,dataTransfer:items}))
+        await wait(()=>wallpaper(a).includes('blob:'),'No se aplicó la imagen soltada')
+        assert(wallpaper(b).includes('bg-342.jpg'),'Un fondo privado se filtró a otro escritorio')
+        click(a,'.chat .format [data-act=wall]');click(a,'#popup [data-act=wallShare]')
+        click(a,form+' [type=submit]')
+        await wait(()=>find(b,'.msn-attachment [data-act=x-accept]'),'No llegó la invitación de fondo personal')
+        assert(wallpaper(b).includes('bg-342.jpg'),'La foto se aplicó antes de aceptar')
+        click(b,'.msn-attachment [data-act=x-accept]')
+        await wait(()=>wallpaper(b).includes('blob:'),'El fondo personal no se aplicó')
+        tempBackground=wallpaper(b).match(/blob:[^")]+/)[0]
+        assert(!wallpaper(a).includes(tempBackground),'No se creó la copia independiente del destinatario')
+        assert(all(c,'.msn-attachment').length===0,'La foto salió de la conversación')
+      })
+      await step('El menú Archivo recupera la misma invitación después del ingreso por enlace',async wait=>{
+        click(b,'.main [data-act=menu][data-val=Archivo]')
+        click(b,'#popup [data-act=share-channel]')
+        assert(new URL(find(b,address).value).hash===new URL(link).hash,'El canal de la nueva invitación no coincide')
+        close(b)
+      })
+      await step('Invitar desde un chat crea una conversación grupal independiente',async wait=>{
+        click(a,'.chat [data-act=invite]');click(a,'dialog .msn-invite input');click(a,form+' [type=submit]')
+        await wait(()=>[b,c].every(f=>find(f,'.chat [data-act=roomJoin]')),'Faltó alguna invitación')
+        for(const f of [b,c])click(f,'.chat [data-act=roomJoin]')
+        await wait(()=>[a,b,c].every(f=>joined(f)===2),'Faltan participantes')
+        assert(!text(c,'.multi .log').includes('mensaje privado'),'Se compartió el historial directo')
+      })
+      await step('Cifrado grupal, sin copias en chats individuales ni en el canal global',async wait=>{
+        write(b,'.multi textarea','hola grupo '+session);click(b,'.multi [data-act=send]')
+        await wait(()=>[a,c].every(f=>text(f,'.multi .log').includes('hola grupo '+session)),'No recibieron todos')
+        assert(!find(d,'.multi')&&[a,c].every(f=>!text(f,'.chat:not(.multi) .log').includes('hola grupo '+session)),'Se filtró el mensaje grupal')
+      })
+      await step('El grupo continúa cuando se retira quien lo creó',async wait=>{
+        click(a,'.multi [data-act=close]')
+        await wait(()=>!find(a,'.multi')&&joined(b)===1&&joined(c)===1,'El grupo no actualizó la salida')
+        write(c,'.multi textarea','seguimos '+session);click(c,'.multi [data-act=send]')
+        await wait(()=>text(b,'.multi .log').includes('seguimos '+session),'Grupo interrumpido al salir el anfitrión')
+      })
+      await step('Cerrar sesión invalida el archivo y no deja el chat ni la clave en localStorage',async wait=>{
+        click(b,'.main [data-act=menu][data-val=Archivo]'); click(b,'#popup [data-act=logout]')
+        await wait(()=>find(b,'form.login')&&!find(b,'.chat'),'La sesión no se cerró')
+        assert(!await b.contentWindow.fetch(blob).then(()=>true,()=>false),'El archivo sigue accesible')
+        assert(!await b.contentWindow.fetch(tempBackground).then(()=>true,()=>false),'El fondo sigue accesible')
+        const stored=JSON.stringify(localStorage)
+        assert([pass,link.split('=')[1],blob,tempBackground,'hola grupo '+session,'mensaje privado '+session].every(s=>!stored.includes(s)),'Quedaron datos privados')
+      })
+      result.dataset.state='ok';result.textContent=checks.childElementCount+' aprobadas · 0 fallas'
+    } catch(e){
+      result.dataset.state='error';result.textContent='Fallo · '+e.message+' · '+[a,b,c,d].map(network).join(' / ')
+    } finally {
+      for(const f of [a,b,c,d])leave(f)
+      for(const [k,v] of prefs)v===null?localStorage.removeItem(k):localStorage.setItem(k,v)
+      run.disabled=false;screens.hidden=true
+    }
+  }
+  run.onclick=execute
+</script>
+</html>

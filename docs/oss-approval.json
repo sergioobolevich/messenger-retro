@@ -1,0 +1,18 @@
+{
+  "license_proposal": "MIT",
+  "maintainer_license_confirmed": true,
+  "code_provenance_reviewed": false,
+  "dependency_notices_reviewed": false,
+  "embedded_content_and_secrets_reviewed": false,
+  "trademark_reviewed": false,
+  "evidence": {
+    "maintainer_license_confirmed": "2026-12-17: the maintainer, Sergio Obolevich, confirmed MIT for the original code and documentation during the preparation session: open source, free use, modification and redistribution, provided the creator is credited. Under MIT that means keeping the copyright notice and the license text. This covers no Microsoft or third-party resources."
+  },
+  "note": "Set true only after maintainer review; record evidence for each approval. This is not a legal opinion.",
+  "publication_decision": {
+    "date": "2026-12-17",
+    "by": "Sergio Obolevich (maintainer)",
+    "decision": "Publish publicly at https://github.com/sergioobolevich/messenger-retro with the inventoried assets (including Microsoft artwork and sounds, used without permission as a tribute) and unsigned test builds. Assets will be removed on request from Microsoft or any rights holder.",
+    "not_an_approval": "This decision does not set any review flag; trademark, provenance, dependency and secrets reviews remain pending. See docs/LEGAL-MICROSOFT.md."
+  }
+}

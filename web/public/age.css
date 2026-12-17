@@ -1,0 +1,203 @@
+.win.aoe > .client {
+  isolation: isolate;
+  position: relative;
+  background: #0f0b07;
+}
+.aoe-screen {
+  flex: 1;
+  position: relative;
+  container-type: size;
+  min-height: 0;
+  overflow: hidden;
+  color: #f3dfaa;
+  font:
+    14px/1.3 Georgia,
+    'Times New Roman',
+    serif;
+  background: #120a08;
+}
+.aoe-screen:is(.game-wide, :fullscreen) {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 12;
+}
+.aoe-screen :is(a, button) {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+.aoe-screen :is(a, button):focus-visible {
+  outline: 1px dotted #ffe9a4;
+  outline-offset: -4px;
+}
+.aoe-session,
+.aoe-intro {
+  position: absolute;
+  inset: 0;
+}
+.aoe-session {
+  display: flex;
+  flex-direction: column;
+}
+.aoe-session header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 31px;
+  padding: 2px 5px;
+  background: linear-gradient(#45251c, #26100e);
+  border-bottom: 1px solid #a08047;
+  box-shadow: 0 1px 0 #080604;
+  font:
+    bold 13px Georgia,
+    serif;
+}
+.aoe-session header span {
+  color: #d8b375;
+  letter-spacing: 0.04em;
+  margin-left: 6px;
+}
+.aoe-session header :is(button, a) {
+  padding: 5px 9px;
+  white-space: nowrap;
+}
+.aoe-session header a {
+  margin-left: auto;
+}
+.aoe-session header :is(a, button):hover {
+  background: #b0834838;
+  color: #fff5ca;
+}
+.aoe-view {
+  flex: 1;
+  min-height: 0;
+}
+.aoe-view iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.aoe-loading {
+  position: absolute;
+  inset: 33px 0 0;
+  background: #190e0a;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+.aoe-intro {
+  display: grid;
+  place-items: safe center;
+  overflow: auto;
+  padding: clamp(9px, 4cqh, 44px);
+  background:
+    radial-gradient(ellipse at center, #0000 26%, #0c0309a6 80%, #030203 110%),
+    repeating-linear-gradient(
+      90deg,
+      #20151266 0 1px,
+      transparent 1px 6.66%,
+      #d4af5c26 6.66% calc(6.66% + 2px)
+    ),
+    repeating-linear-gradient(94deg, #10070022 0 1px, #0000 3px 6px),
+    linear-gradient(122deg, #180e09, #66452d 44%, #24130a);
+}
+.aoe-book {
+  width: min(100%, 540px);
+  text-align: center;
+  padding: clamp(10px, 4cqh, 38px) clamp(12px, 4cqw, 42px);
+  border: 3px ridge #b99258;
+  outline: 1px solid #d6b882;
+  outline-offset: -9px;
+  box-shadow:
+    0 5px 26px #100704,
+    inset 0 0 45px #130303;
+  background:
+    repeating-linear-gradient(45deg, #2e0a0c22 0 2px, transparent 2px 5px),
+    radial-gradient(ellipse, #882c1d, #4e1011 74%, #1b0c07);
+  text-shadow: 1px 2px 2px #200900;
+}
+.aoe-mark {
+  display: grid;
+  place-items: center;
+  margin: auto;
+  color: #ffda86;
+  background: #321911;
+  width: clamp(46px, 9cqh, 90px);
+  aspect-ratio: 1;
+  border: 4px double #d1a463;
+  border-radius: 50%;
+  box-shadow:
+    0 2px 6px #170800,
+    inset 0 0 10px #080200;
+  font-size: clamp(26px, 6cqh, 62px);
+}
+.aoe-book h1 {
+  font:
+    normal small-caps clamp(29px, min(8.4cqw, 8cqh), 57px) / 1.05 Georgia,
+    serif;
+  margin: 8px 0 2px;
+  color: #ffe9b5;
+}
+.aoe-book h1 i {
+  font-size: 0.58em;
+}
+.aoe-sub {
+  text-transform: uppercase;
+  font-size: clamp(11px, 2.3cqh, 18px);
+  letter-spacing: 0.22em;
+  color: #e9c180;
+}
+.aoe-list {
+  display: grid;
+  gap: 6px;
+  max-width: 292px;
+  margin: clamp(10px, 3.4cqh, 35px) auto;
+}
+.aoe-list :is(a, button) {
+  background: linear-gradient(#634531, #36261b 46%, #281d16);
+  border: 2px ridge #cfaa67;
+  box-shadow: 0 1px 4px #150807;
+  padding: clamp(5px, 1.2cqh, 13px);
+  text-shadow: 1px 1px 2px #000;
+  font:
+    bold clamp(16px, 2.6cqh, 21px) Georgia,
+    serif;
+}
+.aoe-list :is(a, button):is(:hover, :focus-visible) {
+  background: linear-gradient(#976637, #593119);
+  color: #ffeeaa;
+}
+.aoe-help:not(:empty) {
+  margin: 6px 0;
+  font-size: 16px;
+  color: #ffec97;
+}
+.aoe-instructions {
+  font:
+    14px/1.4 Tahoma,
+    Retro,
+    sans-serif;
+  max-width: 44ch;
+  margin: 0 auto 5px;
+  color: #f6e4c4;
+}
+@container (max-width:550px) {
+  .aoe-session header span {
+    display: none;
+  }
+  .aoe-session header {
+    font-size: 12px;
+    gap: 1px;
+  }
+  .aoe-session header :is(a, button) {
+    padding-inline: 5px;
+  }
+}
+@container (max-height:500px) {
+  .aoe-mark {
+    display: none;
+  }
+}

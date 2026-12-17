@@ -1,0 +1,31 @@
+#tray .msn-tray-button{position:relative;touch-action:manipulation;-webkit-touch-callout:none}
+#tray .msn-tray-button[aria-expanded=true]{background:#0057bd7d;box-shadow:inset 1px 1px 1px #15478a}
+#tray .msn-tray-button[data-status=signing] img{width:19px;height:18px;object-fit:cover}
+.winkFX{display:flex;position:absolute;inset:36px 5px 20px;justify-content:center;align-items:center;overflow:hidden;pointer-events:none;z-index:30;isolation:isolate}
+.winkFX canvas,.winkFX video{display:block;pointer-events:none;flex:none;object-fit:contain;max-width:100%;max-height:100%}
+.winkFX button{pointer-events:auto;position:absolute;right:3px;top:1px;z-index:1;width:17px;height:17px;line-height:14px;text-align:center;font:bold 13px Arial;color:#224269;background:linear-gradient(white,#bfd8f6);border:1px solid #436887;border-radius:3px;box-shadow:inset 0 0 1px white}
+.winkFX button:hover{background:#c33822;color:#fff}
+.winkFX span{background:#ffffdf;border:1px solid #777;padding:3px 8px;color:#111}
+.winkFX audio{display:none}
+.wink-row .wink-replay{display:flex;align-items:center;gap:6px;text-align:left;max-width:98%;margin:3px 0 2px 14px;color:#003399}
+.wink-row .wink-replay img{width:34px;height:30px;object-fit:contain}
+#popup .wink-library-open{border-top:1px solid #9eb6d5;color:#123b75;width:100%;margin-top:4px;padding-left:8px}
+.win.dialog.wink-library{width:min(540px,96vw)}
+.wink-library form.client{display:grid;grid-template-columns:165px 1fr;grid-template-rows:1fr auto;gap:9px;padding:12px;background:#ece9d8}
+.wink-library .wink-catalog{grid-area:1/1/2/2;display:flex;flex-direction:column;gap:5px}
+.wink-catalog select{flex:1;width:100%;min-height:168px;background:#fff;border:1px solid #7f9db9;padding:2px;font:11px Tahoma,Arial,sans-serif}
+.wink-catalog option{padding:2px 5px}
+.wink-theater{position:relative;grid-area:1/2/2/3;display:grid;place-items:center;height:236px;min-width:0;background:#fff;border:1px solid #7f9db9}
+.wink-theater:has(.winkFX)>img{visibility:hidden}
+.wink-theater .winkFX{inset:0}
+.wink-library form.client .wink-commands,.wink-library form.client .actions{display:flex;align-items:center;margin:0;gap:5px;grid-area:2/1/3/3;justify-content:flex-start;justify-self:start}
+.wink-library form.client .actions{justify-self:end}
+.wink-library form.client .wink-commands button{white-space:nowrap;padding:0 5px;min-width:70px}
+@media(max-width:480px){
+ .wink-library form.client{grid-template-columns:1fr;grid-template-rows:auto auto auto;gap:6px;padding:9px}
+ .wink-theater{height:min(32vh,224px);grid-area:1/1}
+ .wink-library .wink-catalog{grid-area:2/1}
+ .wink-library .wink-catalog select{min-height:112px;height:112px;flex:auto}
+ .wink-library form.client .actions,.wink-library form.client .wink-commands{grid-area:3/1}
+ .msn-options .pref-tabs button{padding-inline:4px}
+}

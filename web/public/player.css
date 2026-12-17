@@ -1,0 +1,202 @@
+/* Webamp ya tiene barra, bordes, botones y ventanas propios. El iframe se
+   recorta a las zonas activas para dejar pasar los clics al resto del escritorio. */
+#desk .win.winamp {
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  pointer-events: none;
+}
+#desk .win.winamp > :is(.caption, .grip) {
+  display: none;
+}
+#desk .win.winamp > .client {
+  margin: 0;
+  background: transparent;
+  position: relative;
+}
+.wa-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  clip-path: inset(50%);
+}
+.wa-loading {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: min(250px, 90%);
+  gap: 10px;
+  border: 2px outset #77798b;
+  background: #222232;
+  color: #c9d4eb;
+  padding: 12px;
+  text-align: center;
+  pointer-events: auto;
+}
+.wa-loading button {
+  padding: 2px 10px;
+  border: 2px outset #eee;
+  background: #dedcd0;
+  color: black;
+}
+
+/* El acceso se acopla a Webamp sin agrandar su zona de clic. */
+.wa-music-launch,
+.wa-library {
+  position: absolute;
+  pointer-events: auto;
+  color: #e4e3d0;
+  border: 2px outset #646478;
+  background: linear-gradient(120deg, #202134, #46465c 52%, #20202e);
+  box-shadow:
+    inset 0 0 0 1px #151523,
+    1px 1px #10101a;
+  font:
+    11px/1.2 Tahoma,
+    Retro,
+    Arial,
+    sans-serif;
+}
+.wa-music-launch {
+  width: min(275px, 100%);
+  height: 27px;
+  padding: 3px 5px;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  cursor: pointer;
+}
+.wa-music-launch i {
+  width: 23px;
+  height: 17px;
+  font:
+    700 12px/15px Arial,
+    sans-serif;
+  color: #292735;
+  border: 1px outset #ede1a4;
+  background: linear-gradient(#ffedab, #b79449);
+}
+.wa-music-launch span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #58ff5b;
+  height: 17px;
+  line-height: 15px;
+  border: 1px inset #626175;
+  background: #050509;
+}
+.wa-music-launch:is(:hover, :focus-visible) span {
+  color: white;
+  background: #142e61;
+}
+.wa-music-launch[aria-expanded='true'] i,
+.wa-music-launch:active i {
+  border-style: inset;
+}
+.wa-library {
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  width: min(406px, calc(100% - 8px));
+  height: min(510px, calc(100% - 8px));
+  padding: 3px 5px 5px;
+}
+.wa-library header,
+.wa-library footer {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.wa-library header {
+  height: 18px;
+  padding-bottom: 3px;
+  cursor: move;
+  touch-action: none;
+}
+.wa-library header b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  font:
+    bold 10px/1 Arial,
+    sans-serif;
+  text-shadow: 1px 1px #0a0b15;
+  color: #f3f1db;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+.wa-library header b::before,
+.wa-library header b::after {
+  content: '';
+  height: 7px;
+  flex: 1;
+  background: repeating-linear-gradient(to bottom, #f7edaf 0 1px, #a98b54 1px 2px, #0d0d19 2px 3px);
+}
+.wa-library header button,
+.wa-library footer a {
+  color: #10121d;
+  background: linear-gradient(#e4e3d5, #aaaab3);
+  border: 1px outset #d1d0c0;
+  cursor: pointer;
+}
+.wa-library header button {
+  width: 15px;
+  height: 15px;
+  font:
+    700 14px/12px Arial,
+    sans-serif;
+}
+.wa-service {
+  flex: 1;
+  min-height: 0;
+  border: 2px inset #636273;
+  background: #141419;
+  color-scheme: dark;
+}
+.wa-service iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.wa-library footer {
+  justify-content: space-between;
+  padding: 5px 2px 0;
+  color: #f7e8aa;
+}
+.wa-library footer a {
+  padding: 2px 8px;
+  text-decoration: none;
+}
+.wa-library footer a:hover {
+  background: #fff;
+}
+@media (pointer: coarse) {
+  .wa-library header {
+    height: 32px;
+  }
+  .wa-library header button {
+    width: 28px;
+    height: 28px;
+  }
+  .wa-library footer a {
+    padding-block: 7px;
+  }
+  .wa-music-launch {
+    height: 32px;
+  }
+}

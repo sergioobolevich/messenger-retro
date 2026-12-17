@@ -1,0 +1,249 @@
+.win.redalert > .client {
+  position: relative;
+  isolation: isolate;
+  background: #100e0c;
+}
+.redalert .grip {
+  background: repeating-linear-gradient(135deg, transparent 0 2px, #fff 2px 3px, #777 3px 4px);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  right: 3px;
+  bottom: 3px;
+}
+.ra-screen {
+  flex: 1;
+  position: relative;
+  container-type: size;
+  min-height: 0;
+  overflow: hidden;
+  font:
+    13px/1.4 Tahoma,
+    Retro,
+    sans-serif;
+  color: #f4eadb;
+  background: #100e0c;
+}
+.ra-screen:is(.game-wide, :fullscreen) {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 12;
+}
+.ra-session,
+.ra-intro {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ra-session header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px 5px;
+  background: linear-gradient(#403d39, #282524 49%, #181615 50%, #292625);
+  border-bottom: 1px solid #6b5854;
+  color: #eeeae3;
+  font:
+    12px/1.35 Tahoma,
+    Retro,
+    sans-serif;
+}
+.ra-session header span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: bold;
+  color: #d7d3cf;
+  letter-spacing: 0.3px;
+}
+.ra-screen :is(button, a) {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  text-align: center;
+  padding: 3px 8px;
+  background: linear-gradient(#484541, #232120);
+  box-shadow:
+    inset 1px 1px #ffffff32,
+    inset -1px -1px #0009;
+  border: 1px solid #0b0a09;
+}
+.ra-session [data-ra='external'] {
+  margin-left: auto;
+}
+.ra-screen [data-ra='menu'],
+.ra-list > :first-child,
+.ra-list > [hidden] + a {
+  background: linear-gradient(#ba3022, #641611);
+  color: #fff1cb;
+}
+.ra-screen :is(button, a):is(:hover, :focus-visible) {
+  background: linear-gradient(#bf4624, #76150e);
+  color: white;
+  outline: 1px solid #ffcc79;
+  outline-offset: -2px;
+}
+.ra-screen :is(button, a):active {
+  box-shadow: inset 2px 2px 4px #000a;
+}
+.ra-view {
+  flex: 1;
+  min-height: 0;
+}
+.ra-view iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #100e0c;
+}
+.ra-loading {
+  position: absolute;
+  top: 50%;
+  align-self: center;
+  padding: 8px 15px;
+  background: #161413;
+  border: 1px solid #c17f64;
+  font:
+    bold 14px/1.4 'Courier New',
+    monospace;
+  color: #ffbb76;
+  pointer-events: none;
+}
+.ra-intro {
+  padding: clamp(8px, 4cqh, 36px) 12px;
+  overflow: auto;
+  background:
+    repeating-linear-gradient(#0002 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, #ff877314 0 1px, transparent 1px 42px),
+    repeating-linear-gradient(0deg, #ff877314 0 1px, transparent 1px 42px),
+    radial-gradient(ellipse at 50% 38%, #9f2617, #43110e 42%, #0a0707 80%);
+}
+.ra-book {
+  margin: auto;
+  width: min(100%, 390px);
+  text-align: center;
+  border: 2px outset #978c81;
+  background: linear-gradient(109deg, #302c29, #141313 65%, #242120);
+  box-shadow:
+    0 0 0 2px #100b09,
+    0 14px 36px #000b,
+    inset 0 0 0 4px #423d38;
+  padding: clamp(12px, 4cqh, 28px) clamp(14px, 6cqw, 34px);
+}
+.ra-mark {
+  color: #d7cdb9;
+  font:
+    bold clamp(12px, 4cqw, 16px) / 1.3 'Courier New',
+    monospace;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.ra-book h1 {
+  color: #f0442f;
+  font:
+    900 clamp(29px, 11cqw, 52px) / 1.2 Arial,
+    sans-serif;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  text-shadow:
+    0 1px #ffb987,
+    0 4px #710802,
+    1px 5px 3px #000;
+}
+.ra-sub {
+  display: flex;
+  gap: 10px;
+  margin: 6px auto 14px;
+  align-items: center;
+  color: #edb17b;
+  font:
+    bold 13px 'Courier New',
+    monospace;
+  text-transform: uppercase;
+}
+.ra-sub::after,
+.ra-sub::before {
+  content: '';
+  height: 5px;
+  flex: 1;
+  background: repeating-linear-gradient(-55deg, #ac301a 0 4px, #25140c 4px 8px);
+}
+.ra-list {
+  display: grid;
+  gap: 5px;
+  border: 1px inset #5e5b56;
+  background: #121110;
+  padding: 6px;
+}
+.ra-list > :is(a, button) {
+  padding: clamp(6px, 1.4cqh, 10px);
+  font-size: 14px;
+  font-weight: bold;
+}
+.ra-help:not(:empty),
+.ra-instructions {
+  margin-top: 12px;
+  color: #ded6ca;
+}
+.ra-help:not(:empty) {
+  color: #ffb481;
+}
+.ra-instructions b {
+  color: #fff4da;
+}
+@container (width < 620px) {
+  .ra-session header span {
+    display: none;
+  }
+  .ra-session header {
+    font-size: 11px;
+    justify-content: space-between;
+  }
+  .ra-session header :is(a, button) {
+    padding: 6px 4px;
+  }
+}
+@container (height < 420px) and (width > 565px) {
+  .ra-book {
+    width: min(100%, 720px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    column-gap: 18px;
+    padding: 16px;
+  }
+  .ra-list {
+    grid-area: 1 / 2 / span 5 / 3;
+  }
+  .ra-book h1 {
+    font-size: clamp(30px, 6cqw, 46px);
+  }
+  .ra-sub,
+  .ra-help:not(:empty),
+  .ra-instructions {
+    margin: 4px 0;
+  }
+}
+.win.ut > .client {
+  position: relative;
+  isolation: isolate;
+  background: #070c16;
+}
+.ut .ra-session header,
+.ut .ra-intro {
+  filter: hue-rotate(207deg);
+}
+.ut .ra-intro h1 {
+  font-size: clamp(20px, 7.35cqw, 39px);
+  font-style: italic;
+  text-indent: -0.06em;
+}
+@container (max-height:440px) {
+  .ut .ra-intro h1 {
+    font-size: min(4.7cqw, 35px);
+  }
+}

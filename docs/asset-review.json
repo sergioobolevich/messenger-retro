@@ -1,0 +1,4700 @@
+{
+  "note": "All third-party sources and artwork require permission verification. Approvals require specific evidence for the exact hash and redistribution scope. No approval inferred from repository availability.",
+  "assets": [
+    {
+      "sha256": "5e01657b362b3a93260d6c499be51a8777a0aad57eb5f8edb6389b3a63c987c9",
+      "paths": [
+        "android/res/drawable-nodpi/people.png",
+        "desktop/mac/app/ui/assets/extra/msn-people.png",
+        "web/public/assets/extra/msn-people.png"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_735_1033_28741.bin",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "99c7af219c7eb9cc1a981f9d3d9db7c84006f3ec4fd90ec579f27f3d24bff254",
+      "paths": [
+        "android/res/drawable/ic_alert.xml"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "1966490c947b0a6e72a243b2f013dc90ff1a57ba78efd7f0c6c668d996148b07",
+      "paths": [
+        "android/res/drawable/icon_bg.xml"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "3b14e86dd936a58f8d550886319de6ab9d343ea2965438e1a00039d57e0d21f0",
+      "paths": [
+        "android/res/drawable/icon_user.xml"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "18f0b1b3f4c9fa8d4bf60d31d823f90c73054ddc22e49fcf948cc100595898d2",
+      "paths": [
+        "android/res/mipmap-anydpi-v26/messenger.xml"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "fa04e02c7e797920cb80a7451ac1fb34e8321aedb3a161f81dfb979acfeae487",
+      "paths": [
+        "desktop/extension/assets/2003.png",
+        "desktop/mac/app/ui/assets/extra/2003.png",
+        "web/public/assets/extra/2003.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/2003.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "desktop/extension/credits.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "548fb3589cedd5a8c931bf5435541e0329616278cf4c2073dae928a498acb18b",
+      "paths": [
+        "desktop/extension/assets/2028.png",
+        "desktop/mac/app/ui/assets/extra/2028.png",
+        "web/public/assets/extra/2028.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/2028.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "desktop/extension/credits.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "7980ca49cccc4b99de947e6fe416e61fa365227a544759e9a6147cd58d823dc6",
+      "paths": [
+        "desktop/extension/assets/LICENSE-Tahoma.txt",
+        "desktop/mac/app/ui/assets/extra/LICENSE-Tahoma.txt",
+        "web/public/assets/extra/LICENSE-Tahoma.txt"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/fonts/LICENSE.txt",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "desktop/extension/credits.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "ad6365fa772a43b828fdfb07a17425128f4698de3da11af2534c29bc8113d240",
+      "paths": [
+        "desktop/extension/assets/avatar-1.png",
+        "desktop/mac/app/ui/assets/extra/avatar-1.png",
+        "web/public/assets/extra/avatar-1.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/flower.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "desktop/extension/credits.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "cf1a2d81661c1d492f29aa628397d3fc141f1d6e09447ce7be645a216261f30a",
+      "paths": [
+        "desktop/extension/assets/avatar-2.png",
+        "desktop/mac/app/ui/assets/extra/avatar-2.png",
+        "web/public/assets/extra/avatar-2.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/dog.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "desktop/extension/credits.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "2836989550c6171dc2ecad4a238decaa2d0d97dcddc64d3f2a5cba288620d708",
+      "paths": [
+        "desktop/extension/assets/avatar-3.png",
+        "desktop/mac/app/ui/assets/extra/avatar-3.png",
+        "web/public/assets/extra/avatar-3.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/chess.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "desktop/extension/credits.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "7d165c399468fcb06325879afee63b407abb66aeab6cdd0f27e54252fbc1460e",
+      "paths": [
+        "desktop/extension/assets/avatar-4.png",
+        "desktop/mac/app/ui/assets/extra/avatar-4.png",
+        "web/public/assets/extra/avatar-4.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/duck.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "desktop/extension/credits.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "e79ac763da39286e78025af4cfb4ab463382d2b9ef859a897ff2c0dec008131a",
+      "paths": [
+        "desktop/extension/assets/avatar-5.png",
+        "desktop/mac/app/ui/assets/extra/avatar-5.png",
+        "web/public/assets/extra/avatar-5.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/beach.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "desktop/extension/credits.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "141125fada0cf1be66f574b820831c21189a99fc44ec132d30f53e34072e1ded",
+      "paths": [
+        "desktop/extension/assets/avatar-6.png",
+        "desktop/mac/app/ui/assets/extra/avatar-6.png",
+        "web/public/assets/extra/avatar-6.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/horses.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "desktop/extension/credits.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "b08c4cc0767f8430ccca44120f6784136ec080cf6b42cd40a55200693fa86e4f",
+      "paths": [
+        "desktop/extension/assets/avatar-7.png",
+        "desktop/mac/app/ui/assets/extra/avatar-7.png",
+        "web/public/assets/extra/avatar-7.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/soccer.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "desktop/extension/credits.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "4e3c4062c09304641b5abe6152b3c94c47cb5e59a7ec96045481183de18fc22e",
+      "paths": [
+        "desktop/extension/assets/avatar-default.png",
+        "desktop/mac/app/ui/assets/original/avatar-default.png",
+        "web/public/assets/original/avatar-default.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/msn.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "desktop/extension/credits.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "8758ba8fd949b7ae79532f603cf0f6e0087f7fef040e748b48d1ad27822427fb",
+      "paths": [
+        "desktop/extension/assets/bell.png",
+        "desktop/mac/app/ui/assets/extra/bell.png",
+        "web/public/assets/extra/bell.png"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_821_1033_2629.bin",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "desktop/extension/credits.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "16392bbee2c8954a916796a71cf3c921c822318f18f41bcfe3e0169637c14384",
+      "paths": [
+        "desktop/extension/assets/bg-340.jpg",
+        "desktop/mac/app/ui/assets/extra/bg-340.jpg",
+        "web/public/assets/extra/bg-340.jpg"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/JPG_340_1033_61437.bin",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "desktop/extension/credits.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "9ddf0b6f8730cd38e272a2cea86f0bcb2dd1e89a125327b8395c6deca49e8a55",
+      "paths": [
+        "desktop/extension/assets/bg-341.jpg",
+        "desktop/mac/app/ui/assets/extra/bg-341.jpg",
+        "web/public/assets/extra/bg-341.jpg"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/JPG_341_1033_74231.bin",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "desktop/extension/credits.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "7b30eb6c2f3cc81ca600d8d750f71c47e88c91e328ce996660625190522ab001",
+      "paths": [
+        "desktop/extension/assets/bg-342.jpg",
+        "desktop/mac/app/ui/assets/extra/bg-342.jpg",
+        "web/public/assets/extra/bg-342.jpg"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/JPG_342_1033_63439.bin",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "desktop/extension/credits.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "ab866623649ece017563f207b6e35cdc18dd4d3c7871b350a1183085197fbcd6",
+      "paths": [
+        "desktop/extension/assets/bg-343.jpg",
+        "desktop/mac/app/ui/assets/extra/bg-343.jpg",
+        "web/public/assets/extra/bg-343.jpg"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/JPG_343_1033_95297.bin",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "desktop/extension/credits.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "5a31b859c75bc0d5cf1fcd427c51593aad88f2755589a828062ef073033f56a1",
+      "paths": [
+        "desktop/extension/assets/bg-344.jpg",
+        "desktop/mac/app/ui/assets/extra/bg-344.jpg",
+        "web/public/assets/extra/bg-344.jpg"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/JPG_344_1033_72589.bin",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "desktop/extension/credits.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "67394420e171fb5830f42a20a2ca288e81741b580e159cf352035b550be0f1e5",
+      "paths": [
+        "desktop/extension/assets/bg-726.jpg",
+        "desktop/mac/app/ui/assets/extra/bg-726.jpg",
+        "web/public/assets/extra/bg-726.jpg"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/JPG_726_1033_18391.bin",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "desktop/extension/credits.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "ddeee2152ded03a56500b64d92cce935c7e8a29a2bc4bbeeac0c3f33ace9f1c7",
+      "paths": [
+        "desktop/extension/assets/emo-0.png",
+        "desktop/mac/app/ui/assets/original/emo-0.png",
+        "web/public/assets/original/emo-0.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/smile.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "desktop/extension/credits.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "70e973f40774e841c8fc313c8f954f672a6a02549da39d271ba2f1c469a4656c",
+      "paths": [
+        "desktop/extension/assets/emo-15.png",
+        "desktop/mac/app/ui/assets/original/emo-15.png",
+        "web/public/assets/original/emo-15.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/note.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "desktop/extension/credits.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "b68e59405c026878f7b7c5c99ae14e1cc8245c6a5fd226855e1ac0696d57a392",
+      "paths": [
+        "desktop/extension/assets/info.png",
+        "desktop/mac/app/ui/assets/extra/info.png",
+        "web/public/assets/extra/info.png"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/info.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "desktop/extension/credits.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "a8044f3602808a89f01610415a6390e6f8da4edb23665eb8cd22f1b7a738851f",
+      "paths": [
+        "desktop/extension/assets/logo.png",
+        "desktop/mac/app/ui/assets/original/logo.png",
+        "web/public/assets/original/logo.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/msn-logo.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "desktop/extension/credits.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "8bcf8a20233df9d942d0e90bfe4c7b930c7e7742c3fba1e907ab66bbc69a4b06",
+      "paths": [
+        "desktop/extension/assets/message.wav",
+        "desktop/mac/app/ui/assets/original/message.wav",
+        "web/public/assets/original/message.wav"
+      ],
+      "source": "https://github.com/Lisandro46/retroskin-msn-icq-for-wsp/blob/c689fca327b33970997a68457b0e616c139a43f2/resources/sounds/msn/message.wav",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "desktop/extension/credits.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "07955d45fe4e5bf0b86a760876e73f1fef0fee15b9120542d8fc946a4df0cc7a",
+      "paths": [
+        "desktop/extension/assets/messenger.png",
+        "desktop/mac/app/ui/assets/desktop/messenger.png",
+        "web/public/assets/desktop/messenger.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/master/src/assets/windowsIcons/msn.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "desktop/extension/credits.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "776f0a33522e4d295b3aff264cd7d24cb44092841eb2213f864689241cff153a",
+      "paths": [
+        "desktop/extension/assets/nudge.wav",
+        "desktop/mac/app/ui/assets/original/nudge.wav",
+        "web/public/assets/original/nudge.wav"
+      ],
+      "source": "https://github.com/Lisandro46/retroskin-msn-icq-for-wsp/blob/c689fca327b33970997a68457b0e616c139a43f2/resources/sounds/msn/nudge.wav",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "desktop/extension/credits.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "908f2a96cde0b2b0d7b05cce61e4e72de00bbeb459c1465d9302a639789d785b",
+      "paths": [
+        "desktop/extension/assets/online.wav",
+        "desktop/mac/app/ui/assets/original/online.wav",
+        "web/public/assets/original/online.wav"
+      ],
+      "source": "https://github.com/Lisandro46/retroskin-msn-icq-for-wsp/blob/c689fca327b33970997a68457b0e616c139a43f2/resources/sounds/msn/online.wav",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "desktop/extension/credits.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "714adf5fcd96a1a57338743e6ad86f522e38f870c472163643197ca5db02d22d",
+      "paths": [
+        "desktop/extension/assets/small-paint.png",
+        "desktop/mac/app/ui/assets/extra/small-paint.png",
+        "web/public/assets/extra/small-paint.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/small-paint.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "desktop/extension/credits.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "db6252670ef3cbe77739d3a0be6e0d7bd28c543749b0d6e69e23d1642abbdd7b",
+      "paths": [
+        "desktop/mac/app/AppIcon.icns"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "7958529537eac0f389036c306e7408a5533491eb7cf8a872dd1b95995dd22925",
+      "paths": [
+        "desktop/mac/app/Messenger.ico"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "8ad5974447d731f713b178c6685cd3a878d0178381b9e43b684f2b1bec707a96",
+      "paths": [
+        "desktop/mac/app/ui/assets/desktop/bliss.jpg",
+        "web/public/assets/desktop/bliss.jpg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "c2191ad374b333386450123f7f0671f571d9494fd22d43d544fc1d088ff3efb4",
+      "paths": [
+        "desktop/mac/app/ui/assets/desktop/button.png",
+        "web/public/assets/desktop/button.png"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "acff21fc42cea8831f655df39e84d013fb29191ae578a5ac4357a803972b6a05",
+      "paths": [
+        "desktop/mac/app/ui/assets/desktop/caption-button.png",
+        "web/public/assets/desktop/caption-button.png"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "61d31914fe91fb52611e7e38b8a82ee7051f87adcbf8fd1babc763911b23d092",
+      "paths": [
+        "desktop/mac/app/ui/assets/desktop/caption.png",
+        "web/public/assets/desktop/caption.png"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "d439d594ea8569d8d1e740a1c24876a639bd4f1a77511433b8ec05a178e744ca",
+      "paths": [
+        "desktop/mac/app/ui/assets/desktop/close-button.png",
+        "web/public/assets/desktop/close-button.png"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "3541fbbdb7449181c459f84d7841d7a8144f24de072e792335e36f18e3094273",
+      "paths": [
+        "desktop/mac/app/ui/assets/desktop/close.png",
+        "web/public/assets/desktop/close.png"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "094ca8b516031316296983480e0c050227b1ed938e5f8d22893c4d8730889909",
+      "paths": [
+        "desktop/mac/app/ui/assets/desktop/maximize.png",
+        "web/public/assets/desktop/maximize.png"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "27373251bb19783ca81346aed07605f51efecc13bd3c1e1b2e864d78bcc9be88",
+      "paths": [
+        "desktop/mac/app/ui/assets/desktop/minimize.png",
+        "web/public/assets/desktop/minimize.png"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "6a1ecd45d5873febeb43d9017243295b00a2cf0afb7a00c36b6c8fcd58661022",
+      "paths": [
+        "desktop/mac/app/ui/assets/desktop/msn-logo.png",
+        "web/public/assets/desktop/msn-logo.png"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "0b68c7ea55bde31416ea8846330d9a5aa22f4877d96592c2fccd93de64a7ac12",
+      "paths": [
+        "desktop/mac/app/ui/assets/desktop/restore.png",
+        "web/public/assets/desktop/restore.png"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "d3bdbfb089dcb5bcdf8439d19418c84b01ac0ed60d5041c27ccc205e8506fdc1",
+      "paths": [
+        "desktop/mac/app/ui/assets/desktop/start-panel.png",
+        "web/public/assets/desktop/start-panel.png"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "b60d3b6c2719222b148ff42a3f1a58590ac47e6724d9ab232c5d641ea53a5663",
+      "paths": [
+        "desktop/mac/app/ui/assets/desktop/task-new.png",
+        "web/public/assets/desktop/task-new.png"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "9d16466fa78c7fb6e5d8582e1e616b1f5ab6c98f38eeed9f10bbe74d4b94f484",
+      "paths": [
+        "desktop/mac/app/ui/assets/desktop/task.png",
+        "web/public/assets/desktop/task.png"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "c1f5448f5af2f2d6aba5e202b033e46866b10af3b8e57f238603ea826931c585",
+      "paths": [
+        "desktop/mac/app/ui/assets/desktop/taskbar.png",
+        "web/public/assets/desktop/taskbar.png"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "d23d3a00ed1a207ca5de339104cf97fc446df33d4f4d6cca7fb48a3518da3cac",
+      "paths": [
+        "desktop/mac/app/ui/assets/desktop/tray.png",
+        "web/public/assets/desktop/tray.png"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "9adfb8f62045cefbcef730b66803cf6f9418b18f49b835e9ee34a3f63b119927",
+      "paths": [
+        "desktop/mac/app/ui/assets/desktop/volume.png",
+        "web/public/assets/desktop/volume.png"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "0f6bc837107255711c5364c299411e9c62d9c9e9230da67ce61c29c29925b592",
+      "paths": [
+        "desktop/mac/app/ui/assets/desktop/windows.png",
+        "web/public/assets/desktop/windows.png"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "6f980f592a2b1537581a35853faa35a77ccc89e3ef51b5029651be20b93ad9ba",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/add-contact.png",
+        "web/public/assets/extra/add-contact.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/1096.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "85e4531870d3f899a15d12ccbdbd0214e7b849f2264a64203f5bd7bc475ec821",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/alert.png",
+        "web/public/assets/extra/alert.png"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_786_1033_4260.bin",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "e0d0052f4a95c540fae1a3fe8e04231a5b22e942c51c7177da848e64581aa401",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/avatar-10.png",
+        "web/public/assets/extra/avatar-10.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/rocket.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "103172154cb9ee0e5122af5e0aa8227b6dd4cd1765dd16cca7b9bbc877113cef",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/avatar-11.png",
+        "web/public/assets/extra/avatar-11.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/skate.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "635cc1bc343675a702ae37aa7dcb9d0db4ecba9066d15b2450c21f17ef7a2868",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/avatar-8.png",
+        "web/public/assets/extra/avatar-8.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/palm.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "3a2b672e9d7f0ae058cc2e9b4a18625bf15e0b792503579d030b2f9173ba834a",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/avatar-9.png",
+        "web/public/assets/extra/avatar-9.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/moto.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "f2eec414f94b7c2bc88cb338388b6cade370fc2e45fd78607be0f4cf5b0cf86a",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/avatar-butterfly.png",
+        "web/public/assets/extra/avatar-butterfly.png"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_1054_1033_14233.bin",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "362a935edfd61183db0ba1004ee4e670d464c96482cc5dde3d9d4c93a2aa4635",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/avatar-mobile.png",
+        "web/public/assets/extra/avatar-mobile.png"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_1055_1033_9248.bin",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "24954e99b806cbbbfa17e2871edba790789a552daa2b3299b071a67e0c9c858b",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/away.png",
+        "web/public/assets/extra/away.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/away.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "845a9194065bb55c17ed175c61fe4b1917ddc59e2e5f3d04fac57187484f826f",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/banner.gif",
+        "web/public/assets/extra/banner.gif"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/415.gif",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "c31c2b43ff311368e0fc3196dd75f4418aa4b327abfc0ed13031664fb728f9e4",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/busy.png",
+        "web/public/assets/extra/busy.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/dnd.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "8c83a5946c11500727f4c2b0d0fdd9a0beff7e5806d30e5a75ea08c500868eb0",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/butterfly.png",
+        "web/public/assets/extra/butterfly.png"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/butterfly.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "5f24fec5585519de9d88322972abcc760d030bd33bedadc97ac9fb536077744f",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/chat-preview.png",
+        "web/public/assets/extra/chat-preview.png"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_2020_1033_65885.bin",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "f0af49cc7921e8424b6e69fadcc2f8660e1b144e2681ee98f877a6d2d3c1c003",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/check.png",
+        "web/public/assets/extra/check.png"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/check.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "e19e50a83aea5dba1e3c9f7d9571c7e479652460b8f168150361a7034e84c1d8",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/checkbox_off.png",
+        "web/public/assets/extra/checkbox_off.png"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/checkbox_off.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "8c9e9d0290ef454c638d40b727490a1c31831e90c6d9a67045be00cfcb740c32",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/checkbox_on.png",
+        "web/public/assets/extra/checkbox_on.png"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/checkbox_on.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "a5f5ceb8d86d74256a83d9bc5d6f011e01a076654ae22f117ef6af3a5343145a",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/contacts.png",
+        "web/public/assets/extra/contacts.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/701.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "afb2d4a5d1adefd9ee5a091d16d6153fdf3b9e010db4f19ad28afc79d06ae00f",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/custbord-b-l.png",
+        "web/public/assets/extra/custbord-b-l.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/custbord-b-l.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "8f2a4ead2ecf2cda79f4cf07b3637a1762e04d980264134eee2690f3a0d95372",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/custbord-b-r.png",
+        "web/public/assets/extra/custbord-b-r.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/custbord-b-r.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "a2d1f8e4ae1f154a6ee27fd7da5336aadd78e56f90148ce7566a26686d02fbc2",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/custbord-b.png",
+        "web/public/assets/extra/custbord-b.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/custbord-b.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "2c4379738ebe438db725133cc815dbad8fca126fcc945cdf49374d389a73fe32",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/custbord-l-r.png",
+        "web/public/assets/extra/custbord-l-r.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/custbord-l-r.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "157df6bd873d63a48afa13c541be03467f47be0f08a922a4771f7dcb0956904f",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/custbord-r-r.png",
+        "web/public/assets/extra/custbord-r-r.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/custbord-r-r.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "867b9e91a35f947a98f288972e57f64d887d250c677026a0d2d33d0aadbaf2cc",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/custbord-r.png",
+        "web/public/assets/extra/custbord-r.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/custbord-r.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "2ba6df7db829680bace6b9671fb8e633f4afaf5ab8e18b0d71ba2eda4a8a8a0e",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/custbord-right.png",
+        "web/public/assets/extra/custbord-right.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/custbord-right.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "4249fdac0617a2f346e5a5d843dca8c0878bb72fab30a4b033da00c42356ad14",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/custbord-t-r.png",
+        "web/public/assets/extra/custbord-t-r.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/custbord-t-r.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "f9f6d183e5066cbad8b53d2d43ef7e52444592d0c17c66a9653447c755a68ab6",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/custbord.png",
+        "web/public/assets/extra/custbord.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/custbord.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "066a0f046032e3b9a1c889e31d4d1950683e1cd9fedce51894f6dbce6491852f",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/emoticon-strip.png",
+        "web/public/assets/extra/emoticon-strip.png"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_727_1033_54436.bin",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "bd3776306c50476dc3f69f725e62bcf9db9ef5477e30728479fddd58bb8be9f2",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/expand-left.png",
+        "web/public/assets/extra/expand-left.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/expand-left.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "7152fbb50fcf15e78fea20543511198fd0246cc66a125a17484d6974c0eb3d37",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/expand-right.png",
+        "web/public/assets/extra/expand-right.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/expand-right.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "81c987656520eb9dc8c1d8841414984241713141d5030b28913081c0d6533b6b",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/folder.png",
+        "web/public/assets/extra/folder.png"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/folder.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "fbdc0a97aa0efacaa80e5d303a0f622e4614e1d5afd0c7bcf9ffa408cbfba6c7",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/gift.png",
+        "web/public/assets/extra/gift.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/simple/gift.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "a7fbcf67651f1737ca7a5bbc10fadd5e2f75ef2d8d1f96c52c8042d9a8eee84f",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/happy.png",
+        "web/public/assets/extra/happy.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/simple/happy.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "0d7dc243172961a03bcc4f69d91aca7a09ddd5b0b09acb0d4584b5f21f0e1464",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/letter.png",
+        "web/public/assets/extra/letter.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/simple/letter.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "7754fe9edae0e1d4201769a80718c820ab7a394816402945207fc60c0bd5cd6d",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/login-bg.png",
+        "web/public/assets/extra/login-bg.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/735.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "6aaa8936d044182c8ca61d29da13c922af7ba19e5986e9eed79d5c0fd643044d",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/loginpic.png",
+        "web/public/assets/extra/loginpic.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/loginpic.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "5e90e62c7589c97568a074232743a4dcbe997e72f5556b593431fb05ea6d77ef",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/mail-large.png",
+        "web/public/assets/extra/mail-large.png"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_814_1033_2418.bin",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "91cd158c1720192d3eb27905d2470b351a0beef8077e8e0317f02e48f374df54",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/mail.png",
+        "web/public/assets/extra/mail.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/1091.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "e6a60f7c4e6a5151f8ed3fb884e17a271eba06f06fda98460c5291996e616d02",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/main-background.png",
+        "web/public/assets/extra/main-background.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/main-background.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "b09cce6cefa82de0995063f67ba79f2e6971e376d56c80955d997e2ccd2593ce",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/main-corner-right.png",
+        "web/public/assets/extra/main-corner-right.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/main-corner-right.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "3cd6cf0f099e928e1303746216bbb05aa607ba03af822eaf25cc42eb55a48efa",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/minus.png",
+        "web/public/assets/extra/minus.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/1082.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "79ceace900f94aa93960651742a9092f3cc2c70e9b997aa71643fe24aef692ea",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/mobile.png",
+        "web/public/assets/extra/mobile.png"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_2005_1033_466.bin",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "1434e90f3deb73fabd8e04601217de9647d9bf2c8c9ad8fedb1a57a5ad8c8d3c",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/mountain.png",
+        "web/public/assets/extra/mountain.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/simple/mountain.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "b4c3247724c82649231149f5b9a9a5398bed9279b8293995530cd62b86551934",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/msn-416.gif",
+        "web/public/assets/extra/msn-416.gif"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/GIF_416_1033_2772.bin",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "df14ff305934159fd925ef83bde56a5d1d21decc9da2988739a3f40c0a5d84b5",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/msn-417.gif",
+        "web/public/assets/extra/msn-417.gif"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/GIF_417_1033_39590.bin",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "fafea834354181507c6fd8d48d2ab4c585122d9aceed747411036301015ba951",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/msn-418.gif",
+        "web/public/assets/extra/msn-418.gif"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/GIF_418_1033_5183.bin",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "22b0af40616552e567a02617673fea27777578b78d0a061fa9cf458392ffa3d7",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/msn-419.gif",
+        "web/public/assets/extra/msn-419.gif"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/GIF_419_1033_57219.bin",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "398ab683cc746bae3bc71264d2006f16657f644d2b40209c593b004e7af09e10",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/msn-None.gif",
+        "web/public/assets/extra/msn-None.gif"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/GIF_None_1033_27260.bin",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "fe96084c03fe52911963a8c2f6c4120a877d51d100183ca7c5bcc24efe72a11a",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/mute.png",
+        "web/public/assets/extra/mute.png"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/mute.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "485c1b72946139a70b5c41c4f6090cab4dbac6267557fb01519f5611291a9061",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/nudge.png",
+        "web/public/assets/extra/nudge.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/simple/nudge.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "f4011e244a882ddd45b3924ac50d36005595b3756c66f7adbc4154598caaddcf",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/offline.png",
+        "web/public/assets/extra/offline.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/unavailable.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "dd56099670e0c4eef7b2c783ce5dd2b952f0b8e7bd5857a7d8c46843f8cfebdc",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/online.png",
+        "web/public/assets/extra/online.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/available.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "5fdaa1bff8f881449c092da888e40aa0a1041d12799f95f7785faee29ad07129",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/passport.png",
+        "web/public/assets/extra/passport.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/2089.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "091659b00933ff4410b299ff0b66bfe3653df33c70f6c6a2161290810a59f852",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/pencil.png",
+        "web/public/assets/extra/pencil.png"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/pencil.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "f68526fe9b64b65e18adc2ba0790ee75dc6d8ca1243f726eaa17d777c47d6e0c",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/phone.png",
+        "web/public/assets/extra/phone.png"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/phone.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "cc027a16ac141aa5a8f6b2b909b256898f2e20bdf685b5102c4d236f7fee59f0",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/plus.png",
+        "web/public/assets/extra/plus.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/1081.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "2d2792eefec16f6ae1d84206bd0113b7fe9436fd3af66eea7a7de12d8f5244f5",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/profile-left.png",
+        "web/public/assets/extra/profile-left.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/1090l.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "3986a64f642f3ee8d6f869f53147b3f8b55f182f6bc88066241c8ee563274134",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/profile-middle.png",
+        "web/public/assets/extra/profile-middle.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/1090m.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "417e416b7f03e9994007a4f58af90b41f92465f65f78fac30f1179de3c6f1fdb",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/profile-right.png",
+        "web/public/assets/extra/profile-right.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/1090r.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "c2814881d7977eac5c49795590802b0f2a66e5b3052132897d4cd8d29c222d71",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/signin.gif",
+        "web/public/assets/extra/signin.gif"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/signin.GIF",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "0ac9fb316e9f4b90534bcb279f8b7992f0c2b66664b72fbf105902fdc0504128",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/small-block.png",
+        "web/public/assets/extra/small-block.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/small-block.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "9f8c9cac20c978e9be80bd6e7836c40a20cb0845c66157668b1fa41cd3b7cd1f",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/small-circle-button.png",
+        "web/public/assets/extra/small-circle-button.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/small-circle-button.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "2a5238182ba96b0972f6e46e1c2c189ee3e650e4e8f4f030aa97c8ff4631112b",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/small-toolbar-left-background.png",
+        "web/public/assets/extra/small-toolbar-left-background.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/small-toolbar-left-background.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "24d907592fb5487c7adbe22dca9fdbd330fdb12c742775519607d78a3b5b332b",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/small-toolbar-right-background.png",
+        "web/public/assets/extra/small-toolbar-right-background.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/small-toolbar-right-background.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "5ba207aa339192961009ecb50066b1590a11def55136d8c067a052a633e3ee2d",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/small-unblock.png",
+        "web/public/assets/extra/small-unblock.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/small-unblock.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "bc39ab47a5de0a4d321d83fe337f6aeea94a8efd4a686bd49e73c33b5ce74814",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/small-up-down.png",
+        "web/public/assets/extra/small-up-down.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/small-up-down.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "7ff34f9b1eac8f0d987e5ff0186b54068e2a8dc8dddc8b45d3a1825fa74c2e10",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/sound.png",
+        "web/public/assets/extra/sound.png"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/sound.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "0a3d13ff29a76d8242d2ba32ab798a0642d5664db6e24ceb7f114ad5f9615afd",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/star.png",
+        "web/public/assets/extra/star.png"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/star.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "d44a0426e5553b862db870290e02d79af964c7af4a245dc8c974de97c0155484",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/statuses.png",
+        "web/public/assets/extra/statuses.png"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_2040_1033_3329.bin",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "0575ef332c1d664e67618e6e8300babc6a62f077af324c381750f4f1f2a4c913",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/tab-bg.png",
+        "web/public/assets/extra/tab-bg.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/762.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "d6af3743a509e9bef12c2c8af9a4f5e0329eae9669dadd14be67b3a78e134961",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/tab-letter.png",
+        "web/public/assets/extra/tab-letter.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/tabs/letter.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "ea54c2ac4b707ddfb972b945095731859534cdf6b4b0c41e190b4fe0ad1d638a",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/tab-paint.png",
+        "web/public/assets/extra/tab-paint.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/tabs/paint.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "803284413145cc70b95e8ce817892b09bd22d5f0ebc2fdada2702095583b7ca5",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/title-left.png",
+        "web/public/assets/extra/title-left.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/833.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "c2029cc4fcad633b02b8d32aa040905e8b7f4d4b891c408c8a5fb77522a18444",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/title-middle.png",
+        "web/public/assets/extra/title-middle.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/834.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "5f5a1d4403b40563609660727cf23d4680cf91c60945bf4500ecf3f64db5c6e4",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/title-right.png",
+        "web/public/assets/extra/title-right.png"
+      ],
+      "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/833f.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "fc454d371a788bbf31870b5997291ef3df9cef283e9b27101e830081bc9b0882",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/toolbar-background.png",
+        "web/public/assets/extra/toolbar-background.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/toolbar-background.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "cf33a7a9a678d32fa91e6be701c2ab4759fe30826c275d06a9a6c9f4dcaff9ec",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/tray-away.png",
+        "web/public/assets/extra/tray-away.png"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_2029_1033_835.bin",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "c915bfa0cccf3116419db9c405aff5faef28c1374edd0c8acfe58cfed836967f",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/tray-offline.png",
+        "web/public/assets/extra/tray-offline.png"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_2030_1033_867.bin",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "abdcf76506ba338cafe1c02df7a9f17d7bce7228fd2fd6881518b7359f7ec5fe",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/videocall.png",
+        "web/public/assets/extra/videocall.png"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_815_1033_3045.bin",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "74185bd7f5c8fb495824fc0b705b74da4343d92ee50c55132e1a7eb45efa0d1a",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/voice-clip.png",
+        "web/public/assets/extra/voice-clip.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/simple/voice-clip.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "73610e245ce14c0baf58f999bd895b3ad6b094ccf5a9b8fb0f3999ec839f57fb",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/warning.png",
+        "web/public/assets/extra/warning.png"
+      ],
+      "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/warning.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "ccfcae41cea85baf83a80349482eec96d82be505f74420454d4ce34a8ef136be",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/wink-bouncy_ball.png",
+        "web/public/assets/extra/wink-bouncy_ball.png"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/bouncy_ball.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "567100f63757282a5156494b1eca52386b472a008bc646c0ce343a20c06f0a6c",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/wink-bow.png",
+        "web/public/assets/extra/wink-bow.png"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/bow.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "74722105a6a921619c291ffa3559da58c7568f147c067b0dcc53d3d58e2ec704",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/wink-crying.png",
+        "web/public/assets/extra/wink-crying.png"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/crying.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "6771027de281bddcdcea89091f4dacb21de3016923c3eaf2c16d2111aade5ed8",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/wink-dancer.png",
+        "web/public/assets/extra/wink-dancer.png"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/dancer.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "1e90d6d0862cf32a5ca8b33004172d0fa2481558ed13680eb5eb768b24a74136",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/wink-dancing_pig.png",
+        "web/public/assets/extra/wink-dancing_pig.png"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/dancing_pig.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "879b94ef5e5668fcf6072a72b6045ab40b4cccc8ad4b47fcaf2adcd035ecd6e9",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/wink-farting_boy.png",
+        "web/public/assets/extra/wink-farting_boy.png"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/farting_boy.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "57dc66d6bf60478afeed9ebad879dcbca2be16e79b4794d1bf3835c877fe76a8",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/wink-frog.png",
+        "web/public/assets/extra/wink-frog.png"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/frog.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "32b86d0f7b0a8d51c1ef6ed8f62ca66e93550912cfbbae783d6e6f720115aa35",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/wink-guitar_smash.png",
+        "web/public/assets/extra/wink-guitar_smash.png"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/guitar_smash.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "9bc161e88d4a4989ddedc056fa4f44572089fa3225375a4708d07c9d1ed48295",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/wink-heart.png",
+        "web/public/assets/extra/wink-heart.png"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/heart.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "5683b3bb8be1f9cbee713f0eafeb4446656559c9d7f4dc60950989c51fe38356",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/wink-kiss.png",
+        "web/public/assets/extra/wink-kiss.png"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/kiss.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "e6e7e44c96747b1d45c48b4dfa2cf9f23b7c4577a3e9bdae658e2e7227bd1063",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/wink-knock.png",
+        "web/public/assets/extra/wink-knock.png"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/knock.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "6b1382b1e023280c8cfdfb1f3c75327bc5ab698152ea7442820615eb2f8509fd",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/wink-laughing_girl.png",
+        "web/public/assets/extra/wink-laughing_girl.png"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/laughing_girl.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "a045d7d82a5600dc30b8c1e95a161ecde21aeafea58b324baaeba28af4a568f1",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/wink-lightbulb.png",
+        "web/public/assets/extra/wink-lightbulb.png"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/lightbulb.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "95b5059a42c3a3922beb1c49bbeed003840b4be5f0a048628309576a93626fb9",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/wink-silly_face.png",
+        "web/public/assets/extra/wink-silly_face.png"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/silly_face.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "0a205a06d08d76ccd8b8d6e29c1846c18db1f194d4ae2b28d126d96647c5da85",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/wink-ufo.png",
+        "web/public/assets/extra/wink-ufo.png"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/ufo.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "ddaa0288b1ae1fc9d638f79b083a7c04955c86ffb4984468256d4811d54ab716",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/wink-water_balloon.png",
+        "web/public/assets/extra/wink-water_balloon.png"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/water_balloon.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "4d268156b07ad93fa50df820573af3bc42c326cdd402a3b42f7292e19245185a",
+      "paths": [
+        "desktop/mac/app/ui/assets/extra/wink.png",
+        "web/public/assets/extra/wink.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/simple/wink.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/extra-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "319cfe1a520751bd01beddd08ed7ca4ddd7cf26e4933fd1b028ad069b20816d1",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/activities.png",
+        "web/public/assets/original/activities.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/activities.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "6ab06cd6aeabddfedd23d55ec1189f6484c72e8126b10c8d11ed35b3dd016934",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/border-bottom.png",
+        "web/public/assets/original/border-bottom.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/main-bottom.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "6d058f2d3613a1db8c7adad9e5b3428163c85ae625d815a2f076c9e7e589d05a",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/border-corner.png",
+        "web/public/assets/original/border-corner.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/main-corner-left.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "674c95f87db74fe2eae7b60d43d8740824ef88561682dfca74b2248f3b77f89a",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/border-left.png",
+        "web/public/assets/original/border-left.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/main-left.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "c92b6f10cf7da723e5f7724dfcdb98a0cdc412734b1a65b8c65c8744808a7ec0",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/border-right.png",
+        "web/public/assets/original/border-right.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/main-right.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "45c0f9b29d5b047c0d35415914962964a92d1c2f1ef23b5136a3dbd9ecc7c475",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/camera.png",
+        "web/public/assets/original/camera.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/video.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "bb41b5ddb5452052493678c516136f9e5afb09ceb116f29ae5675ead0ce2000d",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-1.png",
+        "web/public/assets/original/emo-1.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/open-mouthed-smile.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "3247302f32275b198c87b1aec8285b272122408cde7a5b67b0d4aa2e97b5f472",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-10.png",
+        "web/public/assets/original/emo-10.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/hot-smile.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "0da615e521dac877545619a0bb00c7dc1b72fedb3da3c7c718cf2252a7efa31e",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-11.png",
+        "web/public/assets/original/emo-11.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/red-heart.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "94b3d30cf2d4ba5f94b0ebca7de84d012b8b95d217509c4e65e841437e07991a",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-12.png",
+        "web/public/assets/original/emo-12.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/broken-heart.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "bebd6992401f05adb744fcb37d7cdf4f58de210a64635bd6ebd14bc8883d60e4",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-13.png",
+        "web/public/assets/original/emo-13.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/red-lips.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "90089d42b1c6390a49ca9efbeb35c9c6d47d649492bd1f2674d98afe1b8738fc",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-14.png",
+        "web/public/assets/original/emo-14.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/red-rose.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "54fbd44c2c75a74b8e9b562f50ccd78a90f216acb3fd9b360a8322c91a2415e8",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-16.png",
+        "web/public/assets/original/emo-16.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/coffee-cup.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "33e2da7cdaa7ec4d88a97c68383762f2ead8b2ab9956942bec4dace8e0083f3b",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-17.png",
+        "web/public/assets/original/emo-17.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/gift-with-a-bow.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "5e843acc33c10196be06252fc4c4fb484cdf385d10a0433f1f13766fd0a5097f",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-18.png",
+        "web/public/assets/original/emo-18.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/thumbs-up.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "56dfe6f99e750aece164d4df91fe427f8977a7171df164d7f4e3e2b4801dbbf6",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-19.png",
+        "web/public/assets/original/emo-19.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/thumbs-down.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "3cd384ceb801540223df2a8d941ccadca0e1b7befae8edfe8fe0ae4e9b49e75a",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-2.png",
+        "web/public/assets/original/emo-2.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/winking-smile.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "42f759677ac5c321d6d1533826578abca22ef2a5da5104f5e212ec2ee9c5e8aa",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-20.png",
+        "web/public/assets/original/emo-20.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/angel.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "7121ccbbce3f6d944cbaefbe508d66d9b325e754e75a648ef556e5992958e5dc",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-21.png",
+        "web/public/assets/original/emo-21.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/devil.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "a6a62399ca9de673f121b978ba2281df077f96f68c2cd6aa3ad919551dde519d",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-22.png",
+        "web/public/assets/original/emo-22.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/star.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "826f7651629df962b6a33b1e914bcd92a1cda89d1e860ec6e69bbf62e8a5e0fa",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-23.png",
+        "web/public/assets/original/emo-23.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/messenger.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "8d464f7a923804ab21cb97e4de4b056cb1d9cf9c782f6f36dbb37c4c0f01a2ae",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-24.png",
+        "web/public/assets/original/emo-24.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/embarrassed-smile.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "c37c24c390e734d47e9443d5a3c622dcea8631c9c039c6a7a0304076ae93025b",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-25.png",
+        "web/public/assets/original/emo-25.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/cat-face.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "cf257625fdfc68c91a299fcd49fc1124724c2e134cc59957815ec05a3ccaeff2",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-26.png",
+        "web/public/assets/original/emo-26.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/dog-face.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "b6a4dd32347cda2afeb4f62b55d04cdab4c16a191daa855de2b15d4fd24932bb",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-27.png",
+        "web/public/assets/original/emo-27.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/sleeping-half-moon.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "80e5d462aaaad6bd49513681c8f168e3dbda238bfc574410b4f57aae2b2f22e4",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-28.png",
+        "web/public/assets/original/emo-28.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/filmstrip.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "23dd5f4853a13d4aba1ecaf47f67f509aa83d23f20f66e9c05c5663e4d4b0a7c",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-29.png",
+        "web/public/assets/original/emo-29.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/e-mail.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "8f6536aa1ea738f09123acddd9a7fa9b60add31516430df9e8cfad6f56ada465",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-3.png",
+        "web/public/assets/original/emo-3.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/smile-with-tongue-out.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "2e273fd4cb8a48230cd434486626f98c99b3ce84fad076a506b0e5422ac9f1cc",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-30.png",
+        "web/public/assets/original/emo-30.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/wilted-rose.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "db1e7a551d420236243bd68404a88e8289c0779a4a1097a87d5def6513be5b2c",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-31.png",
+        "web/public/assets/original/emo-31.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/clock.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "1a9ae20b384f960b56cf7e3f40fa37826edad822a01e4aa0c13f6a68ab9c9f7a",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-32.png",
+        "web/public/assets/original/emo-32.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/birthday-cake.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "69b8486d183fbad820c8a97d64194c751047e213d9a25b42a806e35220a72a13",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-33.png",
+        "web/public/assets/original/emo-33.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/camera.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "eadd23f39d5a5e7ed3d4b5e4ab71f1cd9d0779c5e8e5d4803812933b2e410a41",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-34.png",
+        "web/public/assets/original/emo-34.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/light-bulb.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "799ec3b13f81c05cd5597257bc1517c239bdd5d24ab2313a1840f031b782d9e2",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-35.png",
+        "web/public/assets/original/emo-35.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/telephone-receiver.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "01546cd39b73c6970e8aa80d90ded2ab3ed194a1ad6a614781b10bb77ad602d1",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-36.png",
+        "web/public/assets/original/emo-36.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/left-hug.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "962d029bc088d209d87105bd5670f059f62b0f68345108c6364183ec24d47571",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-37.png",
+        "web/public/assets/original/emo-37.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/right-hug.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "9dd58ea68dc142f21b42576f260ede98794bbb4398341c483c9323c9529abf3c",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-38.png",
+        "web/public/assets/original/emo-38.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/beer-mug.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "48823d7e9efe64072f3d34d34f8d342829d38394695dfe23d513210baffa047a",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-39.png",
+        "web/public/assets/original/emo-39.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/martini-glass.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "b3e1df8c32f7a3974abae11dc5a29d092ba38e44434948e93553e33da76da36c",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-4.png",
+        "web/public/assets/original/emo-4.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/surprised-smile.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "deed0ee4b627a44c6a023997c2b07ad21cd9c6682826d6c8c4b26cb224465e95",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-40.png",
+        "web/public/assets/original/emo-40.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/boy.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "997422a07ac9939bdcd861bf1bf8f4d24c98f76ede4a3f7732661cb5fb372b54",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-41.png",
+        "web/public/assets/original/emo-41.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/girl.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "169a5f44f85f6cd1d473d23c32dd3c0cb7bf2e53598c5531b89158ef4cb04d2c",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-42.png",
+        "web/public/assets/original/emo-42.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/vampire-bat.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "2f37f4bcecba3d176a43f96c4fce289a8af7c782ca859a8e88d2f1ca81b141b2",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-43.png",
+        "web/public/assets/original/emo-43.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/goat.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "167e50cdafa06f1d68bcd056543469677adb7146f3e2d42a4b548c3618128f1d",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-44.png",
+        "web/public/assets/original/emo-44.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/sun.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "4b9dc9f6220b9c169ee1d54c465ffd480827d42270c475c213ad6bf33363372d",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-45.png",
+        "web/public/assets/original/emo-45.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/rainbow.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "a5cd0ea6f82c12417d6ccae8d47ed75d2ded7c9384becf54680d3d19d8eb6eba",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-46.png",
+        "web/public/assets/original/emo-46.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/dont-tell-anyone-smile.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "dfea09fa9e3041383de879c72d218a82092b83fc6c4019d8ac9f27ec5ce388f2",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-47.png",
+        "web/public/assets/original/emo-47.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/baring-teeth-smile.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "2e93ecc587020fc3f07d1487adfe34263fcd8962fd76410962ca61ab9fe90b97",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-48.png",
+        "web/public/assets/original/emo-48.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/nerd-smile.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "3dcde8797aa9b7be29fd6efe8f57d9e8a7c5a84c3b406d33e62c72da779042df",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-49.png",
+        "web/public/assets/original/emo-49.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/sarcastic-smile.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "5bd6f9b1ed7fe48b43080c09d2c742885cccd71bb6404593dcbf9a9351a356b7",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-5.png",
+        "web/public/assets/original/emo-5.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/sad-smile.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "2390981d4b1ccaee424c1cdbd3d988448d93d9edd4da95d1f1264ed89a1e6091",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-50.png",
+        "web/public/assets/original/emo-50.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/secret-telling-smile.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "4957aa3dd12fa1b8c78a7179bbdc57c59a6e980fcb1d93d070cf8e6cea8a0e39",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-51.png",
+        "web/public/assets/original/emo-51.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/sick-smile.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "bb8825a6bffb044ca2c7ea9d17983c272108954fea367fe2d4c02ca52d1729de",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-52.png",
+        "web/public/assets/original/emo-52.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/snail.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "9f75f4c6bb53305c5b09792fe9f1c1a1bde28d26e99c9dd72d2caa3eb0eaa908",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-53.png",
+        "web/public/assets/original/emo-53.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/turtle.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "7acb9c0143db318413184058048bacd2d5ff049851db26335ca6b612cf8ea40e",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-54.png",
+        "web/public/assets/original/emo-54.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/plate.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "005564eb2fe983550db41ce6b7a488aed7ed81908bdb16e89aff0ee3394f4250",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-55.png",
+        "web/public/assets/original/emo-55.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/bowl.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "7bf56676f0d529fea86987cb8df04d11d03d264a2913cc0b0fc80d3a77eb0ce0",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-56.png",
+        "web/public/assets/original/emo-56.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/pizza.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "fad0cb2283a1651234714111fed3dd102180c59d0db2d6b506ec89c7e981df19",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-57.png",
+        "web/public/assets/original/emo-57.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/soccer-ball.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "b54de0e5e476797b91e842d1dae1b517c96f3e85fba9979374284761699ad70a",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-58.png",
+        "web/public/assets/original/emo-58.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/auto.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "abe41e40d01999522ca1e0ea4c052db99df1ab49304013b96eaab33bdae2a710",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-59.png",
+        "web/public/assets/original/emo-59.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/airplane.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "4f7f97be7cb7dc4ea2ac9736ed025c1737e535bcc45a4a5ea907ac765302d427",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-6.png",
+        "web/public/assets/original/emo-6.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/crying-face.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "7b4fc659737aa5578bdc791a0c748140a990d64b2346c8dc4a5dbd08da3e2b78",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-60.png",
+        "web/public/assets/original/emo-60.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/umbrella.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "0e784664a110dbbe94368b50e7133e7d02661837384cd1e77e7de1c43a0f1230",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-61.png",
+        "web/public/assets/original/emo-61.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/island-with-a-palm-tree.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "fe449d565315f546e3391129d3f1e706f2798197b5eecdaf5665867ea1555461",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-62.png",
+        "web/public/assets/original/emo-62.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/computer.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "f7feeb2ba4c0d073e6119f5345a7b2d1685ac335ccf40236976876ba3526a54d",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-63.png",
+        "web/public/assets/original/emo-63.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/mobile-phone.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "9fdcb5292acb0beac29cf1de06288d93a87e4626f82032c196f70dafe623880e",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-64.png",
+        "web/public/assets/original/emo-64.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/be-right-back.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "fcccac6ce1b9cc3832469b8b230bc6330f84e1c56b8c52e1c82ff478ab2007be",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-65.png",
+        "web/public/assets/original/emo-65.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/storm-cloud.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "1c35c548b4f8219cbff3199f372916a8fe3220f8c21d56082bf9868cbd0b8a35",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-66.png",
+        "web/public/assets/original/emo-66.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/high-five.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "6a8ba11a7ab531af27e7db8b45f4ca84bee88ecc2a1708d26390b26a4505c9f7",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-67.png",
+        "web/public/assets/original/emo-67.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/money.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "7f38d14ba8cacc1d38651dbba462acd5106c060de986c5b269249681ac8e6bb6",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-68.png",
+        "web/public/assets/original/emo-68.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/black-sheep.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "cdba10ea8df10ed354a1e516b943d2c95bf2f7edab8ab4b9c88b3cc9df291ffc",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-69.png",
+        "web/public/assets/original/emo-69.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/i-dont-know-smile.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "a2a2f13d1d54d28daf4605e6a837091d67cc5df40b41cda61996e33a205c61c2",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-7.png",
+        "web/public/assets/original/emo-7.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/angry-smile.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "2d6c4a047995cfe1c096f1ac2f032c7d6a6d887abf34c53bb75ad084618684a5",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-70.png",
+        "web/public/assets/original/emo-70.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/thinking-smile.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "7cd164257b32f0f666cd933ffcbfae135f71e9f2866e2339b3c6a9e6f7c13393",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-71.png",
+        "web/public/assets/original/emo-71.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/lightning.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "1dd4a435c2b3ab3dde11480b93be325297c35c0238618df4d1db5757518bf5aa",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-72.png",
+        "web/public/assets/original/emo-72.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/party-smile.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "0fea943ae8b3ae85a5d36011269708f6288685d3e78553437f07968c81ace604",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-73.png",
+        "web/public/assets/original/emo-73.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/eye-rolling-smile.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "7d9a6d9f87fb4006e763e404e299f0c931fc377dcd34038f4ea5bda418068422",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-74.png",
+        "web/public/assets/original/emo-74.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/sleepy-smile.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "2108995f74559cb1003043da3f6126d5a29575fd53abb631f9b10beb8f08eea6",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-75.png",
+        "web/public/assets/original/emo-75.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/bunny.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "0bc217c9bac51ce58fc7ccaa7a27d9e1d311c7390ff42b4b31b25d962de192b3",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-8.png",
+        "web/public/assets/original/emo-8.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/confused-smile.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "c465676ac50076e79798c4f97a8b626664ad154d774601363c1d433f3ced336a",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/emo-9.png",
+        "web/public/assets/original/emo-9.png"
+      ],
+      "source": "https://github.com/bernzrdo/msn-emoticons/blob/4f987790de5e222c8219d9f35ce5a63520b95e80/original/disappointed-smile.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "819758bb70098dd4acc7867d8a5994bd871580b666ef99fa510a737daffdf3b7",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/file.png",
+        "web/public/assets/original/file.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/send.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "37da20ba45b4f6a82804ae708db3b6a8670ce03a8624aec33d0ef9f17c25e8d4",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/game.png",
+        "web/public/assets/original/game.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/games.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "a0096a0738566f9eff94c370f5a76a14207e29c204a8497f41a72bea572a9bcd",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/invite.png",
+        "web/public/assets/original/invite.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/invite.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "debcf78295895b995698ab375abc98b73003776c4c0e18940d8a6b1c6f049e4f",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/toolbar-background.png",
+        "web/public/assets/original/toolbar-background.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/small-toolbar-center-background.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "e50452adb84ab179ef93860f036b0d537b23636fdafd786dabcfce22fbfc6ef3",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/toolbar-end.png",
+        "web/public/assets/original/toolbar-end.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/small-toolbar-end-background.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "bfdc4fd137078d9e63d39a11c065dc964c38c7dc655fe973fb073256144bbd5a",
+      "paths": [
+        "desktop/mac/app/ui/assets/original/voice.png",
+        "web/public/assets/original/voice.png"
+      ],
+      "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/voice.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/asset-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "8f676c986cbe19c875ee3fabc40c4c8fe7a4377621fa2c9fba23ee7ce42890e6",
+      "paths": [
+        "desktop/mac/app/ui/assets/wink-audio/bouncy_ball.mp3",
+        "web/public/assets/wink-audio/bouncy_ball.mp3"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/bouncy_ball.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "90906d5b9fc7cf499aa94cabf0504b12ff48a741a281204963d20824391437c9",
+      "paths": [
+        "desktop/mac/app/ui/assets/wink-audio/bow.mp3",
+        "web/public/assets/wink-audio/bow.mp3"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/bow.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "0f269a409d8f6d3f18b7c9be5ca926144958b3f06e54d5e2ab9599fbd771bd74",
+      "paths": [
+        "desktop/mac/app/ui/assets/wink-audio/crying.mp3",
+        "web/public/assets/wink-audio/crying.mp3"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/crying.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "2cae0f17491e61e50e3f5963194c4ab09b83a4b4cf981f2d36ef1d3dd5af2478",
+      "paths": [
+        "desktop/mac/app/ui/assets/wink-audio/dancer.mp3",
+        "web/public/assets/wink-audio/dancer.mp3"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/dancer.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "a581fb29fe294e1173b024634049e20c343e69f57305023d90a9abb8c6a8705c",
+      "paths": [
+        "desktop/mac/app/ui/assets/wink-audio/dancing_pig.mp3",
+        "web/public/assets/wink-audio/dancing_pig.mp3"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/dancing_pig.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "9428dd49c30c67a6cfc9d812ced8ca4cdf8c4c238722c7f73fd2873549573593",
+      "paths": [
+        "desktop/mac/app/ui/assets/wink-audio/frog.mp3",
+        "web/public/assets/wink-audio/frog.mp3"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/frog.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "f574b0b53cb4a899714ff60c06f96ff6d677d5f92429342e1378290d2a97bdb2",
+      "paths": [
+        "desktop/mac/app/ui/assets/wink-audio/guitar_smash.mp3",
+        "web/public/assets/wink-audio/guitar_smash.mp3"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/guitar_smash.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "9426d93c3419f0c82d1081ac1844c68711e540df25fea46e804953fc444398be",
+      "paths": [
+        "desktop/mac/app/ui/assets/wink-audio/heart.mp3",
+        "web/public/assets/wink-audio/heart.mp3"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/heart.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "308788d35362dface47b1255893fde7e409ab6a8fedcb45a74efb2b09ba5a425",
+      "paths": [
+        "desktop/mac/app/ui/assets/wink-audio/kiss.mp3",
+        "web/public/assets/wink-audio/kiss.mp3"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/kiss.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "edbacc3b225362fa03580c002acfaa5f4ad04b3b10a516f21e231a608d2de4b8",
+      "paths": [
+        "desktop/mac/app/ui/assets/wink-audio/knock.mp3",
+        "web/public/assets/wink-audio/knock.mp3"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/knock.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "935ffef396f189c9b74cedc15af423f56c6f13ecf42212981fa3a05853f3dad9",
+      "paths": [
+        "desktop/mac/app/ui/assets/wink-audio/laughing_girl.mp3",
+        "web/public/assets/wink-audio/laughing_girl.mp3"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/laughing_girl.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "cc7549c3a274a3f637e14651a12f8b8c1dd559bb366f9bde2fd7f24ae7083371",
+      "paths": [
+        "desktop/mac/app/ui/assets/wink-audio/lightbulb.mp3",
+        "web/public/assets/wink-audio/lightbulb.mp3"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/lightbulb.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "72a125a26f46466fb2cb0b372b0ad10e24b262b2f07632f30f90b2222697d3e7",
+      "paths": [
+        "desktop/mac/app/ui/assets/wink-audio/silly_face.mp3",
+        "web/public/assets/wink-audio/silly_face.mp3"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/silly_face.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "03694ce2307da7f66f6e5f6485cd03a1a481dde83d7762c29e8ebc100ec5c2b4",
+      "paths": [
+        "desktop/mac/app/ui/assets/wink-audio/ufo.mp3",
+        "web/public/assets/wink-audio/ufo.mp3"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/ufo.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "e32da15013e48196398f67dca6543514a2679b3eb01db132922e34ffa1b1f15d",
+      "paths": [
+        "desktop/mac/app/ui/assets/wink-audio/water_balloon.mp3",
+        "web/public/assets/wink-audio/water_balloon.mp3"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/water_balloon.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "74e92909be6cd4f602db1dbc7a0668162785d45181aab2da30d43d79d6e174a5",
+      "paths": [
+        "desktop/mac/app/ui/assets/winks/bouncy_ball.json",
+        "web/public/assets/winks/bouncy_ball.json"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/bouncy_ball.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "9ab07e28396b1a300de0c1b226917640ee0449c1b250ee9ef443c5071fc320c5",
+      "paths": [
+        "desktop/mac/app/ui/assets/winks/bow.json",
+        "web/public/assets/winks/bow.json"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/bow.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "6fc4f3c0ed1892a43b220c74aa6cce982ee8e51697dc1edaafdb738e00b20044",
+      "paths": [
+        "desktop/mac/app/ui/assets/winks/crying.json",
+        "web/public/assets/winks/crying.json"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/crying.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "f604ec2a3aa15a28c1edbea7ae3c509e5bbdfa69a4251363bca73dcf2e0f9c4a",
+      "paths": [
+        "desktop/mac/app/ui/assets/winks/dancer.json",
+        "web/public/assets/winks/dancer.json"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/dancer.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "456b85ab5af390562bbd6b4745c6a2db0a0a0cf8d8bb7ce9eac688c765362833",
+      "paths": [
+        "desktop/mac/app/ui/assets/winks/dancing_pig.json",
+        "web/public/assets/winks/dancing_pig.json"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/dancing_pig.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "0b8b34260df7f3ece17e710a703b5de300b1df7d1c13e03c4731501bdecce4c7",
+      "paths": [
+        "desktop/mac/app/ui/assets/winks/fart_guy.webm",
+        "web/public/assets/winks/fart_guy.webm"
+      ],
+      "source": "https://github.com/caduHD4/backspace-prort-android/blob/f2731588da8094ba772945fac23854b33754bb8a/packages/desktop/resources/nudge-msn/fart_guy.webm",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "bb62d99e7bd16efa9d9ed46c950e0ab6fad8fa1ae95ccf2bfb69480756b06a06",
+      "paths": [
+        "desktop/mac/app/ui/assets/winks/frog.json",
+        "web/public/assets/winks/frog.json"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/frog.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "494dee1549ce6e54f8be06b0364e1c3086ded44bff535474473ef7bfe383239f",
+      "paths": [
+        "desktop/mac/app/ui/assets/winks/guitar_smash.json",
+        "web/public/assets/winks/guitar_smash.json"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/guitar_smash.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "98b6240e625735a98d03a892d8e4133ca1dcc93c7f737581dbab1c622fee06c9",
+      "paths": [
+        "desktop/mac/app/ui/assets/winks/heart.json",
+        "web/public/assets/winks/heart.json"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/heart.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "cd381fe5adee233806d67f69cc17849ac420a0d94e34c3c69c31f1379f2c005f",
+      "paths": [
+        "desktop/mac/app/ui/assets/winks/kiss.json",
+        "web/public/assets/winks/kiss.json"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/kiss.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "e462ca937babe6af4ae6fc303c98a8a283deb1a88547d47b64fe94d52b16c175",
+      "paths": [
+        "desktop/mac/app/ui/assets/winks/knock.json",
+        "web/public/assets/winks/knock.json"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/knock.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "50e48fbc94fef25c88a944f60c642e64574b7111717b000d0d7d647c38013bac",
+      "paths": [
+        "desktop/mac/app/ui/assets/winks/laughing_girl.json",
+        "web/public/assets/winks/laughing_girl.json"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/laughing_girl.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "1df3214961b504fb9d6c609af6d5503b3339fc2f7ce43c1894edfbb5ad30f018",
+      "paths": [
+        "desktop/mac/app/ui/assets/winks/lightbulb.json",
+        "web/public/assets/winks/lightbulb.json"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/lightbulb.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "3c81cf4660be530659e023784fc8794f1e2d303e81971a8d0978922ecec262de",
+      "paths": [
+        "desktop/mac/app/ui/assets/winks/silly_face.json",
+        "web/public/assets/winks/silly_face.json"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/silly_face.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "03d0eba3689591c3d66802984b00c9b461a5d719e1a9d5625237fc92f2f10299",
+      "paths": [
+        "desktop/mac/app/ui/assets/winks/ufo.json",
+        "web/public/assets/winks/ufo.json"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/ufo.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "860d1b2e4f412a5b44c7959eb51a1aaa6448893fa7387c8472cd661c7dfc7106",
+      "paths": [
+        "desktop/mac/app/ui/assets/winks/water_balloon.json",
+        "web/public/assets/winks/water_balloon.json"
+      ],
+      "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/winks/water_balloon.swf",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/wink-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "97b89c6d97bdec167ea3625d6a2fc60cd8c93c2c1a44d9f396e0ebda66ea907f",
+      "paths": [
+        "web/public/assets/apps/aoe.svg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "636fd62843fd103611ffb2f6a734eadb5d984099494ab4a8d5b763edfef38b21",
+      "paths": [
+        "web/public/assets/apps/commandos.svg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "390e4426ca71c56125a31d15506d2a8ef901d785bbab7b059bfeee901dac1f92",
+      "paths": [
+        "web/public/assets/apps/cs.svg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "429d004058bc37dd6e542960d7928ace3688ae3602644e0646405ca4b8259a0b",
+      "paths": [
+        "web/public/assets/apps/cs13.webp"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "326d349f58496995f98cdb13e19168203f011f345fdfc238a76f7041ee185ac5",
+      "paths": [
+        "web/public/assets/apps/cs16.webp"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "bdd0ff2a1cb5093a054b565672fab27e4558d0443b1cf05bd69afda062822ad7",
+      "paths": [
+        "web/public/assets/apps/duke.svg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "e485af00162f4ebe6dcf8b08d764bc6ffeec1074a046c406235aabef8f03c1ef",
+      "paths": [
+        "web/public/assets/apps/gta.svg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "cc69558fcef3b512fed7f9d03b54398bc30ab5a905cfba66027fc3374dbb6c9d",
+      "paths": [
+        "web/public/assets/apps/marina.png"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "5c9d22b7c80eaf7a448d5fe161386315625a4fd2155ba9e765285dac4b30572c",
+      "paths": [
+        "web/public/assets/apps/mines.svg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "1c904f3931ed724837eeb192da607f4ec9a309a4aa9a43d0e3a87971f42d1080",
+      "paths": [
+        "web/public/assets/apps/pinball.svg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "7d8b57279e1a258e47273d4d69d77624fc7ee5b0c6d6eee18a3785496fb259a7",
+      "paths": [
+        "web/public/assets/apps/redalert.svg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "514212f165c71240049ee3cd46ef0dfe3ee078b9abed10b2b43dff06eb3847b1",
+      "paths": [
+        "web/public/assets/apps/solitario.svg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "d4872bd2967c3d01db19e6046f97d4bfc1d3b5175ca13fb8b40793903ccd3a8f",
+      "paths": [
+        "web/public/assets/apps/ut.svg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "95ddf85e00246f2b4553b522a7f4a1a26f13a678082b8d69eec5eaac6bfd1d5a",
+      "paths": [
+        "web/public/assets/dialup/modem.wav"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "5567f4f0070d7c084c8be08780316053de85b36fad625de1610b94b190a5eeec",
+      "paths": [
+        "web/public/assets/flog/amigos.png"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "022dedb23f169fe6d3319fdb635b95bfa331b1f3591a388205f97e8b761df446",
+      "paths": [
+        "web/public/assets/flog/argentina.png"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "a7cbad1298a48c8c3e8e9c53e6487cf9c0703d19eb69c6a1e96da646891d5960",
+      "paths": [
+        "web/public/assets/flog/logo.png"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "ff961ca49e900331da44e5114b1a8d1a41222745c9dc60aafb40c7e3185f1eac",
+      "paths": [
+        "web/public/assets/fotos/atardecer.jpg"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Dark_sunset_-_Buenos_Aires.jpg",
+      "license_claim": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "metadata": "web/fotos-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "107a9f46bb43099d2389396f0290d7942afbe2870e63686d69342b50b512224e",
+      "paths": [
+        "web/public/assets/fotos/botanico.jpg"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Gato_en_Jard%C3%ADn_Bot%C3%A1nico_de_Buenos_Aires,_Argentina_(2341778768).jpg",
+      "license_claim": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "metadata": "web/fotos-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "f4068709d93cdcbfe771e0dfbcab74b66a52fef500a657671986fbe177c0aa8a",
+      "paths": [
+        "web/public/assets/fotos/buenpastor.jpg"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Paseo_del_Buen_Pastor_2008-07-17.jpg",
+      "license_claim": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "metadata": "web/fotos-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "2c0ae6641c5fb1c8c58e83a8d47d45499d2d8b7e9e3e91cb67af2d4a1ce303f9",
+      "paths": [
+        "web/public/assets/fotos/catedral.jpg"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Catedral_y_Cabildo_de_Cordoba.JPG",
+      "license_claim": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "metadata": "web/fotos-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "38b3899ae494e2a22a1aa02c3ee242db1e47eca75bd5bd975abb490737d36676",
+      "paths": [
+        "web/public/assets/fotos/costanera.jpg"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Villa_Carlos_Paz,_Cordoba,_Argentina_-_panoramio_(11).jpg",
+      "license_claim": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "metadata": "web/fotos-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "03a885dece024c7e34bdfe840824b0fdec6e23e41bd8984d253ef9a4f6827066",
+      "paths": [
+        "web/public/assets/fotos/entradas.jpg"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Vuelta_de_Soda_Stereo-Entradas-2007-21887106-Guido_Rossi_(2).jpg",
+      "license_claim": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "metadata": "web/fotos-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "22cf145f3753766b1f5c8f8f58a1c9c93f25b823677a752a448416d7a67fb6e7",
+      "paths": [
+        "web/public/assets/fotos/noria.jpg"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Parque_Sarmiento_y_Noria_C%C3%B3rdoba_2009-09-15.jpg",
+      "license_claim": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "metadata": "web/fotos-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "adca120fdf2a06dcc1d0c48718046017a6f844b6642309b53511e89df84a0cd3",
+      "paths": [
+        "web/public/assets/fotos/parque.jpg"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Parque_Sarmiento,_C%C3%B3rdoba,_Argentina_1.jpg",
+      "license_claim": "CC BY-SA 2.5",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+      "metadata": "web/fotos-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "af98b0cd0f22a651c2d886dc33cc79d525e618a01aa2e104bc1a6fc9703e81e8",
+      "paths": [
+        "web/public/assets/fotos/playa.jpg"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Mar_Del_Plata,_Argentina.jpg",
+      "license_claim": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "metadata": "web/fotos-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "ed6a819ae3491a1224c95cde1617fca1d19f4eda004782b19dad79483b92b6d7",
+      "paths": [
+        "web/public/assets/fotos/rio.jpg"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Villa_Carlos_Paz,_Cordoba,_Argentina_-_panoramio_(15).jpg",
+      "license_claim": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "metadata": "web/fotos-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "3443e52d81c0edd81138611dcacdd7be5dfdf32babe083e78e9966d88c32f241",
+      "paths": [
+        "web/public/assets/fotos/ruta.jpg"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:RP_11_between_Mar_del_Plata_and_Playa_Chapadmalal.jpg",
+      "license_claim": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "metadata": "web/fotos-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "8cfd45484e2f33e0627a63c4bd0dbe01601490483f9cc8a395edb50ee64374a3",
+      "paths": [
+        "web/public/assets/fotos/santelmo.jpg"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Perro_en_el_mercado_de_San_Telmo,_Buenos_Aires,_Argentina_(2360400157).jpg",
+      "license_claim": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "metadata": "web/fotos-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "50e394a7b320ea9c216ebcde2966949b3cdf933afac2a256380ddcfd4c233f01",
+      "paths": [
+        "web/public/assets/fotos/sodariver.jpg"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Soda_-_Luces_-_BsAs2NOV07.jpg",
+      "license_claim": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "metadata": "web/fotos-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "b89fe394c4ed380e4a4fac663ac6193dc04219464054bad9033765fc6a1e0311",
+      "paths": [
+        "web/public/assets/google/logo.gif"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "61dad80dd52b14a52a23f29bbb67f1ca44c43a178fd5dbe3b4e9396d929c34ee",
+      "paths": [
+        "web/public/assets/ie/back.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/back.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "335c7b4f41d739d463a95292880d9eef279f18d3893fd0812d9d711b840958c4",
+      "paths": [
+        "web/public/assets/ie/bin.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/360(32x32).png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "dbf3289520d52fdf77866ce549b1c3b57834a62072de134e91ded065f08b51d3",
+      "paths": [
+        "web/public/assets/ie/calculator.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/74(32x32).png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "15b828aa31556d65579fdd443b86a3018990cee12300ca9656f3d0467e82481d",
+      "paths": [
+        "web/public/assets/ie/computer.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/676(32x32).png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "c61463e3a3a5416212bb1eab699c0f56d06771c44e3a9d5ad09da2dcec2aa9f5",
+      "paths": [
+        "web/public/assets/ie/connect.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/309(32x32).png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "b3e4a9af7eb86095791da456ccccd7fc7b5b6d5255e7219a6f9cadbaa35ce622",
+      "paths": [
+        "web/public/assets/ie/control-panel.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/300(32x32).png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "f3438c56070832f337e8365f87d1af58b235536610bbf15586da01d5733c3737",
+      "paths": [
+        "web/public/assets/ie/documents.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/308(32x32).png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "b8fe49e74e111c6544734453ce196b829bf9566c21c558fba40bc1a65481cd21",
+      "paths": [
+        "web/public/assets/ie/dropdown.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/dropdown.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "21310dfc774c84e69fc98b8a364dd5f7cb783fc17cc1feb894ee0d2c1031ed8a",
+      "paths": [
+        "web/public/assets/ie/earth.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/earth.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "f92ebb918efb6164b24f2b74fe412d9b5945f77f1ec869b9d9670a8a4507ed8b",
+      "paths": [
+        "web/public/assets/ie/edit.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/edit.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "fca4f82102240390152b08eec5f1a5d7a7fc5dc814c78632bc0c351f3cd676ef",
+      "paths": [
+        "web/public/assets/ie/favorites.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/744(32x32).png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "d9fc5ff7edd0b43b04df5bb96ccfa3b21c06ac6b8c099bdc667e25757d7c10f0",
+      "paths": [
+        "web/public/assets/ie/folder.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/318(32x32).png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "becf03ee6422cb3ed713df8e6b71f042aa462ed34c1743e548ace9619c3ed24e",
+      "paths": [
+        "web/public/assets/ie/forward.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/forward.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "da75e1356a1c2cd4ba83bd770fadd77961242288edca5059e030b5eb7d552a77",
+      "paths": [
+        "web/public/assets/ie/go.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/290.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "9de9027d81dd35a9b149bc796b6c94ef77cc6298d22c75a1559ee2f19a6c424e",
+      "paths": [
+        "web/public/assets/ie/help.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/747(32x32).png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "9d2584473f6daa443f5d3cf354d1cba86d6f9cc5440b029a4a60c5898dbd5503",
+      "paths": [
+        "web/public/assets/ie/history.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/history.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "77b651d0e48c7a2fee1235bb24a1680bc1ff3c297898b757e61eccfc54fc6f41",
+      "paths": [
+        "web/public/assets/ie/home.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/home.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "aa47e82ab15ede3f22c491d53565aadbdf1d433f1cb14298589d036c46a34832",
+      "paths": [
+        "web/public/assets/ie/ie-book.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/ie-book.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "53d19586c138c0d6fd4d9010993c9bb920ba5dd416a19031ec68f9b9a464fa16",
+      "paths": [
+        "web/public/assets/ie/ie-paper.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/ie-paper.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "d16baa847c2ea05dbe2ad4119e291161e739567413d2c07cabec6c459dc72ca5",
+      "paths": [
+        "web/public/assets/ie/ie-small.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/896(16x16).png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "5f02b0236a17532884cba97a5af39c927a3cdfd5052365ca7a028a51714d9460",
+      "paths": [
+        "web/public/assets/ie/ie.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/ie.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "01e675b16c552fc9cd40ac16410a513600cd6d0c7c971d6fa553b5adffcee317",
+      "paths": [
+        "web/public/assets/ie/links.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/links.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "81b6df6ac70ca2a9822e4c07af07dc842b4596da2f28803dd912566a0ec07c90",
+      "paths": [
+        "web/public/assets/ie/logoff.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/546(32x32).png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "140011802815b070241fa78f089759b3ab1ab9f75692be064d63ab11039a90e5",
+      "paths": [
+        "web/public/assets/ie/mail.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/mail.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "f63f618e12c84344b151b920ab9904eaef5c1e7c1ce19279cd1e1daf5629f5b3",
+      "paths": [
+        "web/public/assets/ie/media-player.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/846(32x32).png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "93cf5067b975087f7f0826ac6d4eba3d0f98493789fce04656d692eec08d507a",
+      "paths": [
+        "web/public/assets/ie/music.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/550(32x32).png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "233239127b80c43e92ab6aee6b1c8199c8051e6567a3798f129aa23be44b17ad",
+      "paths": [
+        "web/public/assets/ie/notepad.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/327(32x32).png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "e5a4d7fbab28634d650e0c82baf03565ac65b941df4e6be5ba7c20ae2e41ae2e",
+      "paths": [
+        "web/public/assets/ie/outlook.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/887(32x32).png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "084d0fd0e422e5d4933c0548dee313283d7731738ab307398ca1bed5162c5907",
+      "paths": [
+        "web/public/assets/ie/paint.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/680(32x32).png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "f9ae1f444a8d7528b3399d8de9361c7f7ed950073c71f67fa9637cb5aefd2e32",
+      "paths": [
+        "web/public/assets/ie/pictures.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/307(32x32).png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "e3bd996c0de76290c717b00f657ca14b654005660d3b5f35d2af5eee7f56c6d3",
+      "paths": [
+        "web/public/assets/ie/print.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/17(32x32).png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "7f5e537004ef9f2835a22cbdea245547ad570a4e2e0e72a1cab41769ec9e7764",
+      "paths": [
+        "web/public/assets/ie/recent.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/301(32x32).png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "e1f5ee28e69b4969f98fbc7047ab6bf74eaea172aaea90193a27733734dd55f5",
+      "paths": [
+        "web/public/assets/ie/refresh.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/refresh.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "b3e840f17063d73c71ffc1b2d23dcb1dc5062ea02b7eabfc425cc08f0b56fd64",
+      "paths": [
+        "web/public/assets/ie/run.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/743(32x32).png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "26af3f47ae86756a21999bfbaf15f8f5f0f9da67af2bc50cf27c3b72f04915f1",
+      "paths": [
+        "web/public/assets/ie/search.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/299(32x32).png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "db5dd6b856fe08cdf720aa1777285c3244a03619185b36c16a367de40957dd36",
+      "paths": [
+        "web/public/assets/ie/shutdown.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/310(32x32).png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "6398eada3a34bf5ec2f2e0075d506726f932e3c7a1108dc6cb295c86a72a5966",
+      "paths": [
+        "web/public/assets/ie/start-arrow-hot.png"
+      ],
+      "source": "https://github.com/aduncandev/web-xp/blob/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartPanelMoreProgArrowHot.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "93b19c4e86713fd506fdac565a938f0aeb190c451471bd26b3eb40f4d682affe",
+      "paths": [
+        "web/public/assets/ie/start-arrow.png"
+      ],
+      "source": "https://github.com/aduncandev/web-xp/blob/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartPanelMoreProgArrow.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "21508202c46ac5bf0efdb1bea25c895cc30715d91972c42f4abf2764d2fd07b2",
+      "paths": [
+        "web/public/assets/ie/start-bottom.png"
+      ],
+      "source": "https://github.com/aduncandev/web-xp/blob/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartPanelLogoffBackground.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "e429e33f89a925b3cf845c9e72de87ff61325f532893a0a2f13665d07aca908d",
+      "paths": [
+        "web/public/assets/ie/start-left.png"
+      ],
+      "source": "https://github.com/aduncandev/web-xp/blob/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartPanelMFUBackground.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "6dbad1bbc2fd2bf07f7dc06f40ac7930cf38a6e1f574a396a6ee23e1dccfd7c3",
+      "paths": [
+        "web/public/assets/ie/start-logoff-hot.png"
+      ],
+      "source": "https://github.com/aduncandev/web-xp/blob/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartPanelLogoffButtonsHot.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "eb36345fc87f35c49379937dd29735ad568848ff0f5c39299c2f10a776c26059",
+      "paths": [
+        "web/public/assets/ie/start-logoff.png"
+      ],
+      "source": "https://github.com/aduncandev/web-xp/blob/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartPanelLogoffButtons.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "ca93ddc60a1fd2dfb0f7f16ebcc7bfd6c6f85a71f1dc29c8effcc18829c4b8e0",
+      "paths": [
+        "web/public/assets/ie/start-right.png"
+      ],
+      "source": "https://github.com/aduncandev/web-xp/blob/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartPanelPlacesBackground.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "4cda311b19d6ae53a91c10f771b549bde460feafcf45e98a14ad08a294b344ad",
+      "paths": [
+        "web/public/assets/ie/start-separator-right.png"
+      ],
+      "source": "https://github.com/aduncandev/web-xp/blob/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartPlacesSeparator.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "f39f0c193117e9242ba244eb49c77d2c60c55691d00c06d5796f2e83f894b33e",
+      "paths": [
+        "web/public/assets/ie/start-separator.png"
+      ],
+      "source": "https://github.com/aduncandev/web-xp/blob/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartProgramsSeparator.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "68632815a6495568bb131a717a485c00ef609f904dc83acceaecdedd2e15430b",
+      "paths": [
+        "web/public/assets/ie/start-top.png"
+      ],
+      "source": "https://github.com/aduncandev/web-xp/blob/bc9528db08c3714e6dfd52be43e1dcb3fe4a216a/src/assets/xp/luna/blue/StartUserPanel.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "9dc12a7d9b292867c3aef9b8c47dafb75fdc8c174591db900527eef60897034b",
+      "paths": [
+        "web/public/assets/ie/stop.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/stop.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "745a1645ea24b43817e5d0ec661f9a55b083019b725454b38fdfce4dc96a5765",
+      "paths": [
+        "web/public/assets/ie/up.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/up.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "b433dd05647fc0fbe7aed834cc674ea34889cde0b4c8595fd98f7afbf4524455",
+      "paths": [
+        "web/public/assets/ie/user.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/user.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "03fa08dc9eb8ef2b33258db959892c8d4cfed8102118f27bebfd2d639d1362d8",
+      "paths": [
+        "web/public/assets/ie/winamp.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/winamp.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "71c8b4114797cf5c42d0f6e5ab7d3ec81bc73e7c10dd68911fc26796af2e7a9c",
+      "paths": [
+        "web/public/assets/ie/windows.png"
+      ],
+      "source": "https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/windows.png",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/ie-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "9f2bc86e8a653a66600f53a7fc2b8f31a80ebdcd38c6d3d70113f2be1f5df2bc",
+      "paths": [
+        "web/public/assets/mercado/0.jpg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "10b255b4ddfa31561df0f348924064f4cb4b577c2a8f7fc4bf09ebc49126b2f9",
+      "paths": [
+        "web/public/assets/mercado/1.jpg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "8c5a4dd2087e9bcbd154c4750f3301a6c225d74413889b2faaf2c3ef866f395d",
+      "paths": [
+        "web/public/assets/mercado/10.jpg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "a64b04d30ea3aa6a96bc377bb5204bfa1a088fff4234564a69ea008732b8816c",
+      "paths": [
+        "web/public/assets/mercado/11.jpg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "730afa4782f16e21e361ba16ce74c58faf23bd239cb64abd50cfc96f50fb5d3b",
+      "paths": [
+        "web/public/assets/mercado/13.jpg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "fe5e34f8c601078293340aa5a4bc26ad6b72cc2324fa56668c81c698ba5ea982",
+      "paths": [
+        "web/public/assets/mercado/18.jpg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "9a9e5032eb1be1839fbea25f4ecb9dbaa1e1c1e08c13e386e46120cccdd35a89",
+      "paths": [
+        "web/public/assets/mercado/19.jpg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "ab9fe0b4957c37948e08d0931867547043df4ff2519fa67c51e8d7ea7a38afcb",
+      "paths": [
+        "web/public/assets/mercado/2.jpg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "52afc20ab19fec0fd3ce3be9e7caf2ada086c546f587d645bbf792f5ff32c573",
+      "paths": [
+        "web/public/assets/mercado/20.jpg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "44cd9122d882e18489d8b2f1476811486f5b89d36282d3701b9592bed6f46793",
+      "paths": [
+        "web/public/assets/mercado/21.jpg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "8e7d79d0064caca4058e70688fdc928d7c45c2926eb05932cd2c67465c2d5194",
+      "paths": [
+        "web/public/assets/mercado/23.jpg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "ea3d731a5f57f3fd138e2d88a64a29bf29a0074b1c312c1fdbfcb05da95339f6",
+      "paths": [
+        "web/public/assets/mercado/24.jpg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "58ee28d5edf08a6ea91e95c92931529589bffcba0698e2824451dc463b511a14",
+      "paths": [
+        "web/public/assets/mercado/25.jpg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "3caf901bb5f80399bcdebf2e790754da681723b71068bb3e23c9b730372b28da",
+      "paths": [
+        "web/public/assets/mercado/3.jpg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "e3a7f4a4eae750ebfede563a0ec7408be0aba7114c9963a17f737c4e3b7f6f70",
+      "paths": [
+        "web/public/assets/mercado/35.jpg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "7313ba69b1bb71582271be56e2e7c4031f6fdecd5d92a818e23cfa5050ad5b8f",
+      "paths": [
+        "web/public/assets/mercado/36.jpg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "5abf82b38fcd335536200678c46e3280eeb2a441d452ac02983d5251052d46b8",
+      "paths": [
+        "web/public/assets/mercado/4.jpg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "a671391749edd961c9284afa7b16bb36e6429619417575e01cfca045f88d1c21",
+      "paths": [
+        "web/public/assets/mercado/41.jpg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "7bd9e77e651b5a1e689694180d89703e38b166c4b4a11430e28a2ca57557f9df",
+      "paths": [
+        "web/public/assets/mercado/42.jpg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "e2e4ec252a79358cf0d171782502ba4c0dda4e533ef4d6622a8075599cf9cb3c",
+      "paths": [
+        "web/public/assets/mercado/45.jpg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "4af7b30b3a97bb78fbdf0949ec42bc9366af8524d716dfd19e4e6a288f29b2df",
+      "paths": [
+        "web/public/assets/mercado/47.jpg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "0aefe96c6391f8061510f77768c7c96407905eda11747e332c5ce70a46aaea2c",
+      "paths": [
+        "web/public/assets/mercado/48.jpg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "a2565e0616202a415bc26b86a7433ccd4352b6c0a7515ac3d2943838b9bc1370",
+      "paths": [
+        "web/public/assets/mercado/5.jpg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "7cd260ee5b2f010ccf3d6068a19d065c2cbaf02b26cf49091d2d9cb40ac044b3",
+      "paths": [
+        "web/public/assets/mercado/50.jpg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "073a1b28fca7589c48f18a52a7b514332144e34c66e360fd6ad6d1de75b56a6e",
+      "paths": [
+        "web/public/assets/mercado/54.jpg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "ef1556c8ebce14bee2eb6325cd19a11fa5a683adc4bd65261b08f57896d08ddf",
+      "paths": [
+        "web/public/assets/mercado/6.jpg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "f7871596ab30f5faa7542efb7ea40bea0d2954fa82cfa4264dce2caa279b9143",
+      "paths": [
+        "web/public/assets/mercado/8.jpg"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "8549963ac17efcae98088f83d82ccdf5a8825b718542399ae24fcb750baa6a3d",
+      "paths": [
+        "web/public/assets/music/asombro.mp3"
+      ],
+      "source": "https://archive.org/details/PlantaDeAsombroDUBvol2",
+      "license_claim": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "metadata": "web/music-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "15be785102f474017a347f821831f7af6c0b4e171ae3618e5f5713ab56711363",
+      "paths": [
+        "web/public/assets/music/equus.mp3"
+      ],
+      "source": "https://archive.org/details/equus-nadador",
+      "license_claim": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "metadata": "web/music-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "7a46ba82bb0decff75de8db322f839b0bf959b4f5cb6f281506a24175fb305b1",
+      "paths": [
+        "web/public/assets/music/etaro.mp3"
+      ],
+      "source": "https://archive.org/details/Etaro_Secuencia_Moderna_2005",
+      "license_claim": "CC BY 2.5 AR",
+      "license_url": "https://creativecommons.org/licenses/by/2.5/ar/",
+      "metadata": "web/music-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "37e35c38f3bf20ee26bf2747c036ea6233f6e5aab009b0669e413871259d0e5b",
+      "paths": [
+        "web/public/assets/music/kramer.mp3"
+      ],
+      "source": "https://archive.org/details/SebastianKramerLaFuturaMiradaDelExTenista",
+      "license_claim": "CC BY 2.5",
+      "license_url": "https://creativecommons.org/licenses/by/2.5/",
+      "metadata": "web/music-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "622b970270c8af391dec3ef70544452dfba87db63541c267088a49b8907d16c8",
+      "paths": [
+        "web/public/assets/music/matilda.mp3"
+      ],
+      "source": "https://archive.org/details/compilado_px_04",
+      "license_claim": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "metadata": "web/music-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "e296c4c136d39373efb8e3b7ee57f5c63fe7e6f0b112e259bc1f22e75bc592fe",
+      "paths": [
+        "web/public/assets/music/neiman.mp3"
+      ],
+      "source": "https://archive.org/details/SatanBemol",
+      "license_claim": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "metadata": "web/music-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "ec769f7e3dd98ee2389bf39fa1cea05ad2dad0aec840694d475e520c8f4d3764",
+      "paths": [
+        "web/public/assets/music/rud.mp3"
+      ],
+      "source": "https://archive.org/details/Gabriel_Rud_Primer_Disco_Cantautor_Argentino",
+      "license_claim": "CC BY 2.5",
+      "license_url": "https://creativecommons.org/licenses/by/2.5/",
+      "metadata": "web/music-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "237c909a7c06fc4d92c8985c5e5a7200f4bb0cdb26c4e85c4c073e283d596987",
+      "paths": [
+        "web/public/assets/music/sierras.mp3"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "13dc8291fd33df9e2e4012191bb6643fb3f3c7351a0ddfcbc6faded57e8c5521",
+      "paths": [
+        "web/public/assets/music/sinapsis.mp3"
+      ],
+      "source": "https://archive.org/details/compilado_px_04",
+      "license_claim": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "metadata": "web/music-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "b3817ecf203d51210e87a4e57784971e2c5428dca0443dfffc4a896a5a169efe",
+      "paths": [
+        "web/public/assets/skins/enigma.wsz"
+      ],
+      "source": "https://skins.webamp.org/skin/cc79268a68206bcc5eab67e692f626a2",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/skins-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "86d8ce2cddb61c140a610ac8022313ffc313d2b7a731b23ebf304072d44acee0",
+      "paths": [
+        "web/public/assets/skins/glass.wsz"
+      ],
+      "source": "https://skins.webamp.org/skin/a8583e0a2e3fdf7fb79bf52f9e536a2d",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/skins-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "37a5046adaed18561b89fb10ffbcbd44d465309080791de94834c9a1ea59efbf",
+      "paths": [
+        "web/public/assets/skins/infinite-space.wsz"
+      ],
+      "source": "https://skins.webamp.org/skin/b90cd4fb194aef45dc932046dca750ff",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/skins-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "65703a80f157798ef763294334573eaaaed868c83fefa464a1989468fc6b2a9c",
+      "paths": [
+        "web/public/assets/skins/pioneer.wsz"
+      ],
+      "source": "https://skins.webamp.org/skin/0f03ea4919b344bcdcf44537f86753a5",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/skins-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "885b45bfeed81471b345c04dce4d91b06119b905b4c94d892a0d8a985c518f48",
+      "paths": [
+        "web/public/assets/skins/round.wsz"
+      ],
+      "source": "https://skins.webamp.org/skin/f7b70b307e47cd4aa39f7637f5cbc7bd",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/skins-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "faabb1773fc8d71572cf85d2a4da4fdc78d7814bfc79ddb62cce0057d72bbf67",
+      "paths": [
+        "web/public/assets/skins/topaz.wsz"
+      ],
+      "source": "https://github.com/captbaritone/webamp/blob/435cc18a0774369168027c556e0e6c79523e318b/packages/webamp-demo/skins/TopazAmp1-2.wsz",
+      "license_claim": null,
+      "license_url": null,
+      "metadata": "web/skins-sources.json",
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "fc7f2696d3e70b5c04659de0a843c1d7defebbb14eb2a07a38808fead88d9279",
+      "paths": [
+        "web/public/vendor/LICENSE-Webamp.txt"
+      ],
+      "status": "review_required",
+      "evidence": null
+    },
+    {
+      "sha256": "dd26375b12c0c5384f14a7c9481930d5aeae91e12d542bef700a13fb5447b02d",
+      "paths": [
+        "web/public/vendor/webamp.min.js"
+      ],
+      "status": "review_required",
+      "evidence": null
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+/* Luna azul. Cada PNG conserva la tira completa de estados del control.
+   Los extremos mantienen su tamaño. Solo se estira la parte central. */
+#desk {
+  position: absolute;
+  inset: 0 0 30px;
+  overflow: hidden;
+  background: #3a6ea5 url('./assets/desktop/bliss.jpg') center center / cover no-repeat;
+}
+
+.win {
+  --xp-left: linear-gradient(to right, #5b68cd 1px, #7589de 1px 2px, #758cdc 2px);
+  --xp-right: linear-gradient(to right, #7586dc 1px, #7382d9 1px 2px, #4f53bc 2px);
+  --xp-bottom: linear-gradient(#7586dc 1px, #7382d9 1px 2px, #4f53bc 2px);
+  --xp-title-state: 1;
+  --xp-control-state: 4;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px 8px 0 0;
+  box-shadow: 2px 3px 5px #0003;
+  background:
+    var(--xp-left) left bottom / 3px calc(100% - 29px) no-repeat,
+    var(--xp-right) right bottom / 3px calc(100% - 29px) no-repeat,
+    var(--xp-bottom) center bottom / 100% 3px no-repeat;
+}
+.win.active {
+  --xp-left: linear-gradient(to right, #0019cf 1px, #1254e7 1px 2px, #0855dd 2px);
+  --xp-right: linear-gradient(to right, #0048f1 1px, #002dbf 1px 2px, #00138c 2px);
+  --xp-bottom: linear-gradient(#0048f1 1px, #002ebf 1px 2px, #00138c 2px);
+  --xp-title-state: 0;
+  --xp-control-state: 0;
+  box-shadow: 2px 3px 7px #0004;
+}
+.win > .client {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  margin: 0 3px 3px;
+  background: #ece9d8;
+}
+.win.maximized {
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 0;
+  box-shadow: none;
+}
+.win.maximized > .client {
+  margin: 0;
+}
+.win.minimized,
+.win[hidden],
+.win.dialog > .caption > :is(.min, .max) {
+  display: none;
+}
+
+/* El desplazamiento vertical elige la fila de un control en la tira. */
+.caption,
+.xp,
+.task {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.caption::before,
+.xp::before,
+.task::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  box-sizing: border-box;
+  left: 0;
+  right: 0;
+  top: calc(-100% * var(--xp-row));
+  height: calc(100% * var(--xp-rows));
+  border-style: solid;
+  border-color: transparent;
+  border-width: 0 calc(var(--xp-edge) * 1px);
+  border-image: var(--xp-image) 0 var(--xp-edge) fill stretch;
+}
+
+/* Barra de título de 29 px. Los glifos y las bases usan tiras distintas. */
+.caption {
+  --xp-image: url('./assets/desktop/caption.png');
+  --xp-row: var(--xp-title-state, 0);
+  --xp-rows: 2;
+  --xp-edge: 27;
+  height: 29px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding: 1px 5px 0 6px;
+  gap: 2px;
+  cursor: default;
+  touch-action: none;
+  color: #e2e8fa;
+  font:
+    bold 13px/18px 'Trebuchet MS',
+    Tahoma,
+    Arial,
+    sans-serif;
+}
+.win.active > .caption {
+  color: white;
+  text-shadow: 1px 1px 0 #0a1883;
+}
+.win.maximized > .caption::before {
+  left: -9px;
+  right: -9px;
+}
+.caption > img,
+.task > img,
+#tray img {
+  display: block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.caption > img {
+  margin-right: 1px;
+}
+.caption > strong,
+.task > span {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  pointer-events: none;
+}
+.caption > strong {
+  margin-right: 4px;
+  font-weight: bold;
+}
+.caption > button {
+  --xp-icon-row: var(--xp-control-state, 0);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  padding: 0;
+  border: 0;
+  background: url('./assets/desktop/caption-button.png') 0 calc(-21px * var(--xp-icon-row)) no-repeat;
+  cursor: default;
+}
+.caption > button::after {
+  content: '';
+  width: 13px;
+  height: 13px;
+  background-position: 0 calc(-13px * var(--xp-icon-row));
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.caption > .min::after {
+  background-image: url('./assets/desktop/minimize.png');
+}
+.caption > .max::after {
+  background-image: url('./assets/desktop/maximize.png');
+}
+.win.maximized > .caption > .max::after {
+  background-image: url('./assets/desktop/restore.png');
+}
+.caption > .close {
+  background-image: url('./assets/desktop/close-button.png');
+}
+.caption > .close::after {
+  background-image: url('./assets/desktop/close.png');
+}
+.caption > button:hover {
+  --xp-icon-row: 1;
+}
+.caption > button:active {
+  --xp-icon-row: 2;
+}
+.caption > button:disabled {
+  --xp-icon-row: 3;
+}
+
+/* Botón de cuadro de diálogo. */
+.xp {
+  --xp-image: url('./assets/desktop/button.png');
+  --xp-row: 0;
+  --xp-rows: 5;
+  --xp-edge: 8;
+  min-height: 23px;
+  vertical-align: middle;
+  padding: 3px 12px;
+  color: #000;
+  cursor: default;
+  white-space: nowrap;
+}
+.xp.primary,
+.xp:focus-visible {
+  --xp-row: 4;
+}
+.xp:hover {
+  --xp-row: 1;
+}
+.xp:active {
+  --xp-row: 2;
+}
+.xp:disabled {
+  --xp-row: 3;
+  color: #a1a192;
+}
+.xp:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -5px;
+}
+
+/* Barra de tareas con un botón por ventana. */
+#bar {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  height: 30px;
+  align-items: center;
+  color: #fff;
+  background: #245ddb url('./assets/desktop/taskbar.png') left top / 50px 100% repeat-x;
+  font:
+    11px Tahoma,
+    Arial,
+    sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#bar button {
+  display: flex;
+  align-items: center;
+  cursor: default;
+}
+#bar button:focus-visible,
+.caption > button:focus-visible {
+  outline: 1px dotted white;
+  outline-offset: -3px;
+}
+#start {
+  flex: none;
+  height: 100%;
+  min-width: 99px;
+  gap: 1px;
+  padding: 0 16px 1px 8px;
+  background: url('./assets/desktop/start-panel.png') left top / 100% 300% no-repeat;
+  font:
+    italic bold 19px/1 'Trebuchet MS',
+    Tahoma,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.5px;
+  text-shadow: 1px 1px 2px #174613;
+}
+#start img {
+  display: block;
+  width: 25px;
+  height: 20px;
+  pointer-events: none;
+}
+#start:hover {
+  background-position-y: 50%;
+}
+#start:active,
+#start.active,
+#start[aria-expanded='true'] {
+  background-position-y: 100%;
+}
+#tasks {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+  padding-left: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#tasks::-webkit-scrollbar {
+  display: none;
+}
+.task {
+  --xp-image: url('./assets/desktop/task.png');
+  --xp-row: 0;
+  --xp-rows: 6;
+  --xp-edge: 10;
+  flex: 0 1 160px;
+  min-width: 32px;
+  height: 28px;
+  gap: 4px;
+  padding: 1px 6px 0 7px;
+}
+.task:hover {
+  --xp-row: 1;
+}
+.task:active,
+.task.active {
+  --xp-row: 2;
+  padding: 3px 5px 0 8px;
+}
+.task.active:hover {
+  --xp-row: 3;
+}
+.task.unread {
+  --xp-image: url('./assets/desktop/task-new.png');
+  --xp-row: 0;
+  --xp-rows: 1;
+}
+#tray {
+  display: flex;
+  flex: none;
+  height: 100%;
+  min-width: 110px;
+  padding: 1px 10px 0 18px;
+  align-items: center;
+  gap: 1px;
+  background: url('./assets/desktop/tray.png') right top / 100% 100% no-repeat;
+}
+#tray > button {
+  justify-content: center;
+  width: 19px;
+  height: 22px;
+}
+#tray > button:hover {
+  background-color: #fff2;
+}
+#tray > button:active {
+  padding: 2px 0 0 2px;
+}
+#tray time {
+  margin-left: auto;
+  padding-left: 6px;
+  white-space: nowrap;
+}

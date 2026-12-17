@@ -1,0 +1,649 @@
+/* Windows Live Messenger. Las ventanas de XP y los demás programas conservan
+   Luna. El fondo que el usuario elige para cada conversación pertenece a .log. */
+html[data-msn^='live'] {
+  & .win:is(.main,.chat) {
+    --wl-face: Tahoma, Retro, Arial, sans-serif;
+    --wl-text: #204461;
+    --wl-link: #005f9d;
+    --wl-cyan: #87d5fa;
+    --wl-edge: #83acc3;
+    --wl-wash: #dff3fc;
+    --wl-wave:
+      radial-gradient(ellipse 78% 104% at 0 -17%, #fff9 0%, #fff2 72%, #fff9 73%, transparent 74%),
+      radial-gradient(ellipse 120% 92% at 106% 117%, transparent 62%, #ffffffe0 62.6%, #fff4 63.4%, transparent 68%),
+      radial-gradient(ellipse 58% 86% at 94% 122%, #fff 22%, #fff9 86%, transparent 87%),
+      radial-gradient(ellipse 70% 92% at 7% 96%, #fff9, transparent 76%);
+    font-family:var(--wl-face);
+    color:var(--wl-text);
+  }
+  & :is(.main,.chat) > .client {
+    background:
+      var(--wl-wave),
+      linear-gradient(#f4fdff 1px,#c4eaff 10%,var(--wl-cyan) 46%,#e6f8ff 93%,#fff);
+    background-size:100% 158px;
+    background-repeat:no-repeat;
+    background-color:white;
+  }
+  & :is(.main,.chat) nav {
+    background:linear-gradient(#fffc,#ffffff40);
+    color:#17334d;
+    padding-inline:3px;
+    font-size:11px;
+  }
+  & :is(.main,.chat) nav button {padding-inline:4px}
+  & :is(.main,.chat) nav button:is(:hover,:focus-visible) {
+    color:#13354d;
+    background:linear-gradient(#ffffffe3,#d3eeff99 48%,#99d7fa88 50%,#e4f3fd99);
+    box-shadow:inset 0 0 0 1px #5689aeae;
+    border-radius:3px;
+  }
+  & .main .brand {height:28px;background:none;border:0;color:var(--wl-text)}
+  & .main .brand > img, & .chat .corner > img {display:none}
+  & .main .brand > span {
+    font:normal 15px/1.2 var(--wl-face);
+    margin:0;
+    text-shadow:0 1px 1px white;
+    letter-spacing:-.45px;
+  }
+
+  /* Inicio de sesión. Se conserva el GIF animado exclusivamente durante
+     la conexión, separado de la imagen estática de bienvenida. */
+  & .main .login {
+    background:linear-gradient(transparent 40px,#fff8 88px,white 160px,#fbfdff 84%,var(--wl-wash));
+    color:var(--wl-text);
+  }
+  & .main .login:has([name=nickname]) {gap:9px;padding-top:13px}
+  & .main .login:has([name=nickname]) .login-art {
+    width:90px;
+    height:90px;
+    flex:none;
+    border-radius:8px;
+    border:1px solid #618fb7;
+    background:
+      radial-gradient(ellipse 115% 68% at 34% -10%,#fff 16%,#fffb 88%,transparent 90%),
+      linear-gradient(128deg,#eafaff,var(--wl-cyan) 76%,white);
+    box-shadow:inset 0 0 0 3px white,0 1px 3px #28567763;
+  }
+  & .main .login-art img {filter:url(#msn-foreground) drop-shadow(0 2px 2px #2a5b8f53)}
+  & .main .login :is(label,h1) {width:min(232px,100%)}
+  & .main .login h1 {font-size:17px;color:#163856;margin-bottom:0}
+  & .main .login label > input:not([type=checkbox]),
+  & .main .login select, & .main .find input {
+    color:#17384e;
+    border:1px solid #a1b5c0;
+    border-top-color:#738e9e;
+    border-radius:2px;
+    box-shadow:inset 0 1px 2px #6881982d,0 1px 0 #fffd;
+    padding-inline-start:5px;
+    min-height:23px;
+  }
+  & .main .login select {width:110px}
+  & .main .login label > input:disabled {color:#64717b}
+  & .main .login :is(input,select):focus, & .main .find input:focus {
+    outline-color:#2387bd;
+    box-shadow:inset 0 1px 3px #85c9ff6e;
+  }
+  & .main .login .xp {
+    height:25px;
+    margin:5px auto;
+    border:1px solid #687e8d;
+    border-radius:4px;
+    color:#0a2332;
+    box-shadow:inset 0 0 0 1px white,0 1px 2px #18496b22;
+    background:linear-gradient(white,#eff3f5 45%,#d6dee4 49%,#edf1f3);
+  }
+  & .main .login .xp::before {display:none}
+  & .main .login .xp.primary {
+    border-color:#347ba4;
+    box-shadow:inset 0 0 0 1px #b0f2ff,inset 0 0 0 2px #87cae5,0 1px 2px #18496b22;
+  }
+  & .main .login .xp:hover {
+    background:linear-gradient(white,#d1f2fe 44%,#9bdeff 48%,#c9f1ff);
+    border-color:#1675a2;
+  }
+  & .main .login .xp:active {background:linear-gradient(#7bb0cc,#e7f8ff)}
+  & .main .login .explain {color:#526779}
+  & .main .login .link {color:var(--wl-link);text-decoration:none}
+  & .main .login .link:hover {text-decoration:underline}
+
+  /* Lista de contactos de 8.0 y 8.1 */
+  & .main .profile {
+    position:relative;
+    height:72px;
+    margin:0;
+    padding:5px 10px;
+    border-radius:0;
+    background:none;
+  }
+  & .main .myavatar, & .chat .display {
+    background:linear-gradient(140deg,#fff 10%,#d9effe 39%,#b0d5e9 46%,#f6fbff);
+    border:1px solid #6c9abd;
+    border-radius:6px;
+    box-shadow:inset 0 0 0 1px white,0 1px 3px #28577647;
+  }
+  & .main .myavatar {width:58px;height:58px}
+  & .main .myavatar img, & .chat .display .portrait {
+    outline:1px solid #415d7566;
+    border-radius:2px;
+    object-fit:cover;
+  }
+  & .main .myavatar:hover, & .chat .display:hover {border-color:#0069ab;filter:brightness(1.05)}
+  & .main .nick, & .main .personal, & .main .quick {color:var(--wl-text);text-shadow:0 1px 2px white}
+  & .main .nick b {color:#112e45}
+  & .main .personal {color:#334f61}
+  & .main .quick button {height:21px}
+  & .main .find {padding-inline:10px;gap:8px;min-height:33px;background:#ffffff40}
+  & .main .find input {background:#fff}
+  & .main .find input::placeholder {color:#687984}
+  & .main .msn-network {
+    background:#f6fcff;
+    border-block:1px solid #ccdee9;
+    color:#4c6575;
+    font-size:11px;
+  }
+  & .main .msn-network.real {color:#34702c}
+  & .main .roster {background:linear-gradient(#e7f5fc,#fafdff)}
+  & .main .roster aside button {
+    background:linear-gradient(112deg,#fff,#e8f5ff 42%,#c3e0f1 46%,#edf9fb);
+    border-color:var(--wl-edge);
+  }
+  & .main .roster aside :is(button:hover,.chosen) {background:white}
+  & .main .list {
+    color:#222;
+    background:#fff;
+    border-color:var(--wl-edge);
+    border-radius:3px;
+  }
+  & .main .list button:is(:hover,:focus-visible) {
+    background:linear-gradient(#f7fcff,#e5f5ff 45%,#d7efff 50%,#effaff);
+    outline:1px solid #a9d8ee;
+    border-radius:2px;
+  }
+  & .main .group {color:#32771e}
+  & .main .friend em {color:#71787c}
+  & .main .ad {background:linear-gradient(#fafdff, var(--wl-wash))}
+  & .main .ad img {outline-color:#ced9e1}
+
+  /* Herramientas y composición. El tamaño de la columna, el botón de
+     dibujar y el área de la cámara se heredan del cliente. */
+  & .chat > .client {
+    background-color:#edf8ff;
+    background-image:var(--wl-wave),linear-gradient(#edf9ff,var(--wl-cyan) 50%,#edf8ff);
+    background-size:100% 105px;
+  }
+  & .chat .toolbar {
+    background:none;
+    color:var(--wl-text);
+    border-bottom:1px solid #ffffffba;
+    box-shadow:0 1px #4582a540;
+  }
+  & .chat .toolbar > button {text-shadow:0 1px 1px white}
+  & .chat :is(.toolbar,.corner,.format,.who) button:hover {
+    background:linear-gradient(#fff9,#fffd 45%,#c7e9f888 48%,#fff9);
+    border-color:#5f97b8b0;
+    box-shadow:inset 0 0 0 1px #fffb;
+  }
+  & .chat :is(.readbox,.compose,.msn-people) {
+    border-color:var(--wl-edge);
+    border-radius:5px;
+    box-shadow:0 1px 1px #7192a528;
+  }
+  & .chat :is(.format,.who,.people-head) {
+    background:linear-gradient(#fff,#ecf8fe 45%,#dfedf4 50%,#eff8fc);
+    border-color:#bdcfd9;
+    color:var(--wl-text);
+  }
+  & .chat .tabs {background:#f1f8fb;border-color:#cbdee7}
+  & .chat .tabs button:not(.selected) {background:#dfedf5;border-color:#acc9dc}
+  & .chat .sendbox button {
+    color:#234761;
+    background:linear-gradient(#fff,#f4fafe 43%,#e2edf2 47%,#eaf7ff);
+    border-color:#92b1c3;
+  }
+  & .chat .sendbox button:hover {
+    background:linear-gradient(#fff,#dcf6ff 43%,#addeff 47%,#c9f3fb);
+    border-color:#5494b8;
+  }
+  & .chat .entry textarea {color:#111}
+  & .chat .statusline {color:#465b68}
+  & #toast:has(.notice-face) {
+    border-color:#5b8bb2;
+    border-radius:5px 5px 0 0;
+    background:radial-gradient(ellipse 120% 100% at -10% -55%,#fffe 95%,transparent 96%),
+      linear-gradient(#d5f0ff,#fafdff 38%,#fff 70%,#d8f0ff);
+    box-shadow:inset 0 0 0 1px white,0 1px 6px #1b415b55;
+  }
+  & #toast:has(.notice-face) .toast-bar {color:#244a63;border-color:#abc9da;font-weight:normal}
+  & #toast:has(.notice-face) .toast-bottom > img {display:none}
+}
+
+html[data-msn='live81'] {
+  & .win:is(.main,.chat) {--wl-cyan:#82cbef;--wl-wash:#ddf0fe;--wl-edge:#9ab6c5}
+  & .main .personal {background:#ffffff42;border-radius:2px}
+  & .main .personal:hover {background:#ffffffad}
+  & .main .group {color:#446d23}
+  & .main .myavatar, & .chat .display {box-shadow:inset 0 0 0 2px white,0 1px 3px #21568347}
+}
+
+/* Con 8.5 el marco de Live y el cristal de la barra pasan a formar una
+   sola superficie. Se conservan los glifos locales (incluido Restaurar). */
+html:is([data-msn='live85'],[data-msn='live09'],[data-msn^='live1']) {
+  & .win:is(.main,.chat) {
+    --wl-face:'Segoe UI',Tahoma,Retro,Arial,sans-serif;
+    --wl-link:#006bb1;
+    --wl-text:#233e52;
+    --wl-wash:#eff8fe;
+    --wl-cyan:#b0dffa;
+    --wl-edge:#a5bccb;
+    --wl-frame:#b4d3e4;
+    --wl-cap:#99cfea;
+    font-size:12px;
+    border:1px solid #5b7282;
+    background:linear-gradient(115deg,#f4fcffab 5%,transparent 19%,#fff6 23%,transparent 35%),var(--wl-frame);
+    box-shadow:inset 0 0 0 1px #fff9,0 2px 6px #103e5940;
+  }
+  & .win:is(.main,.chat):not(.maximized) {border-radius:7px}
+  & .win:is(.main,.chat).active {
+    border-color:#304f69;
+    box-shadow:inset 0 0 0 1px #fffb,0 3px 10px #113a5a6b;
+  }
+  & .win:is(.main,.chat):not(.maximized) > .client {
+    border-radius:0 0 3px 3px;
+    outline:1px solid #47738652;
+  }
+  & .win:is(.main,.chat) > .caption {
+    height:27px;
+    color:#324653;
+    gap:0;
+    padding:0 6px;
+    background:linear-gradient(#fff6,#ffffff22 46%,transparent 48%),linear-gradient(96deg,#e1f7ffb5,var(--wl-cap));
+    text-shadow:0 0 3px white,0 1px 2px white;
+    border-radius:inherit;
+    border-bottom-left-radius:0;
+    border-bottom-right-radius:0;
+    box-shadow:inset 0 1px 0 #fffa;
+    font:12px/18px var(--wl-face);
+  }
+  & .win:is(.main,.chat).active > .caption {color:#0a2636}
+  & .win:is(.main,.chat) > .caption::before {display:none}
+  & .win:is(.main,.chat) > .caption > strong {font-weight:400;padding-left:4px}
+  & .win:is(.main,.chat) > .caption > button {
+    align-self:flex-start;
+    width:26px;
+    height:18px;
+    background:linear-gradient(#ebfaff88,#ffffff50 45%,#609cb578 49%,#b6e6ffd4);
+    box-shadow:inset 0 0 0 1px #ffffff9c,0 1px 0 #fffa;
+    border:1px solid #335471af;
+    border-top:none;
+    color:white;
+  }
+  & .win:is(.main,.chat) > .caption > .min {border-radius:0 0 0 4px}
+  & .win:is(.main,.chat) > .caption > :is(.max,.close) {margin-left:-1px}
+  & .win:is(.main,.chat) > .caption > .close {width:37px;border-radius:0 0 4px 0}
+  & .win:is(.main,.chat) > .caption > button::after {filter:drop-shadow(0 0 1px #1f425e) drop-shadow(0 1px 0 #354f68)}
+  & .win:is(.main,.chat) > .caption > button:hover {
+    background:linear-gradient(#dbf8ff,#79c3ef 45%,#227bb9 49%,#50eeff);
+    box-shadow:inset 0 0 0 1px #ffffff9c,0 0 7px #4fd0ff;
+  }
+  & .win:is(.main,.chat).active > .caption > .close {
+    background:linear-gradient(#ffdccd,#e9917f 45%,#bb452e 49%,#df7454);
+  }
+  & .win:is(.main,.chat) > .caption > button.close:hover {
+    background:linear-gradient(#ffdacd,#ff8770 45%,#d0320a 49%,#ffb847);
+    box-shadow:inset 0 0 0 1px #ffffff9c,0 0 8px #ff6c34;
+  }
+  & .win:is(.main,.chat) > .caption > button:active {filter:brightness(.82)}
+  & .main .brand > span {font-size:16px;letter-spacing:-.5px}
+  & .main .roster {padding:0;background:#fff}
+  & .main .roster aside {display:none}
+  & .main .list {border:0;border-radius:0;padding:4px 8px}
+  & .main .group {color:#40464d}
+  & .main .group > img:first-child {display:none}
+  & .main .group::before {
+    content:'';
+    border:5px solid transparent;
+    border-top:6px solid #626e73;
+    margin:6px 2px 0 0;
+  }
+  & .main .group.is-closed::before {
+    border:5px solid transparent;
+    border-left:6px solid #737e83;
+    margin:0 0 0 1px;
+  }
+  & .main .group:hover::before {filter:brightness(.65)}
+  & .main .friend {padding-left:20px;gap:6px}
+  & .main .ad {border-top:1px solid #d8e1e5}
+  & .chat .format {font-size:11px}
+  & .chat .entry:focus-within {box-shadow:inset 0 0 2px #86bce5}
+}
+
+html[data-msn='live85'] {
+  & .win:is(.main,.chat) {
+    --wl-wave:
+      radial-gradient(ellipse 93% 132% at -18% -56%,#f6fdffd4 22%,#ffffff35 73%,#fff9 74%,transparent 75%),
+      radial-gradient(ellipse 87% 48% at 73% 97%,#fff7 40%,#fff8 95%,#fffd 96%,transparent 97%),
+      radial-gradient(ellipse 96% 72% at 127% 98%,#fff1 80%,#fff9 82%,transparent 83%),
+      linear-gradient(105deg,#e3f7ff66 24%,transparent 35%,#ffffff6e 48%,transparent 66%);
+  }
+  & .main .brand {background:linear-gradient(#fff6,#ffffff1a);border-bottom:1px solid #fcffff7a}
+  & .main .login h1 {color:#235a85}
+  & .main .login:has([name=nickname]) .login-art {
+    background:radial-gradient(ellipse 110% 81% at 13% -24%,#fffc 70%,#ffffff67 97%,transparent 99%),
+      linear-gradient(135deg,#b5d8ed,#e9f8ff 70%,#bde6fb);
+    border-color:#87afc8;
+    border-radius:10px;
+    box-shadow:inset 0 0 0 2px #fff,0 2px 3px #44729864;
+  }
+  & .main .find {padding:5px 10px;background:linear-gradient(#f2faffaa,#e3eff4)}
+  & .main .profile {height:77px}
+  & .main .personal {background:#fff6;border-radius:2px}
+  & .main .personal:hover {background:#fffb}
+  & .main .group {color:#315577}
+  & .chat .toolbar {
+    height:45px;
+    padding:3px 6px;
+    background:linear-gradient(#ffffffb0,#ffffff48 45%,#96bed130 47%,#fbfdff80);
+  }
+  & .chat .toolbar > button {min-width:0;padding:0 7px;flex-direction:row}
+  & .chat .toolbar > button > span {font-size:0}
+  & .chat .toolbar > button > img {height:27px}
+  & .chat :is(.readbox,.compose,.msn-people) {border-radius:3px}
+  & .chat .conversation {margin-top:8px}
+}
+
+/* Wave 3. La escena del contacto encabeza el chat. Las imágenes pasan
+   a la izquierda y sus marcos indican la presencia de cada participante. */
+html:is([data-msn='live09'],[data-msn^='live1']) {
+  & .win:is(.main,.chat) {
+    --wl-frame:#dae8f0;
+    --wl-cap:#d4e6f0;
+    --wl-edge:#b8cbd7;
+    --wl-text:#234761;
+    --wl-link:#0065ac;
+    --wl-scene:
+      radial-gradient(ellipse 60% 135% at 22% -64%,transparent 85%,#fffb 86%,#fff4 87%,transparent 95%),
+      radial-gradient(ellipse 98% 156% at 103% 161%,#fff6 66%,#fffc 67%,transparent 69%),
+      radial-gradient(ellipse 120% 205% at 0% 213%,#fff 66%,#fffa 69%,transparent 70%),
+      radial-gradient(ellipse 86% 198% at 97% -99%,#227cca 20%,#7dccf2 91%,transparent 92%),
+      linear-gradient(115deg,#dbf3ff,#a1dffa 72%,#56abe0);
+    --wl-green:#6fc52a;
+    --wl-red:#eb3f33;
+    --wl-amber:#f29c18;
+    --wl-silver:#b8c4cc;
+    --wl-self:var(--wl-green);
+    --wl-peer:var(--wl-green);
+  }
+  & :is(.main,.chat):is([data-my-status='busy'],[data-my-status='phone']) {--wl-self:var(--wl-red)}
+  & :is(.main,.chat):is([data-my-status='brb'],[data-my-status='away'],[data-my-status='lunch']) {--wl-self:var(--wl-amber)}
+  & :is(.main,.chat):is([data-my-status='offline'],[data-my-status='invisible']) {--wl-self:var(--wl-silver)}
+  & .chat:is([data-peer-status='busy'],[data-peer-status='phone']) {--wl-peer:var(--wl-red)}
+  & .chat:is([data-peer-status='brb'],[data-peer-status='away'],[data-peer-status='lunch']) {--wl-peer:var(--wl-amber)}
+  & .chat:is([data-peer-status='offline'],[data-peer-status='invisible']) {--wl-peer:var(--wl-silver)}
+  & :is(.main,.chat) nav {background:linear-gradient(#fffffff5,#f9fcffc7)}
+  & .main > .client {background:white}
+  & .main .brand {color:#25496c;height:29px;background:linear-gradient(#f9fcff,#d9f1ff)}
+  & .main .brand > span {font-size:15px;letter-spacing:-.45px}
+  & .main .login {
+    background:linear-gradient(#fff1,#fffa 70px,#fff 148px),
+      var(--wl-scene);
+    background-size:100% 156px;
+    background-repeat:no-repeat;
+    background-color:white;
+  }
+  & .main .login:has([name=nickname]) {padding-top:20px;gap:8px}
+  & .main .login:has([name=nickname]) .login-art {
+    width:96px;
+    height:96px;
+    margin-bottom:3px;
+    border-radius:9px;
+    background:
+      radial-gradient(ellipse 113% 88% at 25% -31%,#fff9 82%,transparent 84%),
+      linear-gradient(140deg,#f1f6fa,#dae8f2 80%,#fff);
+    border-color:#9daebd;
+    box-shadow:inset 0 0 0 2px white,inset 0 0 0 4px #bacddb,0 2px 4px #23537752;
+  }
+  & .main .login h1 {font-size:19px;letter-spacing:-.45px;color:#273d4e}
+  & .main .login .xp {margin:4px auto;padding-block:2px}
+  & .main .login .link {font-size:11px}
+  & .main .login .explain {font-size:11px;color:#536878}
+
+  & .main .profile {
+    height:82px;
+    padding:7px 32px 7px 12px;
+    gap:10px;
+    background-image:linear-gradient(90deg,#ffffff49,#ffffffa6 28%,#ffffff75 77%,#fff1),var(--msn-scene,var(--wl-scene));
+    background-size:cover;
+    background-position:center;
+    box-shadow:inset 0 1px 0 #ffffff66,inset 0 -10px 15px -10px #fff;
+  }
+  & .main .nick {line-height:20px}
+  & .main .nick b {font-size:15px;font-weight:600;letter-spacing:-.3px}
+  & .main .personal {font-size:11px;line-height:15px}
+  & .main .quick {margin-top:3px;gap:3px}
+  & .main .myavatar, & .chat .display.mine {--wl-ring:var(--wl-self)}
+  & .chat .display.other {--wl-ring:var(--wl-peer)}
+  & .main .myavatar, & .chat .display {
+    border:1px solid color-mix(in srgb,var(--wl-ring) 77%,#15334d);
+    border-radius:8px;
+    background:
+      linear-gradient(155deg,#fffd 3%,#ffffff58 24%,transparent 24.6%,transparent 76%,#ffffff48 87%,#fff8),
+      linear-gradient(135deg,transparent,#fff4),
+      var(--wl-ring);
+    box-shadow:inset 0 0 0 1px #fffc,inset 0 0 3px 1px var(--wl-ring),0 1px 3px #0a253764;
+  }
+  & .main .myavatar img, & .chat .display .portrait {
+    outline:1px solid #ffffffc7;
+    border-radius:3px;
+    box-shadow:0 0 0 2px #00000036;
+  }
+  & .main .find {background:linear-gradient(#f4f9fc,#fff);min-height:36px}
+  & .main .find input {font-size:11px;box-shadow:inset 0 1px 2px #2a496f30}
+  & .main .msn-network {background:#fff;border-top:0;color:#566977;padding-block:3px}
+  & .main .msn-network.real {color:#407533}
+  & .main .group {color:#495765;font-size:12px}
+  & .main .friend {--wl-dot:var(--wl-green);gap:8px}
+  & .main .friend:is(.state-busy,.state-phone) {--wl-dot:var(--wl-red)}
+  & .main .friend:is(.state-away,.state-brb,.state-lunch) {--wl-dot:var(--wl-amber)}
+  & .main .friend:is(.off,.state-invisible,.state-offline) {--wl-dot:var(--wl-silver)}
+  & .main .friend > .presence, & .chat .who > .presence {display:none}
+  & .chat .who {--wl-dot:var(--wl-peer)}
+  & .main .friend:has(> .presence)::before, & .chat .who:has(> .presence)::before {
+    content:'';
+    flex:none;
+    width:8px;
+    height:11px;
+    border-radius:3px;
+    border:1px solid color-mix(in srgb,var(--wl-dot) 78%,#333);
+    background:linear-gradient(155deg,#fffd 2%,#fff6 38%,transparent 40%,transparent 64%,#fff7),var(--wl-dot);
+    box-shadow:inset 0 0 0 1px #ffffff8f,0 1px 1px #11324f21;
+  }
+  & .main .friend em {color:#737b80}
+  & .main .ad {background:#fafcfd}
+
+  & .chat > .client {
+    background-color:#fff;
+    background-image:linear-gradient(#ffffff25,#ffffff8f 47%,#fff 99%),var(--msn-peer-scene,var(--wl-scene));
+    background-size:100% 135px,100% 135px;
+    background-repeat:no-repeat;
+    background-position:top center;
+  }
+  & .chat .toolbar {
+    height:32px;
+    padding:2px 5px;
+    color:#0d3d5e;
+    background:linear-gradient(#fff9,#ffffff50);
+    box-shadow:none;
+    border-bottom:1px solid #ffffff80;
+  }
+  & .chat .toolbar > button {min-width:0;padding:0 6px}
+  & .chat .toolbar > button img {display:none}
+  & .chat .toolbar > button span {font-size:11px}
+  & .chat .corner {padding-right:0}
+  & .chat .readbox {border:none;background:none;box-shadow:none;border-radius:0;min-width:0}
+  & .chat .who {
+    height:35px;
+    gap:8px;
+    background:transparent;
+    border-color:#ccdbe5;
+    text-shadow:0 1px 2px white;
+    color:#102c3b;
+  }
+  & .chat .who span {font-size:13px}
+  & .chat .who span b {font-weight:normal;font-size:12px}
+  & .chat .compose {border-radius:3px;border-color:#acbdc7;box-shadow:0 1px 2px #08284115}
+  & .chat .compose:focus-within {border-color:#5c9fce}
+  & .chat .format {background:linear-gradient(#fdfefe,#edf3f7);border-color:#dee6ea}
+  & .chat .tabs {background:#f8fafc;border-top-color:#e7eff2}
+  & .chat .tabs button:not(.selected) {border-color:#cfdee8;background:#f2f7fa}
+  & .chat .sendbox button {font-size:11px;color:#20445c}
+  & .chat .statusline {font-size:11px;color:#576c7c}
+  & .chat .msn-people {border-color:#b5c6d0;background:#ffffffec}
+  & .chat .room-add {color:var(--wl-link)}
+  & .chat .showAv {right:auto;left:0;transform:scaleX(-1)}
+  & .chat.noAv:not(.calling) .conversation {margin-left:13px;margin-right:6px}
+
+  /* Reservar el espacio de la cámara y el modo sin fotos. El orden de
+     teclado se mantiene. El ancho cambia con la ventana, no con la página. */
+  @media (min-height:406px) {
+    @container (min-width:351px) {
+      & .chat:not(.calling,.noAv) .conversation {
+        grid-template-columns:112px minmax(0,1fr);
+        margin-top:7px;
+      }
+      & .chat .conversation > .side.top {grid-area:1/1}
+      & .chat .conversation > .side.bottom {grid-area:2/1}
+      & .chat .side .toggleAv {right:auto;left:-5px;transform:scaleX(-1)}
+    }
+    @container (351px <= width <= 465px) {
+      & .chat:not(.calling,.noAv) .conversation {grid-template-columns:69px minmax(0,1fr)}
+      & .chat .side .toggleAv {left:0}
+      & .chat .side .display {height:67px;width:67px;padding:3px}
+      & .chat .side .display .portrait {height:57px;width:57px}
+    }
+  }
+  & #toast:has(.notice-face) {
+    font-family:'Segoe UI',Tahoma,Retro,sans-serif;
+    border-radius:4px;
+    background:linear-gradient(#daedf7,#fff 40%,#fff 77%,#eef5fa);
+    border-color:#7194a7;
+    color:#1d405c;
+  }
+  & #toast.contact-online .notice .notice-face {border-color:#69a631;background:#9cde57;box-shadow:inset 0 0 0 1px #d5ff98,0 1px 2px #45811443}
+}
+
+/* Wave 4 y revisión 2012. El cliente comparte el diseño de pestañas,
+   pero la última edición reduce los brillos y cambia el tratamiento de marca. */
+html[data-msn^='live1'] {
+  & .win:is(.main,.chat) {
+    --wl-cap:#eef5f8;
+    --wl-frame:#e2ebef;
+    --wl-link:#0067af;
+    --wl-green:#82bf2b;
+    --wl-red:#dd4736;
+    --wl-amber:#f4aa22;
+    --wl-silver:#c1cbd4;
+    --wl-scene:
+      radial-gradient(ellipse 85% 110% at 73% -66%,transparent 77%,#ffffff9e 78%,#ffffff47 79%,transparent 85%),
+      radial-gradient(ellipse 70% 180% at 97% 195%,#fff6 90%,#fffd 91%,transparent 92%),
+      linear-gradient(150deg,#f5fcff 7%,#c7edff 48%,#89c7eb);
+  }
+  & .main .brand {background:white;height:32px}
+  & .main .brand > span {font-size:18px;letter-spacing:-.7px;color:#284d64}
+  & .main .login {background-size:100% 135px}
+  & .main .login h1 {font-size:20px;letter-spacing:-.7px;color:#203846}
+  & .main .profile {height:84px}
+  & .main .nick b {font-size:16px;font-weight:400;color:#152b39}
+  & .main .personal {background:#fff9;border:1px solid #a1bccc9e;border-radius:2px;height:20px}
+  & .main .personal:hover {background:white;border-color:#7ba5c1}
+  & .main .group {font-size:13px;color:#334753}
+  & .main .roster .list {padding-inline:10px}
+  & .main .list .friend {color:#263843}
+  & .main .list .friend.off {color:#737f87}
+  & .main .myavatar, & .chat .display {
+    border-radius:6px;
+    background:linear-gradient(120deg,#fff5,transparent 48%,#fff3),var(--wl-ring);
+    box-shadow:inset 0 0 0 1px #fffc,0 1px 2px #1429314a;
+  }
+  & .chat .toolbar {height:31px;background:#ffffffbf;border-bottom:1px solid #dfeaf0}
+  & .chat .toolbar > button {color:#234660}
+  & .chat .who {height:37px}
+  & .chat .who span {font-size:14px;letter-spacing:-.15px}
+  & .chat .compose {border-radius:2px}
+  & .chat .format {background:#f7f9fb}
+  & #toast:has(.notice-face) {background:linear-gradient(#e7f3f9,#fff 35%,#fff 81%,#f2f8fb)}
+}
+html[data-msn='live12'] {
+  & .win:is(.main,.chat) {--wl-link:#0075bc;--wl-cap:#e9f5fa;--wl-frame:#dae7ee}
+  & .main .brand > span {font-weight:400;color:#0072bc;letter-spacing:-.55px}
+  & .main .login h1 {color:#165c87}
+  & .main .login .xp {border-radius:2px}
+  & .main .find input, & .main .personal {border-radius:1px}
+  & .main .friend:has(> .presence)::before, & .chat .who:has(> .presence)::before {
+    border-radius:2px;
+    box-shadow:inset 0 0 0 1px #ffffff54;
+    background:linear-gradient(#fff4,transparent),var(--wl-dot);
+  }
+  & .main .group {color:#17659b}
+  & .chat .toolbar {background:#fafdff}
+  & .chat .format {background:white}
+}
+
+/* Mantener la barra accesible en ventanas reducidas y en llamadas.
+   La aplicación conserva los atajos, títulos y nombres accesibles. */
+html[data-msn^='live'] {
+  & .main .brand > span {
+    min-width:0;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    line-height:1.35;
+  }
+  & .main .brand > button {flex:none}
+  & .chat .format {overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+  & .chat .format button {flex:none}
+  & .chat .entry, & .chat .entry textarea, & .chat .compose {min-width:0}
+  & .chat .entry .sendbox {flex:none}
+  & .chat .msn-call {background:linear-gradient(#fcfeff,var(--wl-wash));border-color:var(--wl-edge)}
+  @container (max-width:500px) {
+    & .chat .toolbar > button {padding-inline:3px;min-width:0}
+    & .chat .toolbar .corner {padding-inline:0}
+  }
+  @container (max-width:415px) {
+    & .chat .format {padding-inline:2px;gap:1px}
+    & .chat .format button {padding-inline:3px}
+    & .chat .format button:last-child {padding-left:5px}
+    & .chat .toolbar {padding-inline:2px;height:37px}
+    & .chat .toolbar > button {padding-inline:4px;flex:1}
+    & .chat .toolbar > button > img {display:inline-block;height:24px}
+    & .chat .toolbar > button > span {display:none}
+  }
+  @media (max-width:719px) {
+    & .main .find {min-height:39px}
+    & .main .login label > input:not([type=checkbox]), & .main .login select {min-height:28px}
+    & .main .login .xp {height:30px}
+    & :is(.main,.chat) nav {overflow-x:auto;scrollbar-width:none}
+    & :is(.main,.chat) nav button {flex:none}
+    & .main .login .link {font-size:12px}
+    & .chat .sendbox button {min-height:24px}
+  }
+  @media (max-height:580px) {
+    & .main .login:has([name=nickname]) {padding-block:7px;gap:6px}
+    & .main .login:has([name=nickname]) .login-art {height:73px;width:73px}
+    & .main .login .login-art img {width:52px}
+    & .main .login .signin {margin-top:42px}
+    & .main .profile {height:70px;padding-block:3px}
+  }
+  @media (max-height:405px) {
+    & .main .login:has([name=nickname]) {gap:4px}
+    & .main .login .signin {margin-top:10px}
+    & .main .brand:has(+ .login) {display:none}
+    & .main .profile {height:66px}
+    & .main .profile .nick {line-height:17px}
+  }
+}
+html[data-msn^='live1'] {
+  & .main:not(.news-open) .brand:has(.news-toggle) > span {font-size:13px;letter-spacing:-.35px}
+  & .main .brand .news-toggle {font-size:11px;white-space:nowrap}
+}
+/* Do not show the .NET Messenger banner from the XP era in Windows Live. */
+html[data-msn^=live] .win.main .ad{display:none}

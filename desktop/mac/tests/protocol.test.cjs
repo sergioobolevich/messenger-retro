@@ -1,0 +1,28 @@
+const test=require('node:test')
+const assert=require('node:assert/strict')
+const {protocolHandler}=require('../app/protocol.cjs')
+const {transport}=require('../app/transport.cjs')
+const read=protocolHandler(transport())
+const req=(path,init)=>read(new Request('retro://client'+path,init))
+test('Carga del documento, scripts, CSS, medios y políticas del cliente',async()=>{
+  const base=await req('/index.html')
+  assert.equal(base.status,200)
+  const html=await base.text()
+  assert.match(base.headers.get('content-security-policy'),/script-src 'self';/)
+  assert.match(base.headers.get('content-security-policy'),/frame-src 'none'/)
+  assert.match(base.headers.get('content-security-policy'),/connect-src 'self' data: blob:/)
+  for(const link of html.matchAll(/(?:src|href)="\.([^"]+)"/g)){
+    const res=await req(link[1])
+    assert.equal(res.status,200,link[1])
+  }
+  const clip=await req('/assets/original/message.wav',{headers:{Range:'bytes=2-4'}})
+  assert.equal(clip.status,206)
+  assert.equal((await clip.arrayBuffer()).byteLength,3)
+})
+test('Rechazo de rutas ajenas y acceso a archivos del proceso principal',async()=>{
+  assert.equal((await read(new Request('retro://outside/index.html'))).status,403)
+  assert.equal((await req('/..%2fmain.cjs')) .status,404)
+  assert.equal((await req('/..%2fpackage.json')).status,404)
+  assert.equal((await req('/assets/extra/online.png',{method:'POST'})).status,405)
+  assert.equal((await req('/settings')).status,200)
+})

@@ -1,0 +1,421 @@
+/* Paint, controles XP. El fondo del área de trabajo queda fuera del PNG. */
+.pnt-app {
+  --pnt-face: #ece9d8;
+  --pnt-raise: inset 1px 1px white, inset -1px -1px #716f64, inset 2px 2px #f6f5ee, inset -2px -2px #aca899;
+  --pnt-inset: inset 1px 1px #716f64, inset -1px -1px white, inset 2px 2px #aca899, inset -2px -2px #f6f5ee;
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  outline: none;
+  color: #101010;
+  background: var(--pnt-face);
+  font:
+    11px/1.25 Tahoma,
+    Retro,
+    Arial,
+    sans-serif;
+}
+.pnt-app button {
+  appearance: none;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  border: 0;
+  cursor: default;
+}
+.pnt-app button:focus-visible {
+  outline: 1px dotted #18191c;
+  outline-offset: -3px;
+}
+.pnt-app button:disabled {
+  color: #969282;
+  text-shadow: 1px 1px white;
+}
+.pnt-nav {
+  display: flex;
+  align-items: flex-start;
+  height: 23px;
+  flex: none;
+  border-bottom: 1px solid #aaa797;
+  box-shadow: inset 0 -1px white;
+}
+.pnt-nav button {
+  padding: 3px 7px 4px;
+}
+.pnt-nav button:hover,
+.pnt-menu button:not(:disabled):hover,
+.pnt-menu button:focus-visible {
+  background: #316ac5;
+  color: #fff;
+}
+.pnt-menu {
+  position: absolute;
+  z-index: 10;
+  min-width: 184px;
+  max-height: calc(100% - 24px);
+  overflow: auto;
+  background: #fff;
+  border: 1px solid #716f64;
+  box-shadow: 3px 3px 4px #0004;
+  padding: 2px;
+}
+.pnt-menu button {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  width: 100%;
+  min-height: 21px;
+  padding: 3px 11px 3px 0;
+  text-align: left;
+}
+.pnt-menu span {
+  width: 16px;
+  text-align: center;
+}
+.pnt-menu small {
+  margin-left: auto;
+  padding-left: 12px;
+  font: inherit;
+}
+.pnt-menu hr {
+  height: 1px;
+  border: none;
+  margin: 3px 0;
+  background: #cdcabb;
+}
+.pnt-main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.pnt-tools {
+  width: 58px;
+  flex: none;
+  border-top: 1px solid white;
+  border-right: 1px solid #aca899;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.pnt-tools::before,
+.pnt-palette::before {
+  content: '';
+  display: block;
+  box-shadow:
+    inset 1px 1px white,
+    inset -1px -1px #aca899;
+  width: 42px;
+  height: 4px;
+  margin: 3px auto;
+}
+.pnt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 25px);
+  justify-content: center;
+}
+.pnt-grid button {
+  width: 25px;
+  height: 25px;
+  box-shadow: var(--pnt-raise);
+  display: grid;
+  place-items: center;
+}
+.pnt-grid svg {
+  width: 17px;
+  height: 17px;
+  shape-rendering: crispEdges;
+  pointer-events: none;
+}
+.pnt-grid button:hover,
+.pnt-buttons button:hover {
+  background: #fff6d2;
+}
+.pnt-grid button:active,
+.pnt-grid button[aria-pressed='true'],
+.pnt-buttons button:active {
+  background: repeating-conic-gradient(#fdfcf9 0 25%, #e3dfcd 0 50%) 0/2px 2px;
+  box-shadow: var(--pnt-inset);
+  padding: 2px 0 0 2px;
+}
+.pnt-options {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  min-height: 70px;
+  margin: 6px auto 4px;
+  padding: 3px;
+  width: 44px;
+  box-shadow:
+    inset 1px 1px #aca899,
+    inset -1px -1px white;
+}
+.pnt-options button {
+  min-height: 16px;
+  display: grid;
+  place-items: center;
+  padding: 2px;
+}
+.pnt-options button:hover {
+  outline: 1px solid #7e9aba;
+  outline-offset: -1px;
+}
+.pnt-options button[aria-pressed='true'] {
+  background: #316ac5;
+  color: white;
+}
+.pnt-options button i {
+  background: currentColor;
+  pointer-events: none;
+}
+.pnt-options .pnt-mode0,
+.pnt-options .pnt-mode1,
+.pnt-options .pnt-mode2 {
+  width: 27px;
+  height: 15px;
+  background: transparent;
+  border: 2px solid currentColor;
+}
+.pnt-options .pnt-mode1 {
+  background: #9d9d9d;
+}
+.pnt-options .pnt-mode2 {
+  background: currentColor;
+}
+.pnt-work {
+  flex: 1;
+  background: #808080;
+  overflow: auto;
+  min-width: 0;
+  min-height: 0;
+  box-shadow:
+    inset 1px 1px #6c6b64,
+    inset 2px 2px #444442;
+  overscroll-behavior: contain;
+  scrollbar-color: #d8e2f1 #f0f0eb;
+}
+.pnt-frame {
+  position: relative;
+  margin: 5px 9px 9px 5px;
+  background: white;
+}
+.pnt-paper {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  image-rendering: pixelated;
+}
+.pnt-border {
+  position: absolute;
+  border: 1px dashed black;
+  pointer-events: none;
+  outline: 1px dashed white;
+  outline-offset: 0;
+}
+.pnt-handle {
+  width: 6px;
+  height: 6px;
+  position: absolute;
+  background: #15168c;
+  border: 1px solid #a1a0b8;
+  touch-action: none;
+  bottom: -6px;
+  right: -6px;
+  cursor: nwse-resize;
+}
+.pnt-handle[data-pgrip='x'] {
+  top: 50%;
+  cursor: ew-resize;
+}
+.pnt-handle[data-pgrip='y'] {
+  left: 50%;
+  cursor: ns-resize;
+}
+.pnt-palette {
+  height: 47px;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  border-top: 1px solid white;
+  box-shadow: inset 0 -1px #bbb8aa;
+  padding: 2px 4px;
+}
+.pnt-palette::before {
+  height: 32px;
+  width: 4px;
+  margin: 0 1px;
+  flex: none;
+}
+.pnt-pair {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  box-shadow: var(--pnt-inset);
+  background: repeating-conic-gradient(#fff 0 25%, #d8d5c1 0 50%) 0/2px 2px;
+  flex: none;
+}
+.pnt-pair b,
+.pnt-pair i {
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  box-shadow: var(--pnt-raise);
+}
+.pnt-pair b {
+  left: 4px;
+  top: 4px;
+  z-index: 1;
+}
+.pnt-pair i {
+  right: 4px;
+  bottom: 4px;
+}
+.pnt-colors {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 16px));
+  grid-auto-rows: 16px;
+  gap: 1px;
+  flex: 0 1 237px;
+}
+.pnt-colors button {
+  min-width: 0;
+  box-shadow: var(--pnt-inset);
+}
+.pnt-colors button:hover {
+  outline: 1px solid #111;
+}
+.pnt-palette input.pnt-custom {
+  width: 19px;
+  height: 28px;
+  display: block;
+  padding: 1px;
+  cursor: pointer;
+  background: var(--pnt-face);
+  border: 0;
+  box-shadow: var(--pnt-raise);
+}
+.pnt-status {
+  height: 22px;
+  border-top: 1px solid #fff;
+  display: flex;
+  gap: 3px;
+  align-items: stretch;
+  padding: 2px 12px 2px 2px;
+  flex: none;
+}
+.pnt-status span,
+.pnt-status button {
+  padding: 1px 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  box-shadow:
+    inset 1px 1px #bbb8ac,
+    inset -1px -1px white;
+}
+.pnt-help {
+  flex: 1;
+}
+.pnt-status .pnt-coord {
+  width: 92px;
+}
+.pnt-status .pnt-dims {
+  width: 106px;
+}
+.pnt-status .pnt-percent {
+  width: 56px;
+}
+.pnt-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  display: grid;
+  place-items: center;
+  background: #0001;
+}
+.pnt-dialog {
+  background: var(--pnt-face);
+  width: min(277px, 96%);
+  max-height: 97%;
+  border: 2px solid #0753da;
+  box-shadow: 2px 3px 6px #0004;
+  overflow: auto;
+  border-radius: 6px 6px 0 0;
+}
+.pnt-dialog > b {
+  display: block;
+  background: linear-gradient(#4698fe, #0753da 30%, #0c5fe4 85%, #0240b4);
+  color: white;
+  padding: 5px 7px;
+  font-weight: bold;
+  text-shadow: 1px 1px #173771;
+}
+.pnt-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pnt-body input[type='number'] {
+  width: 64px;
+}
+.pnt-body textarea {
+  resize: vertical;
+  min-height: 50px;
+}
+.pnt-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 0 12px 10px;
+}
+.pnt-buttons button {
+  background: #f5f4ef;
+  box-shadow: var(--pnt-raise);
+  min-width: 75px;
+  height: 24px;
+}
+@container (max-width:440px) {
+  .pnt-nav button {
+    padding: 4px 4px;
+  }
+  .pnt-nav {
+    justify-content: space-evenly;
+  }
+  .pnt-grid {
+    grid-template-columns: repeat(2, 27px);
+  }
+  .pnt-grid button {
+    width: 27px;
+    height: 28px;
+  }
+  .pnt-status .pnt-coord {
+    width: 64px;
+  }
+  .pnt-status .pnt-dims {
+    width: 80px;
+  }
+  .pnt-menu button {
+    min-height: 26px;
+  }
+  .pnt-palette {
+    height: 52px;
+  }
+  .pnt-colors {
+    grid-auto-rows: 22px;
+  }
+  .pnt-palette::before {
+    display: none;
+  }
+  .pnt-palette {
+    gap: 2px;
+  }
+}

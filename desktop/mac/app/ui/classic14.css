@@ -1,0 +1,901 @@
+/* Messenger para Windows, 1999–2005.
+   Los selectores sólo modifican las dos ventanas de Messenger. El escritorio,
+   la mensajería, los fondos del historial y las ventanas minimizadas se
+   conservan al cambiar de versión. Se reutiliza el material gráfico local. */
+
+/* 1.0 a 5.0, anteriores a las imágenes para mostrar de la versión 6. */
+html:is([data-msn=msn10],[data-msn^=msn2],[data-msn^=msn3],[data-msn^=msn4],[data-msn^=win],[data-msn=msn50]) {
+  & .main > .client {
+    container: contactos / size;
+  }
+  & .main .classic-actions {
+    display: grid;
+    flex: none;
+  }
+  & .main .classic-actions button {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+  & .main .classic-actions button img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+  }
+  & .main .classic-actions span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  & .main .profile {
+    height: auto;
+    padding: 4px 7px;
+    margin: 0;
+    border-radius: 0;
+  }
+  & .main .nick b { font-size: 12px }
+  & .main .find { padding: 3px 5px }
+  & .main .find input { border-radius: 0 }
+  & .main .roster { padding: 0 }
+  & .main .roster aside { overflow: auto; scrollbar-width: none }
+  & .main .roster aside button { flex: none }
+  & .main .list {
+    background: white;
+    border-radius: 0;
+    padding: 3px;
+  }
+  & .main .list .group { margin-top: 1px }
+  & .main .list .friend { padding-left: 19px }
+  & .main .list .friend .presence {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+  }
+  & .main .list button:is(:hover,:focus-visible) {
+    color: white;
+    background: var(--ms-highlight, #316ac5);
+    outline: none;
+  }
+  & .main .list button:focus-visible {
+    outline: 1px dotted white;
+    outline-offset: -2px;
+  }
+  & .main .list button:is(:hover,:focus-visible) em { color: #fff }
+  & .main .msn-network {
+    order: 5;
+    flex: none;
+    padding: 2px 6px;
+    font-size: 11px;
+    line-height: 15px;
+    border: none;
+    background: transparent;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  & .main .ad { order: 4; height: 58px }
+  & .chat:not(.multi) .conversation {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  & .chat:not(.multi) .side,
+  & .chat .side.bottom,
+  & .chat .showAv { display: none }
+  & .chat .compose { grid-column: 1 / -1 }
+  & .chat .conversation { gap: 5px }
+  & .chat .toolbar { height: 49px }
+  & .chat .toolbar > button { gap: 1px }
+  & .chat .toolbar > button img { height: 24px; max-width: 32px }
+  & .chat .corner > img { max-height: 18px }
+  & .chat :is(.msn-people,.compose,.readbox) {
+    border-radius: 0;
+    box-shadow: none;
+    background: white;
+  }
+  & .chat .who { height: 23px; color: #111 }
+  & .chat .log { padding: 5px 6px }
+  & .chat .log article { color: #151515 }
+  & .chat .log article p { margin-left: 7px }
+  & .chat .sendbox button.send { font-weight: normal }
+  & .chat :is(.format,.toolbar,.corner) button { border-radius: 1px }
+  & .chat .statusline { padding: 0 5px; color: #111 }
+  @media (min-width:720px) {
+    & .main .list :is(.friend,.group) { height: 20px }
+    & .chat .conversation { grid-template-rows: minmax(0, 1fr) 97px }
+  }
+  @container contactos (max-height:455px) {
+    & .main .ad { display: none }
+  }
+  @container contactos (max-height:430px) {
+    & .main .login-art { display: none }
+    & .main .login .signin { margin-top: 12px }
+  }
+}
+
+/* MSN Messenger Service 1.0, 2.x y 3.x. Marcos y controles de
+   Windows 95/98 y Windows 2000. */
+html[data-msn=msn10] {
+  --ms-face: #c0c0c0;
+  --ms-caption: #000080;
+  --ms-inactive: #808080;
+  --ms-highlight: #000080;
+}
+html[data-msn^=msn2] {
+  --ms-face: #c0c0c0;
+  --ms-caption: linear-gradient(90deg, #000080, #1084d0);
+  --ms-inactive: linear-gradient(90deg, #808080, #b5b5b5);
+  --ms-highlight: #000080;
+}
+html[data-msn^=msn3] {
+  --ms-face: #d4d0c8;
+  --ms-caption: linear-gradient(90deg, #0a246a, #a6caf0);
+  --ms-inactive: linear-gradient(90deg, #808080, #c0c0c0);
+  --ms-highlight: #0a246a;
+}
+html:is([data-msn=msn10],[data-msn^=msn2],[data-msn^=msn3]) {
+  --ms-raised: inset -1px -1px #151515, inset 1px 1px #fff,
+    inset -2px -2px #808080, inset 2px 2px var(--ms-face);
+  --ms-sunken: inset 1px 1px #808080, inset -1px -1px #fff,
+    inset 2px 2px #141414, inset -2px -2px var(--ms-face);
+  --ms-line: inset 0 1px #808080, inset 0 2px #fff;
+  & .win:is(.main,.chat) {
+    background: var(--ms-face);
+    border-radius: 0;
+    padding: 3px;
+    box-shadow: var(--ms-raised);
+    color: #000;
+  }
+  & .win:is(.main,.chat).maximized { padding: 0; box-shadow: none }
+  & .win:is(.main,.chat) > .client {
+    background: var(--ms-face);
+    margin: 0;
+  }
+  & .win:is(.main,.chat) > .caption {
+    background: var(--ms-inactive);
+    color: #d4d0c8;
+    text-shadow: none;
+    padding: 0 2px;
+    height: 18px;
+    font: bold 11px/16px Tahoma, Retro, Arial, sans-serif;
+    gap: 0;
+  }
+  & .win:is(.main,.chat).active > .caption {
+    color: #fff;
+    background: var(--ms-caption);
+  }
+  & :is(.main,.chat) > .caption::before,
+  & .main .login .xp::before { content: none }
+  & :is(.main,.chat) > .caption > img { margin-right: 3px }
+  & :is(.main,.chat) > .caption > button {
+    width: 16px;
+    height: 14px;
+  }
+  & :is(.main,.chat) > .caption > .close { margin-left: 2px }
+  & :is(.main,.chat) > .caption > button,
+  & .main .login button.xp,
+  & .chat .sendbox button {
+    background: var(--ms-face);
+    border: 0;
+    box-shadow: var(--ms-raised);
+    color: black;
+    border-radius: 0;
+  }
+  & :is(.main,.chat) > .caption > button:active,
+  & .main .login button.xp:active,
+  & .chat .sendbox button:active {
+    box-shadow: var(--ms-sunken);
+  }
+  & :is(.main,.chat) > .caption > button:active::after { transform: translate(1px, 1px) }
+  & :is(.main,.chat) > .caption > button.min::after {
+    width: 6px;
+    height: 2px;
+    margin: 5px 4px 0 0;
+    background: #000;
+  }
+  & :is(.main,.chat) > .caption > button.max::after {
+    box-sizing: border-box;
+    width: 9px;
+    height: 9px;
+    border: 1px solid black;
+    border-top-width: 2px;
+    background: var(--ms-face);
+  }
+  & :is(.main,.chat).maximized > .caption > button.max::after {
+    width: 7px;
+    height: 7px;
+    transform: translate(-1px,1px);
+    box-shadow: 1px -1px 0 -1px var(--ms-face), 2px -2px 0 -1px black;
+  }
+  & :is(.main,.chat) > .caption > button.close::after {
+    height: 8px;
+    width: 9px;
+    background:
+      linear-gradient(45deg, transparent 40%, black 40% 60%, transparent 60%),
+      linear-gradient(-45deg, transparent 40%, black 40% 60%, transparent 60%);
+  }
+  & :is(.main,.chat) nav { background: var(--ms-face); color: #000 }
+  & :is(.main,.chat) nav button { padding-inline: 5px }
+  & :is(.main,.chat) nav button:is(:hover,:focus-visible) { background: var(--ms-highlight) }
+  & .main .brand {
+    border: none;
+    box-shadow: var(--ms-line);
+    background: var(--ms-face);
+    color: #000;
+    padding: 2px 4px 0;
+    height: 25px;
+  }
+  & .main .brand > img { height: 18px; width: auto }
+  & .main .brand span {
+    font: bold 12px Arial, sans-serif;
+    margin: 0;
+    letter-spacing: 0;
+  }
+  & .main .brand:has(button) { height: 23px }
+  & .main .brand:has(button) span { font-size: 11px }
+  & .main .login {
+    margin-top: 2px;
+    background: white;
+    box-shadow: var(--ms-sunken);
+    color: black;
+    padding-inline: 5px;
+  }
+  & .main .login:has([name=nickname]) .login-art {
+    min-height: 47px;
+    height: 55px;
+  }
+  & .main .login-art img { width: 46px }
+  & .main .login h1 {
+    font-size: 12px;
+    font-weight: bold;
+    color: #000;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #808080;
+  }
+  & .main .login :is(input,select),
+  & .main .find input {
+    box-shadow: var(--ms-sunken);
+    color: #000;
+    border: none;
+    padding: 3px 5px;
+    border-radius: 0;
+  }
+  & .main .login select {
+    appearance: auto;
+    background: white;
+    padding-right: 0;
+  }
+  & .main .login button.xp.primary { outline: 1px solid black }
+  & .main .login button.xp:focus-visible { outline: 1px dotted black; outline-offset: -4px }
+  & .main .login .link { color: #0000ee; text-decoration: underline }
+  & .main .login .explain { color: #404040 }
+  & .main .classic-actions {
+    grid-template-columns: repeat(4, 1fr);
+    box-shadow: var(--ms-line);
+    border-bottom: 1px solid #808080;
+    padding: 4px 2px 2px;
+  }
+  & .main .classic-actions b { display: none }
+  & .main .classic-actions button {
+    flex-direction: column;
+    padding: 2px 1px;
+    gap: 2px;
+  }
+  & .main .classic-actions button img {
+    width: 20px;
+    height: 20px;
+    image-rendering: pixelated;
+  }
+  & .main :is(.classic-actions,.brand,.quick) button:hover,
+  & .main .nick:hover,
+  & .chat :is(.toolbar,.format,.corner) button:hover {
+    background: none;
+    box-shadow: inset 1px 1px white, inset -1px -1px #808080;
+    border-color: transparent;
+    border-radius: 0;
+  }
+  & .main :is(.classic-actions,.brand,.quick) button:active,
+  & .main .nick:active,
+  & .chat :is(.toolbar,.format,.corner) button:active {
+    box-shadow: inset 1px 1px #808080, inset -1px -1px white;
+  }
+  & .main .profile {
+    background: var(--ms-face);
+    border-top: 1px solid #fff;
+    padding: 2px 4px;
+  }
+  & .main .profile > div { display: flex; align-items: center; justify-content: space-between }
+  & .main .profile .nick { flex: 1; min-width: 0 }
+  & .main .profile .nick b { color: #000; font-size: 11px }
+  & .main .quick { margin-top: 0; gap: 0; color: black }
+  & .main .roster aside { display: none }
+  & .main .list {
+    border: none;
+    box-shadow: var(--ms-sunken);
+    padding: 5px;
+  }
+  & .main .group { color: black }
+  & .main .find { order: 3; padding-inline: 2px }
+  & .main .find input::placeholder { color: #696969; font-style: normal }
+  & .main .msn-network, & .chat .statusline {
+    margin-top: 2px;
+    box-shadow: inset 1px 1px #808080, inset -1px -1px white;
+    color: #000;
+  }
+  & .main .ad { box-shadow: var(--ms-line) }
+  & .chat .toolbar {
+    background: var(--ms-face);
+    box-shadow: var(--ms-line);
+    color: #000;
+    height: 43px;
+    padding-block: 3px 0;
+  }
+  & .chat .toolbar > button img { height: 20px }
+  & .chat .conversation { margin-top: 2px; margin-left: 0 }
+  & .chat:not(.calling) .conversation { margin-right: 0 }
+  & .chat :is(.readbox,.msn-people,.compose) {
+    background: var(--ms-face);
+    border: none;
+  }
+  & .chat :is(.who,.format,.people-head) {
+    background: var(--ms-face);
+    box-shadow: var(--ms-line);
+    border-bottom: none;
+    color: #000;
+  }
+  & .chat :is(.log,.entry textarea,.ink) {
+    background-color: white;
+    border: none;
+    box-shadow: var(--ms-sunken);
+    padding: 5px;
+    border-radius: 0;
+  }
+  & .chat .entry { padding: 0; gap: 4px; background: var(--ms-face) }
+  & .chat .log .security { color: #5c5c5c; font-size: 11px }
+  @media (max-width:719px) {
+    & .win:is(.main,.chat) > .caption { height: 25px }
+    & .win:is(.main,.chat) > .caption > button { width: 24px; height: 20px }
+  }
+  @container contactos (max-height:310px) {
+    & .main .classic-actions button { flex-direction: row; justify-content: center }
+    & .main .classic-actions button img { width: 14px; height: 14px }
+  }
+}
+
+/* Los primeros dos lanzamientos aún no tenían la mariposa multicolor.
+   La barra de la versión 3 adapta el azul de MSN de 2000. */
+html:is([data-msn=msn10],[data-msn^=msn2]) {
+  & .main .brand > img, & .chat .corner > img { display: none }
+  & .main .brand span {
+    color: #142581;
+    font: bold 12px Tahoma, Retro, sans-serif;
+  }
+  & .main .login-art img { width: 35px }
+}
+html[data-msn=msn10] {
+  & .main .ad { display: none }
+  & .main .login { background: var(--ms-face); box-shadow: var(--ms-line) }
+  & .main .login .explain { color: #111 }
+  & .main .classic-actions button img { width: 16px; height: 16px }
+  & .main .classic-actions button { box-shadow: var(--ms-raised) }
+  & .main .classic-actions button:active { box-shadow: var(--ms-sunken) }
+}
+html[data-msn^=msn2] {
+  & .main .login h1 { color: #000080; border-color: #a8badc }
+  & .main .login { background: linear-gradient(#e0eafd, white 70px) }
+}
+html[data-msn^=msn3] {
+  & .main .brand > img { display: none }
+  & .main .brand {
+    background: linear-gradient(100deg, white 9%, #e1edff 60%, #aac5f2);
+    color: #1f367b;
+  }
+  & .main .login { background: #fff url('./assets/extra/msn-people.png') right 7px bottom 6px / 80px auto no-repeat }
+  & .main .login h1 { color: #1d4281; border-color: #94abda }
+  & .main .group { color: #162b68 }
+}
+
+/* La generación de .NET Messenger Service mantuvo la barra Luna de XP.
+   El bloque «Deseo…» queda debajo de los contactos y encima del banner. */
+html[data-msn^=msn4] {
+  --ms-panel: #e5edfb;
+  --ms-line: #9db1d3;
+  --ms-heading: #173978;
+  --ms-band: linear-gradient(#f9fbff, #d3e1f7);
+}
+html[data-msn^=win] {
+  --ms-panel: #ece9d8;
+  --ms-line: #aca899;
+  --ms-heading: #111;
+  --ms-band: linear-gradient(#f8f7ef, #ece9d8);
+}
+html[data-msn=msn50] {
+  --ms-panel: #d6e3f7;
+  --ms-line: #98afd4;
+  --ms-heading: #163e85;
+  --ms-band: linear-gradient(#fff, #e7f0ff 48%, #c9dbf7);
+}
+html:is([data-msn^=msn4],[data-msn^=win],[data-msn=msn50]) {
+  & .main > .client, & .chat > .client {
+    background: var(--ms-panel);
+  }
+  & .main .brand {
+    height: 29px;
+    background: var(--ms-band);
+    border-color: var(--ms-line);
+    padding: 0 7px;
+  }
+  & .main .brand span {
+    font: italic 15px Arial, sans-serif;
+    color: #143881;
+    margin-top: 2px;
+  }
+  & .main .login {
+    background: #fff url('./assets/extra/msn-people.png') right 8px bottom 8px / 88px auto no-repeat;
+    color: #111;
+  }
+  & .main .login .login-art { height: 73px; min-height: 55px }
+  & .main .login .login-art img { width: 52px }
+  & .main .login h1 {
+    color: #003d83;
+    font-size: 13px;
+    font-weight: bold;
+    border-bottom: 1px solid #c3d2e5;
+    padding-bottom: 6px;
+  }
+  & .main .login .link, & .main .classic-actions button, & .main .quick [data-act=inbox] {
+    color: #0000cc;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  & .main .login::after {
+    content: 'Microsoft  .NET';
+    font: italic bold 12px/18px Arial, sans-serif;
+    letter-spacing: -.45px;
+    align-self: flex-start;
+    margin: auto 0 0 6px;
+    color: #52628e;
+  }
+  & .main .login .explain { color: #535353 }
+  & .main .profile {
+    color: #111;
+    background: white;
+    border-bottom: 1px solid var(--ms-line);
+    padding: 5px 6px;
+  }
+  & .main .nick b { color: var(--ms-heading) }
+  & .main .nick:hover { border-color: var(--ms-line); background: #f2f7ff }
+  & .main .quick { margin-top: 1px }
+  & .main .quick [data-act=inbox]::after { content: ' mensajes nuevos' }
+  & .main .find { order: 1; height: 27px }
+  & .main .list { border: 1px solid var(--ms-line); border-top: 0 }
+  & .main .roster aside { padding-top: 5px; width: 29px }
+  & .main .roster aside button {
+    width: 26px;
+    height: 31px;
+    border-radius: 4px 0 0 4px;
+    margin: 0 0 2px;
+    background: var(--ms-band);
+    border-color: var(--ms-line);
+  }
+  & .main .roster aside button img { max-width: 20px; max-height: 20px }
+  & .main .roster aside .chosen { background: white; width: 27px }
+  & .main .roster aside button:hover { background: #fff2c8 }
+  & .main .group { color: var(--ms-heading) }
+  & .main .classic-actions {
+    order: 2;
+    background: white;
+    margin: 0 4px;
+    padding: 0 0 3px;
+    border: 1px solid var(--ms-line);
+    color: var(--ms-heading);
+    grid-template-columns: minmax(0,1fr);
+  }
+  & .main .classic-actions b {
+    background: var(--ms-band);
+    border-bottom: 1px solid var(--ms-line);
+    padding: 2px 7px;
+    margin-bottom: 1px;
+  }
+  & .main .classic-actions button {
+    padding: 1px 6px;
+    gap: 5px;
+    text-align: left;
+    min-height: 19px;
+  }
+  & .main .classic-actions button:hover, & .main .quick [data-act=inbox]:hover {
+    color: #e24a01;
+  }
+  & .main .ad img { outline-color: var(--ms-line) }
+  & .chat .toolbar {
+    border-bottom: 1px solid var(--ms-line);
+    padding-bottom: 1px;
+    background: var(--ms-band);
+    color: #111;
+  }
+  & .chat :is(.toolbar,.format,.corner) button:hover {
+    background: #fff2c6;
+    border-color: #cea958;
+  }
+  & .chat :is(.readbox,.compose,.msn-people) { border-color: #7f9db9 }
+  & .chat :is(.who,.format,.people-head) {
+    border-bottom: 1px solid var(--ms-line);
+    background: var(--ms-band);
+    color: var(--ms-heading);
+  }
+  & .chat .sendbox button {
+    background: linear-gradient(#fff, #f7f6f2 65%, #e0dcca);
+    color: #000;
+    border-radius: 3px;
+    border-color: #003c74;
+  }
+  & .chat .sendbox button:hover { box-shadow: inset 0 0 0 2px #ffcf73 }
+  & .chat .sendbox button:active { background: #dfdfd7; box-shadow: inset 1px 1px 2px #a9a69d }
+  @container contactos (max-height:490px) {
+    & .main .classic-actions { grid-template-columns: repeat(2,minmax(0,1fr)) }
+    & .main .classic-actions b { grid-column: 1 / -1 }
+    & .main .classic-actions button { padding-inline: 3px; gap: 3px }
+  }
+  @container contactos (max-height:330px) {
+    & .main .classic-actions {
+      grid-template-columns: repeat(4,minmax(0,1fr));
+      padding: 0;
+    }
+    & .main .classic-actions button { justify-content: center; min-height: 24px }
+    & .main .classic-actions button span, & .main .classic-actions b {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+    }
+    & .main .profile { padding-block: 2px }
+  }
+}
+html[data-msn^=msn4] {
+  & .main .brand { background: linear-gradient(93deg,white, #f3f7ff 41%, #b3cdef) }
+  & .main .login { border: 1px solid #a4bddc; margin: 3px }
+  & .main .group { font-weight: normal }
+  & .main .classic-actions { margin-left: 29px; margin-right: 0 }
+  & .main .find { padding-left: 29px }
+}
+html[data-msn^=win] {
+  & .main .brand { background: #fff; height: 34px; gap: 3px }
+  & .main .brand > img, & .main .ad, & .chat .corner > img { display: none }
+  & .main .brand span {
+    color: #25528a;
+    letter-spacing: -.7px;
+    font: 16px/1 'Trebuchet MS',Arial,sans-serif;
+  }
+  & .main .login {
+    background: linear-gradient(#fff 81%, #e8f0fa);
+    border-top: 3px solid #ef9e32;
+  }
+  & .main .login::after { color: #424242 }
+  & .main .profile { background: var(--ms-panel) }
+  & .main .msn-network { border-top: 1px solid #fff; color: #333 }
+  & .main .classic-actions { margin: 0 3px 3px }
+  & .main .classic-actions b { background: #d4dfef; color: #0b2a62 }
+  & .main .list { margin-right: 3px }
+  & .main .roster aside button:not(.chosen) { background: #dfdfd8 }
+  & .main .roster aside button:hover { background: #ffffe1 }
+  & .chat .toolbar { height: 44px; background: var(--ms-panel) }
+  & .chat .toolbar > button img { height: 21px }
+  & .chat :is(.who,.format) { background: var(--ms-panel) }
+}
+html[data-msn=msn50] {
+  & .main .brand {
+    height: 35px;
+    color: #123675;
+    background:
+      radial-gradient(ellipse at 90% 132%, #fafcff 24%, #e5efff 25%, transparent 27%),
+      linear-gradient(150deg,#fff,#cfdef6);
+  }
+  & .main .login {
+    margin-left: 25px;
+    border-left: 1px solid var(--ms-line);
+    background:
+      url('./assets/extra/msn-people.png') right 5px bottom 10px / 108px auto no-repeat,
+      linear-gradient(#f1f6ff, #fff 84px);
+  }
+  & .main .profile {
+    background: linear-gradient(105deg,#fefeff,#eaf2ff);
+    margin-left: 29px;
+    border-left: 1px solid var(--ms-line);
+  }
+  & .main .classic-actions { margin: 0 0 0 29px }
+  & .main .find { padding-left: 29px }
+  & .main .classic-actions b { color: #104695 }
+  & .main .list { background: white url('./assets/extra/msn-people.png') right 4px bottom 5px / 65px auto no-repeat }
+  & .chat .toolbar { height: 53px }
+  & .chat .toolbar > button img { height: 26px }
+}
+
+/* La serie 6 estrenó imágenes para mostrar en la conversación y paneles
+   metalizados. Las revisiones 6.1 y 6.2 conservan esa distribución. */
+html[data-msn=msn60] {
+  --ms-paper: #dce5f8;
+  --ms-horizon: #bccdea;
+  --ms-fade: #f0f3fd;
+  --ms-edge: #7b90b7;
+  --ms-divider: #b0bfdf;
+  --ms-text: #1e3676;
+  --ms-radius: 4px;
+}
+html[data-msn=msn61] {
+  --ms-paper: #dfe8f9;
+  --ms-horizon: #b3c8f0;
+  --ms-fade: #eaf3ff;
+  --ms-edge: #7999c7;
+  --ms-divider: #a8bfdf;
+  --ms-text: #163775;
+  --ms-radius: 5px;
+}
+html[data-msn=msn62] {
+  --ms-paper: #e2ebfc;
+  --ms-horizon: #c6d7fa;
+  --ms-fade: #f3f7ff;
+  --ms-edge: #7896c9;
+  --ms-divider: #acbfe3;
+  --ms-text: #163575;
+  --ms-radius: 6px;
+}
+html:is([data-msn=msn60],[data-msn=msn61],[data-msn=msn62]) {
+  --ms-silver: linear-gradient(#fff, var(--ms-fade) 38%, var(--ms-paper) 62%, var(--ms-horizon));
+  --ms-chat-top:
+    radial-gradient(ellipse 67% 43% at 86% 105%, #fff9 52%, #fff3 54%, transparent 60%),
+    linear-gradient(#f9fbff, var(--ms-paper) 32%, var(--ms-horizon) 71%, var(--ms-paper));
+  & .main > .client {
+    container: contactos / size;
+    background: linear-gradient(#edf4ff, var(--ms-horizon) 140px, var(--ms-paper) 83%, var(--ms-fade));
+  }
+  & .main .brand {
+    background: linear-gradient(#fff, var(--ms-fade) 44%, var(--ms-paper));
+    color: var(--ms-text);
+    border-color: var(--ms-divider);
+    height: 31px;
+  }
+  & .main .brand span { font: italic 16px Arial, sans-serif; letter-spacing: -.5px }
+  & .main .login {
+    color: #111;
+    background:
+      url('./assets/extra/login-bg.png') bottom right no-repeat,
+      linear-gradient(160deg,#fff 27%, var(--ms-fade) 63%, var(--ms-horizon));
+    padding-top: 9px;
+  }
+  & .main .login-art { height: 90px }
+  & .main .login .login-art img { width: 61px }
+  & .main .login h1 {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--ms-text);
+    letter-spacing: -.2px;
+  }
+  & .main .login .link { color: #133f98; text-decoration: underline }
+  & .main .login .explain { color: #375071 }
+  & .main .profile {
+    height: 59px;
+    padding: 3px 7px;
+    margin: 4px 5px 0;
+    background: linear-gradient(120deg,#fff, var(--ms-fade) 71%, var(--ms-paper));
+    border: 1px solid var(--ms-divider);
+    border-radius: var(--ms-radius);
+    box-shadow: inset 0 0 0 1px #fff9, 0 1px #fff8;
+  }
+  & .main .profile .myavatar {
+    width: 48px;
+    height: 48px;
+    background: var(--ms-silver);
+    border-color: var(--ms-edge);
+    border-radius: 3px;
+  }
+  & .main .profile .myavatar img { width: 42px; height: 42px }
+  & .main .profile .nick { color: #111 }
+  & .main .profile .nick b { color: var(--ms-text); font-size: 12px }
+  & .main .quick { gap: 3px; margin-top: 3px }
+  & .main .quick [data-act=inbox] { color: #113984 }
+  & .main .quick [data-act=inbox]::after { content: ' mensajes nuevos' }
+  & .main .quick [data-act=inbox]:hover { text-decoration: underline }
+  & .main .msn-network {
+    order: 3;
+    flex: none;
+    background: var(--ms-silver);
+    color: var(--ms-text);
+    font-size: 11px;
+    padding: 2px 5px;
+    border-width: 1px 0 0;
+    border-top-color: var(--ms-divider);
+  }
+  & .main .find { height: 29px; padding-inline: 34px 7px }
+  & .main .find input { border-color: var(--ms-edge); border-radius: 1px }
+  & .main .list {
+    background: #fff url('./assets/extra/msn-people.png') bottom 3px right 3px / 78px auto no-repeat;
+    border-color: var(--ms-edge);
+    box-shadow: inset 1px 1px 2px #8393b533, 0 1px #fff;
+    border-radius: var(--ms-radius);
+  }
+  & .main .list .group { color: var(--ms-text) }
+  & .main .roster aside {
+    width: 34px;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  & .main .roster aside button {
+    flex: none;
+    height: 35px;
+    width: 29px;
+    border-color: var(--ms-edge);
+    background: linear-gradient(115deg,#fff, var(--ms-paper) 64%, var(--ms-horizon));
+    box-shadow: inset 1px 1px #fff;
+    border-radius: var(--ms-radius) 0 0 var(--ms-radius);
+  }
+  & .main .roster aside button:hover { background: linear-gradient(#fff6db,#ffd883) }
+  & .main .roster aside button.chosen { width: 31px; background: white }
+  & .main .ad { height: 60px }
+  & .main .ad img { outline-color: var(--ms-edge) }
+  & .chat > .client {
+    background: linear-gradient(var(--ms-paper),var(--ms-fade) 55%,var(--ms-paper));
+  }
+  & .chat .toolbar {
+    background: var(--ms-chat-top);
+    color: var(--ms-text);
+    border-bottom: 1px solid var(--ms-divider);
+    box-shadow: inset 0 -1px #fff;
+    height: 57px;
+    padding-block: 1px 3px;
+  }
+  & .chat .toolbar > button { gap: 1px; border-radius: var(--ms-radius) }
+  & .chat .toolbar > button img { height: 28px }
+  & .chat :is(.toolbar,.format,.corner) button:hover {
+    background: linear-gradient(#fff9,#fafcff99 47%,#bfd6f888);
+    border-color: var(--ms-edge);
+    box-shadow: inset 0 0 0 1px #fffb;
+  }
+  & .chat .conversation { gap: 5px 6px }
+  & .chat :is(.readbox,.compose,.msn-people,.display) {
+    border-radius: var(--ms-radius);
+    border-color: var(--ms-edge);
+    box-shadow: 0 1px #fff, inset 0 0 1px #7795c978;
+  }
+  & .chat :is(.who,.format,.people-head) {
+    color: var(--ms-text);
+    border-bottom: 1px solid var(--ms-divider);
+    background: var(--ms-silver);
+  }
+  & .chat .who { height: 25px }
+  & .chat .display {
+    background: linear-gradient(134deg,#fff, var(--ms-fade) 24%, var(--ms-horizon));
+    box-shadow: inset 0 0 0 1px #fff, 0 1px #fff;
+  }
+  & .chat .display .portrait { outline-color: var(--ms-divider) }
+  & .chat .display:hover { border-color: #205897 }
+  & .chat .sendbox button {
+    background: var(--ms-silver);
+    border-color: var(--ms-edge);
+    border-radius: 3px;
+    color: var(--ms-text);
+  }
+  & .chat .sendbox button:hover {
+    background: linear-gradient(#fff,#fff5cf 56%,#ffd573);
+    border-color: #b38835;
+  }
+  & .chat .sendbox button:active { box-shadow: inset 1px 1px 2px #0003 }
+  & .chat .statusline { color: #304664 }
+  @media (min-width:720px) {
+    & .main .list :is(.friend,.group) { height: 21px }
+  }
+  @container contactos (max-height:405px) {
+    & .main .login .login-art, & .main .ad { display: none }
+    & .main .login .signin { margin-top: 18px }
+  }
+}
+html[data-msn=msn60] {
+  & .main .brand { border-bottom: 0 }
+  & .main .login { border-top: 1px solid var(--ms-edge) }
+  & .main .login h1 { font-size: 13px }
+  & .main .profile {
+    margin: 0 3px;
+    height: 54px;
+    border-radius: 0;
+    border-width: 1px 0;
+  }
+  & .main .profile .myavatar { width: 43px; height: 43px }
+  & .main .profile .myavatar img { width: 37px; height: 37px }
+  & .main .list { background: white; border-radius: 2px }
+  & .chat .toolbar { background: var(--ms-silver); height: 54px }
+  & .chat .toolbar > button img { height: 26px }
+  & .chat .sendbox button { color: #111; font-weight: normal }
+}
+html[data-msn=msn61] {
+  & .main .profile { border-radius: 2px 2px 6px 6px }
+  & .main .group { color: #0b347a }
+  & .main .login {
+    background:
+      url('./assets/extra/msn-people.png') right 2px bottom 6px / 125px auto no-repeat,
+      linear-gradient(#fff, #f7faff 40%, #d7e6ff);
+  }
+  & .chat .toolbar { border-bottom-color: var(--ms-edge) }
+  & .chat .readbox { border-radius: 5px 5px 2px 2px }
+}
+html[data-msn=msn62] {
+  & .main .profile { background: linear-gradient(#fff, #f6faff 53%, #e1edff) }
+  & .main .list { border-radius: 4px }
+  & .main .list .group { margin-top: 4px }
+  & .chat .toolbar {
+    background:
+      url('./assets/original/toolbar-end.png') right top no-repeat,
+      var(--ms-chat-top);
+  }
+  & .chat .display { border-radius: 7px }
+}
+
+/* La edición 7.0 incorporó el mensaje personal, música, guiños y
+   escritura a mano. El arte de 7.5 sigue siendo el de la hoja base. */
+html[data-msn=msn70] {
+  & .main > .client {
+    background: linear-gradient(#fff, #cedff8 18%, #dbe8fc 76%, #f9fcff);
+  }
+  & .main .brand {
+    height: 33px;
+    padding-left: 8px;
+    color: #153e88;
+    background: linear-gradient(#fff 12%, #e5effe 68%, #d7e5fc);
+    border-color: #b4cbec;
+  }
+  & .main .brand span { font-size: 16px }
+  & .main .login {
+    background:
+      url('./assets/extra/login-bg.png') bottom right no-repeat,
+      linear-gradient(#f9fcff, #fff 30%, #ecf3ff 57%, #d2e3fc);
+  }
+  & .main .login h1 { font-size: 14px; color: #153f80; font-weight: bold }
+  & .main .profile {
+    background: linear-gradient(#fff,#f5f9ff 48%, #dfeaff);
+    border: 1px solid #a6bfdf;
+    box-shadow: inset 0 0 0 1px #fff, 0 1px #f6f9ff;
+    margin: 4px 5px 0;
+    padding: 4px 7px;
+    height: 68px;
+  }
+  & .main .profile .myavatar {
+    background: linear-gradient(123deg,#fff,#dceaff);
+    border-color: #7c9ecb;
+  }
+  & .main .nick b { color: #12387a }
+  & .main .personal { color: #475e84 }
+  & .main .msn-network {
+    order: 2;
+    font-size: 11px;
+    background: linear-gradient(#f0f6ff,#dce9ff);
+    padding: 2px 7px;
+    border-bottom: 0;
+  }
+  & .main .list {
+    background-image: url('./assets/extra/msn-people.png'),linear-gradient(175deg, #fff 70%,#eff5ff);
+    background-size: 70px auto,100% 100%;
+    border-color: #8aa8d3;
+  }
+  & .main .list .group { color: #194586 }
+  & .main .roster aside .chosen { border-color: #8aa8d3 }
+  & .chat > .client {
+    background:
+      url('./assets/extra/main-background.png') bottom right / 100% auto no-repeat,
+      linear-gradient(#d6e6ff,#eef5ff);
+  }
+  & .chat .toolbar { color: #184585; border-bottom: 1px solid #b3c9ea }
+  & .chat .conversation { gap: 6px 7px }
+  & .chat :is(.readbox,.compose,.msn-people) { border-color: #819cc8; border-radius: 5px }
+  & .chat :is(.who,.format) {
+    background: linear-gradient(#fff 4%,#eff6ff 44%, #d7e6fc);
+    border-bottom: 1px solid #aec6eb;
+  }
+  & .chat .display {
+    background: linear-gradient(135deg,#fff,#edf5ff 29%,#bdd5f6);
+    border-color: #7297cc;
+  }
+  & .chat .tabs { background: #e6efff }
+}
+
+
+/* The minor revision shares the generation CSS; these details distinguish supported variants. */
+html:is([data-msn-revision=msn35],[data-msn-revision=msn36]) .main .quick [data-act=inbox] {color:#000080;text-decoration:underline;font:11px Tahoma,Arial,sans-serif}
+html[data-msn-revision=msn45] .main .brand {background:linear-gradient(90deg,#fff 30%,#b4d3fa)}
+html[data-msn-revision=win40] .main .win.main .brand {border-bottom:2px solid #ee9d37}
+html[data-msn-revision^=win5] :is(.main .brand,.chat .who) {background:linear-gradient(white,#eef3fa)}

@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pruebas del escritorio retro</title>
+<style>
+  body{margin:12px;background:#edf3fa;color:#183352;font:14px system-ui}
+  header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  button{font:inherit;padding:6px 12px;cursor:pointer}
+  output{font-weight:bold}
+  #checks{display:flex;flex-wrap:wrap;gap:4px 12px;margin:10px 0;color:#15643b}
+  [data-state=error]{color:#aa1919}
+  main{overflow:hidden;margin:auto}
+  iframe{border:none;transform-origin:top left;display:block}
+</style>
+<header><button id="run">Probar escritorio</button><span id="mode"></span>
+  <output id="result" aria-live="polite">Listo para probar</output></header>
+<div id="checks"></div>
+<main><iframe title="Escritorio en prueba" width="1360" height="840"></iframe></main>
+<script>
+  'use strict'
+  const params = new URLSearchParams(location.search)
+  const page = params.has('portable') ? './local.html' : './index.html'
+  const only = (params.get('only') || '').split(',').filter(Boolean)
+  const frame = document.querySelector('iframe'), run = document.querySelector('#run')
+  const output = document.querySelector('#result'), checks = document.querySelector('#checks')
+  document.querySelector('#mode').textContent = page + (only.length ? ' · ' + only.join(', ') : '')
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms))
+  const doc = () => frame.contentDocument
+  const all = s => [...doc().querySelectorAll(s)]
+  const find = s => doc().querySelector(s)
+  const assert = (ok, message) => { if (!ok) throw Error(message) }
+  function get(s) {
+    const item = find(s)
+    assert(item, 'Falta ' + s)
+    return item
+  }
+  function click(s) {
+    const item = get(s)
+    assert(!item.disabled, 'Control deshabilitado ' + s)
+    item.click()
+  }
+  function scale() {
+    const factor = Math.min(1, document.body.clientWidth / frame.width)
+    frame.style.transform = 'scale(' + factor + ')'
+    frame.parentElement.style.width = frame.width * factor + 'px'
+    frame.parentElement.style.height = Math.ceil(frame.height * factor) + 'px'
+  }
+  function size(mobile) {
+    frame.width = mobile ? 390 : 1360
+    frame.height = mobile ? 844 : 840
+    scale()
+  }
+  window.addEventListener('resize', scale)
+  // Cada ejecución tiene su propio almacenamiento temporal dentro del iframe.
+  async function load() {
+    await new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => reject(Error('No cargó ' + page)), 15000)
+      frame.onload = () => {
+        clearTimeout(timeout)
+        try {
+          const data = new Map()
+          Object.defineProperty(frame.contentWindow, 'localStorage', { configurable:true, value:{
+            get length(){return data.size},
+            key:i=>[...data.keys()][i] ?? null, getItem:k=>data.get(String(k)) ?? null,
+            setItem:(k,v)=>data.set(String(k),String(v)), removeItem:k=>data.delete(String(k)), clear:()=>data.clear()
+          }})
+          click('[data-welcome=guest]')
+          resolve()
+        } catch (e) { reject(e) }
+      }
+      frame.src = page + '?view=desktop'
+    })
+    await wait(620)
+    get('.shortcuts')
+    assert(!find('#welcome, #tray .net-online, .main, .fotolog'), 'El escritorio debe comenzar sin conexión ni ventanas')
+  }
+  async function connect() {
+    if (find('#tray .net-online')) return
+    click(find('#tray [data-act=network]') ? '#tray [data-act=network]' : '[data-act=network]')
+    click('.dialup input[value=fast]')
+    click('.dialup [data-net=connect]')
+    await wait(900)
+    get('#tray .net-online')
+    assert(!find('.main .friend'), 'No debe iniciar sesión automáticamente')
+  }
+  function fits(selector) {
+    const el = get(selector), {left, right, width} = el.getBoundingClientRect()
+    const viewport = Number(frame.width)
+    assert(frame.contentWindow.innerWidth === viewport && doc().documentElement.scrollWidth <= viewport,
+      'El escritorio desborda ' + viewport + ' px')
+    assert(width > 0 && left >= -1 && right <= viewport + 1,
+      selector + ' fuera de pantalla (' + Math.round(left) + ' a ' + Math.round(right) + ' px)')
+  }
+  const localGames = ['solitario', 'mines', 'pinball']
+  function launchShortcut(id) {
+    const button = get('.shortcut[data-act="' + id + '"]')
+    button.click()
+    button.dispatchEvent(new frame.contentWindow.MouseEvent('dblclick', {bubbles:true, cancelable:true, detail:2}))
+  }
+  function gamesMenu() {
+    click('#start')
+    click('#popup [data-start-menu=programs]')
+    fits('#start-programs:not([hidden])')
+    click('#popup [data-start-menu=games]')
+    fits('#start-games:not([hidden])')
+  }
+  function openApp(id, name = id) {
+    if (localGames.includes(id)) {
+      assert(!find('.shortcut[data-act="' + id + '"]'), 'Juego local visible en el escritorio ' + id)
+      gamesMenu()
+      click('#start-games [data-act="' + id + '"]')
+    } else launchShortcut(id)
+    fits('.win.active.' + name)
+  }
+  function closeApp(name) {
+    click('.win.' + name + ' .caption [data-act=close]')
+    assert(!find('.win.' + name), 'No se cerró ' + name)
+  }
+  function restore(name) {
+    click('.win.' + name + ' .caption [data-act=min]')
+    get('.win.minimized.' + name)
+    click('#tasks [data-act=restore][data-val="' + name + '"]')
+    get('.win.active.' + name + ':not(.minimized)')
+  }
+  function menuBounds(container, footer) {
+    const nav = get(container + ' nav').getBoundingClientRect()
+    const links = all(container + ' nav > *')
+    const last = links.at(-1).getBoundingClientRect()
+    assert(nav.bottom >= last.bottom - 1 && get(footer).getBoundingClientRect().top > last.bottom,
+      'El menú se superpone con el pie de ' + container)
+    for(const item of links) {
+      const r = item.getBoundingClientRect()
+      assert(r.width && r.height && item.contains(doc().elementFromPoint(r.left + r.width/2,r.top + r.height/2)),
+        'Control tapado ' + item.textContent)
+    }
+  }
+  // Usar el centro de cada rótulo de las capturas, sin depender del CSS de los botones.
+  function csBounds(skin) {
+    const art = get('.cs-home[data-skin="' + skin + '"] .cs-art').getBoundingClientRect()
+    const [width, height, labels] = skin === '16'
+      ? [1200, 674, [
+          ['play',84,470], ['servers',90,497], ['change',87,550], ['options',65,576], ['exit',48,602]
+        ]]
+      : [640, 480, [
+          ['console',108,196], ['options',142,279], ['play',108,335], ['change',121,363],
+          ['readme',117,391], ['manual',122,419], ['exit',93,446], ['min',602,19], ['close',620,19]
+        ]]
+    assert(art.width > 0 && Math.abs(art.width / art.height - width / height) < 0.01, 'Proporción de CS ' + skin)
+    for (const [action,x,y] of labels) {
+      const attr = ['min','close'].includes(action) ? 'data-act' : 'data-cs'
+      const item = get('.cs-art [' + attr + '="' + action + '"]')
+      const hit = doc().elementFromPoint(art.left + x * art.width / width, art.top + y * art.height / height)
+      assert(!item.disabled && item.contains(hit), 'Rótulo de CS ' + skin + ' fuera de su botón ' + action)
+    }
+  }
+  function csSkin(skin) {
+    click('.cs-art [data-cs=change]')
+    fits('.cs-skins [data-skin-choice="13"]')
+    fits('.cs-skins [data-skin-choice="16"]')
+    click('.cs-skins [data-skin-choice="' + skin + '"]')
+    csBounds(skin)
+  }
+  async function messenger() {
+    openApp('home', 'main')
+    if (find('.login')) {
+      const email = get('.login [name=email]')
+      assert(email.value.trim(), 'Correo de demostración')
+      get('.login input[name=password]:disabled')
+      const idle=get('.login-art img')
+      await idle.decode()
+      assert(idle.naturalWidth===141 && !find('.signin'),'La imagen estática de MSN no cargó')
+      click('.login [type=submit]')
+      await wait(2400)
+    }
+    get('.main .friend')
+  }
+  const addr = () => get('#fl-addr').value
+  const fl = action => click('[data-fl="' + action + '"]')
+  const tests = {
+    async conexion() {
+      assert(!find('.shortcut[data-act=flog]'), 'El acceso a Fotolog debe estar en Internet Explorer')
+      click('.shortcut[data-act=ie]')
+      assert(!find('.fotolog, .dialup'), 'Un clic debe seleccionar el acceso sin abrirlo')
+      const icon=get('.shortcut[data-act=ie]')
+      icon.focus()
+      const css=frame.contentWindow.getComputedStyle(icon)
+      assert(css.outlineStyle==='none' && css.backgroundColor==='rgba(0, 0, 0, 0)', 'Recuadro de selección de escritorio')
+      openApp('notepad')
+      closeApp('notepad')
+      await connect()
+    },
+    async inicio() {
+      await messenger()
+      restore('main')
+      click('#start')
+      fits('#popup.xpstart')
+      assert(!/Fotolog|MSN Messenger/.test(get('#popup').textContent),'Inicio mezclado con aplicaciones sociales')
+      click('#start')
+      assert(!find('#popup'),'Inicio debería cerrarse al repetir el clic')
+      closeApp('main')
+      gamesMenu()
+      click('#start-games [data-act=online-games]')
+      const online=all('.net-launch article a[target="_blank"][rel~=noopener][rel~=noreferrer]')
+      assert(new Set(online.map(a=>a.href)).size===9,'Nueve enlaces de Juegos en Internet')
+      click('.net-launch [data-act=mines]')
+      get('.win.active.mines')
+      closeApp('mines')
+      closeApp('online-games')
+    },
+    async fotolog() {
+      await messenger()
+      openApp('ie', 'fotolog')
+      get('.fotolog [aria-busy=true]')
+      await wait(240)
+      assert(!find('.fotolog [aria-busy=true]'), 'Carga rápida de la página')
+      restore('fotolog')
+      const first = addr()
+      click('.fl-pager [aria-label="Foto anterior"]')
+      const older = addr()
+      assert(older !== first, 'Foto anterior')
+      click('.fl-pager [aria-label="Foto siguiente"]')
+      assert(addr() === first, 'Foto siguiente')
+      fl('enlarge')
+      get('.fl-zoom[open] .fl-expanded')
+      fl('older')
+      assert(addr() === older, 'Visor anterior')
+      fl('newer')
+      assert(addr() === first, 'Visor siguiente')
+      fl('unzoom')
+      assert(!find('.fl-zoom[open]'), 'Visor abierto')
+      fl('comments')
+      assert(get('.fl-guest article p').textContent.trim(), 'Comentario vacío')
+      click('.fl-guest article b a')
+      assert(addr() !== first, 'Perfil del comentario')
+      fl('back')
+      assert(addr() === first, 'Atrás')
+      click('.fl-msn [data-fl=msn]')
+      get('.chat.active .log')
+      closeApp('chat')
+      closeApp('fotolog')
+      closeApp('main')
+    },
+    buscar() {
+      openApp('ie', 'fotolog')
+      fl('to:portal')
+      get('.ie-portal .portal-search')
+      fl('back')
+      fl('to:miembros')
+      const nick = get('.fl-tile b').textContent.trim()
+      get('.fl-form input[name=term]').value = nick
+      click('.fl-form [type=submit]')
+      assert(addr().includes('/buscar/') && get('.fl-directory h1').textContent.includes(nick), 'Búsqueda')
+      click('.fl-directory .fl-tile')
+      get('.fl-big')
+      closeApp('fotolog')
+    },
+    async google() {
+      openApp('ie','fotolog')
+      const first=addr()
+      get('#fl-addr').value='google.com'
+      get('.ie-location').requestSubmit()
+      const search = get('form.g09-form')
+      get('.g09-form input[name=q]').value='Córdoba Argentina'
+      assert(search.target==='_blank' && search.action==='https://www.google.com/search' &&
+        new frame.contentWindow.FormData(search).get('q')==='Córdoba Argentina','Búsqueda de Google Argentina')
+      fl('back')
+      assert(addr()===first,'Atrás a Fotolog')
+      fl('forward')
+      assert(addr().includes('google.com'),'Adelante a Google')
+      fl('back')
+      fl('search')
+      get('.g09-form [name=q]')
+      await wait(270)
+      assert(get('.g09-logo img').naturalWidth===276,'No cargó el logotipo de 2009')
+      closeApp('fotolog')
+    },
+    async winamp(){
+      openApp('winamp')
+      const invisible=el=>frame.contentWindow.getComputedStyle(el).display==='none'
+      assert(invisible(get('.winamp .caption')) && invisible(get('.winamp .grip')), 'Marco exterior de Winamp')
+      for(let i=0;i<75 && (find('.wa-loading')|| !find('.wa-frame')?.style.clipPath?.startsWith('path'));i++)await wait(100)
+      assert(!find('.wa-loading') && get('.wa-frame').style.clipPath.startsWith('path'),find('.wa-loading')?.textContent||'Ventanas de Webamp')
+      assert(!get('.wa-frame').sandbox.contains('allow-same-origin'),'Aislamiento de Winamp')
+      restore('winamp')
+      closeApp('winamp')
+    },
+    async wmp() {
+      click('#start')
+      click('#popup [data-start-menu=programs]')
+      get('#start-programs [data-act=winamp]')
+      get('#start-programs [data-act=wmp]')
+      click('#start')
+      openApp('wmp')
+      const host = frame.contentWindow
+      const audio = get('.win.wmp audio')
+      const rows = () => all('.wmp-list .wmp-item')
+      const active = () => rows().findIndex(row => row.getAttribute('aria-current') === 'true')
+      const control = name => click('.wmp-buttons [data-do="' + name + '"]')
+      // Winamp usa este mismo catálogo y agrega una novena pista original al final.
+      const {radioTracks} = await import('./js/radio.js')
+      const expected = radioTracks.map(track => track.artist + ' - ' + track.title)
+      expected.push('Retro Club - Sierras al atardecer')
+      assert(expected.length === 9 && rows().length === 9 && rows().every((row,i) =>
+        row.querySelector(':scope > span').textContent.trim() === expected[i]), 'Lista compartida con Winamp')
+      const initial = active()
+      assert(initial >= 0 && !find('.wmp-apple iframe'), 'Selección inicial de Windows Media Player')
+      control('next')
+      assert(active() === (initial + 1) % 9, 'Pista siguiente')
+      control('prev')
+      assert(active() === initial, 'Pista anterior')
+      const volume = get('.wmp-volume')
+      volume.value = '38'
+      volume.dispatchEvent(new host.Event('input',{bubbles:true}))
+      assert(Math.abs(audio.volume - .38) < .001, 'Volumen del reproductor')
+      // Solo se lee una pista incluida, también en la edición portable.
+      const source = host.__assets?.['music/sierras.mp3'] || './assets/music/sierras.mp3'
+      const response = await host.fetch(source)
+      const sample = await response.blob()
+      assert(response.ok && sample.size > 0, 'No está disponible el MP3 local')
+      const transfer = new host.DataTransfer()
+      transfer.items.add(new host.File([sample], 'prueba-local.mp3', {type:'audio/mpeg'}))
+      const input = get('.win.wmp input[type=file]')
+      input.files = transfer.files
+      input.dispatchEvent(new host.Event('change',{bubbles:true}))
+      for(let i=0;i<30 && rows().length<10;i++) await wait(50)
+      assert(rows().length === 10 && active() === 9 && rows()[9].textContent.includes('prueba-local') &&
+        audio.src.startsWith('blob:'),
+        'La canción de la PC debe reproducirse desde una dirección local')
+      control('stop')
+      restore('wmp')
+      assert(get('.win.wmp audio') === audio && active() === 9 && rows().length === 10,
+        'Se perdió la lista al restaurar Windows Media Player')
+      click('.wmp-tabs [data-tab=apple]')
+      const embed = get('.wmp-apple .wmp-embed iframe')
+      const link = get('.wmp-apple a')
+      assert(new URL(embed.src).hostname === 'embed.music.apple.com' && link.hostname === 'music.apple.com' &&
+        [embed.src,link.href].every(url => url.includes('pl.4a220c0141ae47569d4746d37926bc24')),
+        'Lista de Andrés Calamaro en Apple Music')
+      click('.wmp-tabs [data-tab=now]')
+      assert(!find('.wmp-apple iframe') && active() === 9, 'No se cerró el panel de Calamaro')
+      closeApp('wmp')
+      assert(audio.paused && !audio.isConnected, 'Windows Media Player sigue abierto')
+      return '9 temas y 1 archivo local'
+    },
+    async juegosSinMarcar() {
+      if (find('#tray .net-online')) {
+        click('#tray .net-online')
+        click('[data-net=disconnect]')
+      }
+      get('#tray .net-offline')
+      gamesMenu()
+      click('#start-games [data-act=online-games]')
+      get('.online-games .net-launch')
+      assert(!find('.dialup'), 'Juegos en Internet no debe pedir marcar')
+      closeApp('online-games')
+      click('#start')
+      click('#popup [data-start-menu=programs]')
+      click('#start-programs [data-act=duke]')
+      const dos = get('.duke.active iframe')
+      assert(!find('.dialup, #tray .net-online'), 'Duke pidió conexión desde Inicio')
+      await connect()
+      openApp('ie','fotolog')
+      click('#tray .net-online')
+      click('[data-net=disconnect]')
+      get('#tray .net-offline')
+      assert(!find('.fotolog'), 'Explorer sigue conectado')
+      assert(get('.duke iframe') === dos,'La desconexión de XP interrumpió la partida')
+      closeApp('duke')
+    },
+    externos() {
+      if (find('#tray .net-online')) {
+        click('#tray .net-online')
+        click('[data-net=disconnect]')
+      }
+      const ids = all('.shortcut.game-ext').map(b => b.dataset.act)
+      click('#start')
+      click('#popup [data-start-menu=programs]')
+      fits('#start-programs:not([hidden])')
+      assert(ids.length === 7 && !find('[data-act=moh]'), 'Catálogo de juegos del escritorio y de Inicio')
+      for (const id of ['cs','gta','duke','commandos','aoe','redalert','ut']) {
+        assert(ids.includes(id), 'Falta ' + id)
+        get('#start-programs [data-act="' + id + '"]')
+      }
+      click('#start')
+      let count = 0
+      for (const id of ids) {
+        openApp(id)
+        assert(!find('.dialup') && find('#tray .net-offline'), 'Pidió conexión para ' + id)
+        if (id === 'cs') {
+          csBounds('16')
+          // El almacenamiento de load() es temporal. Solo se leen los destinos de las partidas.
+          const play = get('.cs-home a[data-cs=play][target="_blank"][rel~=noopener][rel~=noreferrer]')
+          const original = play.href
+          assert(original === 'https://game.play-cs.com/en/de_dust2/27030/br' &&
+            play.title.includes('MIXBR'), 'Sala inicial de PLAY-CS')
+          assert(!find('.cs iframe'), 'Se cargó el juego antes de iniciar la partida')
+          click('[data-cs=options]')
+          get('.cs-options:not([hidden]) input[value=tab]:checked')
+          click('.cs-options input[value=inside]')
+          click('[data-cs=apply]')
+          click('[data-cs=options]')
+          get('.cs-options input[value=inside]:checked')
+          click('.cs-options input[value=tab]')
+          click('[data-cs=apply]')
+          click('[data-cs=servers]')
+          const choices = all('.cs-servers .cs-list button'), urls = new Set()
+          const connect = get('.cs-servers a[data-cs=connect][target="_blank"][rel~=noopener][rel~=noreferrer]')
+          const other = choices.find(b => b.textContent.includes('ARGENTINA'))
+          assert(other && connect.href === original, 'Selección inicial de servidores')
+          for (const option of choices) {
+            option.click()
+            assert(option.getAttribute('aria-pressed') === 'true' &&
+              connect.origin === 'https://game.play-cs.com', 'Servidor ajeno a PLAY-CS')
+            urls.add(connect.href)
+          }
+          assert(urls.size === choices.length && urls.has(original), 'Salas repetidas de PLAY-CS')
+          other.click()
+          const next = connect.href
+          assert(next !== original && play.href === original, 'Cambio de sala sin confirmar')
+          click('[data-cs=choose]')
+          restore('cs')
+          assert(get('.cs-home a[data-cs=play]') === play && play.href === next, 'No conservó el servidor')
+          csSkin('13')
+          assert(get('.cs-art a[data-cs=play]') === play && play.href === next, 'Cambió la sala al pasar a 1.3')
+          click('.cs-art [data-cs=console]')
+          const command = get('.cs-console input')
+          command.value = 'version'
+          command.form.requestSubmit()
+          const reply = get('.cs-console pre').textContent
+          assert(reply.includes('1.3') && reply.includes('ARGENTINA'), 'Versión y sala elegida en la consola')
+          click('[data-cs=back]')
+          for (const action of ['options','readme','manual']) {
+            click('.cs-art [data-cs=' + action + ']')
+            fits('.cs-overlay:not([hidden]) [data-cs=back]')
+            click('[data-cs=back]')
+          }
+          click('.cs-art [data-act=min]')
+          get('.win.minimized.cs')
+          click('#tasks [data-act=restore][data-val=cs]')
+          csBounds('13')
+          assert(!find('.cs iframe, .dialup, #tray .net-online'), 'El menú de CS inició una conexión')
+          click('.cs-art [data-act=close]')
+          assert(!find('.win.cs'), 'El botón de cierre de CS 1.3 no respondió')
+          openApp('cs')
+          csBounds('13')
+          assert(get('.cs-home a[data-cs=play]').href === next && !find('.cs iframe'), 'Preferencias de CS')
+          csSkin('16')
+          click('[data-cs=exit]')
+          assert(!find('.win.cs'), 'Salir no cerró el menú de CS')
+          frame.contentWindow.localStorage.removeItem('xp-retro:play-cs:v1')
+          count += urls.size
+          continue
+        }
+        if (id === 'gta') {
+          if (!find('.gta-screen iframe')) {
+            menuBounds('.gta-intro', '.vc-help')
+            const play = get('.gta-screen .gta-intro a[data-vco=play][target="_blank"]')
+            assert(play.href === 'https://vco.wtf/', 'Destino de Vice City sin WebGL2')
+            click('.gta-screen .gta-intro button[data-vco=try]')
+          }
+          const player = get('.win.gta .gta-screen iframe[src="https://vco.wtf/"]')
+          const outside = get('.gta-screen a[data-vco=external][target="_blank"][rel~=noopener][rel~=noreferrer]')
+          assert(player.allowFullscreen && outside.href === player.src, 'Acceso a Vice City Online')
+          restore('gta')
+          launchShortcut('gta')
+          assert(get('.gta-screen iframe') === player && all('.gta-screen iframe').length === 1 &&
+            !find('.dialup, #tray .net-online'), 'Se reinició VCO o se pidió conexión')
+          closeApp('gta')
+          assert(!find('.gta-screen iframe'), 'El reproductor de VCO sigue abierto')
+          count++
+          continue
+        }
+        if (id === 'aoe' || id === 'redalert'||id==='ut') {
+          const [prefix, page] = id === 'aoe'
+            ? ['aoe', 'https://shellbear.me/aoe2/']
+            : ['ra', id==='ut'?'https://ut99.io/':'https://commandory.teampandory.com/']
+          const win = '.win.' + id
+          const screen = win + ' .' + prefix + '-screen'
+          const view = screen + ' .' + prefix + '-view iframe'
+          const action = name => screen + ' [data-' + prefix + '=' + name + ']'
+          const outside = '[target="_blank"][rel~=noopener][rel~=noreferrer]'
+          assert(!find(win + ' .server-list, ' + win + ' select'), id + ' muestra un selector de versiones')
+          if (!find(view)) {
+            fits(action('try'))
+            click(action('try'))
+          }
+          const player = get(view)
+          assert(player.src === page && player.allowFullscreen &&
+            get(action('external') + outside).href === page, 'Acceso directo a ' + id)
+          assert(!player.sandbox.contains('allow-top-navigation') && player.sandbox.contains('allow-pointer-lock'),
+            'Aislamiento del reproductor de ' + id)
+          const samePlayer = () => {
+            assert(get(view) === player && all(screen + ' iframe').length === 1 && player.src === page,
+              'Se reinició ' + id)
+            assert(!find('.dialup, #tray .net-online'), id + ' pidió conexión a XP')
+          }
+          restore(id)
+          samePlayer()
+          launchShortcut(id)
+          samePlayer()
+          click(win + ' .caption [data-act=max]')
+          get(win + '.maximized')
+          samePlayer()
+          click(win + ' .caption [data-act=max]')
+          click(action('menu'))
+          fits(action('resume'))
+          assert(get(action('play') + outside).href === page, 'Enlace del menú de ' + id)
+          samePlayer()
+          click(action('resume'))
+          fits(view)
+          samePlayer()
+          closeApp(id)
+          assert(!find(view), id + ' sigue abierto')
+          count++
+          continue
+        }
+        if(id==='duke') {
+          const player=get('.duke iframe')
+          const page='https://www.dosgamesarchive.com/play/duke-nukem-3d'
+          assert(player.src===page+'#jsdos_container_1' && player.allowFullscreen, 'Reproductor de DOS')
+          assert(!player.sandbox.contains('allow-top-navigation') && player.sandbox.contains('allow-pointer-lock'),'Aislamiento del reproductor')
+          const links=all('.duke a[target="_blank"][rel~=noopener][rel~=noreferrer]')
+          assert(links.length===1 && links[0].href===page,'Único enlace de DOS Games Archive')
+          assert(!find('.duke select'),'Se mantiene el selector de servidor')
+          count+=links.length
+          click('.duke [data-act=max]')
+          get('.duke.maximized')
+          click('.duke [data-act=max]')
+          restore('duke')
+          launchShortcut('duke')
+          assert(get('.duke iframe')===player && all('.duke iframe').length===1,'Se reinició el emulador')
+          click('.duke [data-dos=menu]')
+          click('.duke [data-dos=restart]')
+          click('.dos-ask[open] button[value=cancel]')
+          assert(!find('.dos-ask[open]') && get('.duke iframe')===player,'Cancelar reinicio de DOS')
+          closeApp(id)
+          assert(!find('.duke iframe'),'No se limpió DOSBox')
+          continue
+        }
+        const choices = all('.server-list button'), urls = new Set()
+        assert(choices.length > 0, id + ' sin opciones')
+        for (const option of choices) {
+          option.click()
+          const link = get('.server-actions a[target="_blank"][rel~=noopener][rel~=noreferrer]')
+          assert(option.getAttribute('aria-pressed') === 'true' && link.protocol === 'https:' &&
+            link.origin !== location.origin && get('.server-info').textContent.trim(), 'Enlace de ' + id)
+          urls.add(link.href)
+        }
+        assert(urls.size === choices.length, 'Enlaces repetidos de ' + id)
+        count += urls.size
+        closeApp(id)
+      }
+      return count + ' enlaces'
+    },
+    notepad() {
+      openApp('notepad')
+      const editor = get('.np-editor'), win = frame.contentWindow
+      editor.dispatchEvent(new win.InputEvent('beforeinput', {inputType:'insertText'}))
+      editor.value = 'Prueba local'
+      editor.dispatchEvent(new win.InputEvent('input', {inputType:'insertText'}))
+      restore('notepad')
+      assert(get('.np-editor').value === 'Prueba local', 'No conservó el texto')
+      editor.dispatchEvent(new win.InputEvent('beforeinput', {inputType:'historyUndo', cancelable:true}))
+      assert(editor.value === '', 'Deshacer escritura')
+      closeApp('notepad')
+    },
+    paint() {
+      openApp('paint')
+      get('.paint canvas')
+      click('[data-ptool=brush]')
+      click('[data-psize="6"]')
+      get('[data-ptool=brush][aria-pressed=true]')
+      get('[data-psize="6"][aria-pressed=true]')
+      click('[data-ptool=eraser]')
+      get('[data-ptool=eraser][aria-pressed=true]')
+      closeApp('paint')
+    },
+    solitario() {
+      openApp('solitario')
+      click('.sol-stock')
+      click('[data-sol-act=undo]:not(:disabled)')
+      get('[data-sol-act=undo]:disabled')
+      closeApp('solitario')
+    },
+    mines() {
+      openApp('mines')
+      click('[data-min=flag]')
+      click('[data-cell="0"]')
+      get('[data-cell="0"] .min-flag')
+      click('[data-min=flag]')
+      click('[data-cell="1"]')
+      get('[data-cell="1"].uncovered')
+      click('[data-min=new]')
+      assert(!find('[data-cell].uncovered, [data-cell] .min-flag'), 'Reinicio de tablero')
+      closeApp('mines')
+    },
+    async pinball() {
+      openApp('pinball')
+      fits('.pb-board')
+      if (find('[data-pb=sound][aria-pressed=false]')) click('[data-pb=sound]')
+      const win = frame.contentWindow
+      for (const type of ['keydown','keyup']) {
+        win.dispatchEvent(new win.KeyboardEvent(type, {key:' ',code:'Space',bubbles:true}))
+        if (type === 'keydown') await wait(110)
+      }
+      assert(get('[data-pb=charge] span').textContent === 'En juego', 'Lanzamiento')
+      click('[data-pb=pause]')
+      get('[data-pb=pause][aria-pressed=true]')
+      click('[data-pb=new]')
+      assert(get('.pb-ball output').textContent === '1/3', 'Reinicio')
+      closeApp('pinball')
+    },
+    async velocidad(){
+      if(find('#tray .net-online')){
+        click('#tray .net-online')
+        click('[data-net=disconnect]')
+      }
+      const dial = () => {
+        launchShortcut('ie')
+        assert(!find('.fotolog'), 'Internet Explorer no puede abrir sin conexión')
+        click('.dialup input[value=dial]')
+        if(get('.dialup [name=tone]').checked)click('.dialup [name=tone]')
+        click('.dialup [data-net=connect]')
+        get('#tray .net-dialing')
+      }
+      dial()
+      await wait(7000)
+      get('.dialup .net-page')
+      assert(!find('.fotolog, .main .friend, #tray .net-online'),'Conectó antes de tiempo a los 7 s')
+      await wait(5000)
+      click('.dialup [data-net=cancel]')
+      get('#tray .net-offline')
+      assert(!find('.dialup, .fotolog'),'Cancelar durante la negociación debe detener la llamada')
+      const start = performance.now()
+      dial()
+      while(performance.now() - start < 41000 && !find('.fotolog')) await wait(100)
+      assert(performance.now() - start >= 36000, 'Al volver a marcar debe comenzar una llamada completa')
+      get('#tray .net-online')
+      get('.fotolog [data-ie-transfer=normal]')
+      await wait(370)
+      get('.fotolog [aria-busy=true]')
+      fl('stop')
+      assert(!find('.fotolog [aria-busy=true]'),'Detener debe completar la carga')
+      fl('search')
+      get('.g09-form')
+      click('#tray .net-online')
+      click('[data-net=disconnect]')
+      assert(!find('.fotolog, #tray .net-online'),'Desconectar debe cerrar Explorer')
+      await connect()
+      openApp('ie','fotolog')
+      get('.fotolog [data-ie-transfer=fast]')
+      await wait(270)
+      assert(!find('.fotolog [aria-busy=true]'),'La banda ancha debe terminar antes')
+      closeApp('fotolog')
+    },
+    async movil() {
+      size(true)
+      await wait(160)
+      assert(frame.contentWindow.innerHeight === 844, 'Alto móvil')
+      click('#start')
+      fits('#popup.xpstart')
+      click(find('#popup [data-act=ie]') ? '#popup [data-act=ie]' : '#popup [data-act=flog]')
+      await wait(200)
+      fits('.fotolog.active')
+      fits('.fl-big')
+      const view = get('.fl-view')
+      assert(view.scrollWidth <= view.clientWidth + 1, 'Fotolog desborda ' + view.scrollWidth + '/' + view.clientWidth)
+      click('.fl-pager [aria-label="Foto anterior"]')
+      fits('.fl-big')
+      fl('enlarge')
+      fits('.fl-zoom[open]')
+      fl('unzoom')
+      closeApp('fotolog')
+      openApp('home','main')
+      closeApp('main')
+      openApp('ie','fotolog')
+      fl('search')
+      fits('.g09-form [name=q]')
+      fits('.g09-logo img')
+      const page=get('.fl-view')
+      assert(page.scrollWidth<=page.clientWidth+1,'Google desborda en la pantalla móvil')
+      closeApp('fotolog')
+      click('#start')
+      click('#popup [data-start-menu=programs]')
+      click('#start-programs [data-act=cs]')
+      fits('.cs-home [data-cs=play]')
+      csBounds('16')
+      csSkin('13')
+      csSkin('16')
+      click('[data-cs=servers]')
+      fits('.cs-servers [data-cs=connect]')
+      click('[data-cs=cancel]')
+      click('[data-cs=options]')
+      fits('.cs-options [data-cs=apply]')
+      click('[data-cs=discard]')
+      assert(!find('.cs iframe'), 'El menú móvil de CS cargó la partida')
+      closeApp('cs')
+      for (const [id,prefix] of [['aoe','aoe'],['redalert','ra'],['ut','ra']]) {
+        openApp(id)
+        const action = name => '.win.' + id + ' [data-' + prefix + '=' + name + ']'
+        if (!find('.win.' + id + ' iframe')) click(action('try'))
+        fits(action('external'))
+        fits(action('resize'))
+        click(action('menu'))
+        fits(action('resume'))
+        fits(action('play'))
+        closeApp(id)
+      }
+      openApp('wmp')
+      fits('.wmp-buttons [data-do=play]')
+      fits('.wmp-buttons [data-do=open]')
+      fits('.wmp-volume')
+      assert(get('.wmp-buttons').scrollWidth<=get('.wmp-buttons').clientWidth+1, 'Controles multimedia fuera del móvil')
+      closeApp('wmp')
+      for (const id of ['notepad','paint','solitario','mines','pinball']) {
+        openApp(id)
+        closeApp(id)
+      }
+    }
+  }
+  function report(name, error, detail) {
+    const entry = document.createElement('span')
+    entry.dataset.state = error ? 'error' : 'ok'
+    entry.dataset.test = name
+    entry.textContent = (error ? '✗ ' : '✓ ') + name + (error ? ' · ' + error.message : detail ? ' · ' + detail : '')
+    checks.append(entry)
+  }
+  async function execute() {
+    run.disabled = true
+    checks.replaceChildren()
+    output.textContent = 'Cargando…'
+    try {
+      size(false)
+      await load()
+      for (const [name,test] of Object.entries(tests)) {
+        if (only.length && !only.includes(name)) continue
+        output.textContent = 'Probando ' + name + '…'
+        try {
+          if (['inicio','fotolog','buscar','google','movil'].includes(name)) await connect()
+          report(name, null, await test())
+        }
+        catch (error) { report(name, error); size(false); await load() }
+      }
+      assert(checks.childElementCount, 'Filtro desconocido')
+    } catch (error) { report('carga', error) }
+    const failures = checks.querySelectorAll('[data-state=error]').length
+    const total = checks.childElementCount
+    output.dataset.state = failures ? 'error' : 'ok'
+    output.textContent = (total - failures) + '/' + total + ' aprobadas · ' + failures + ' fallas'
+    run.disabled = false
+  }
+  size(false)
+  frame.src = page + '?view=desktop'
+  run.onclick = execute
+</script>
+</html>

@@ -1,0 +1,31 @@
+html, body { width: 100%; height: 100%; background: transparent; overflow: hidden }
+body { font-size: 12px }
+#toast { inset: 0; width: 100%; height: 100% }
+#toast[hidden], #toast .notice #face[hidden] { display: none }
+#toast .toast-bar { white-space: nowrap }
+#toast #brand { text-overflow: ellipsis; overflow: hidden }
+#toast .toast-bar img, #toast .dismiss { flex-shrink: 0 }
+#toast .notice { min-width: 0 }
+#toast .notice .message { min-width: 0 }
+#toast .notice #name { display: inline-block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 100%; vertical-align: bottom }
+#toast .notice #detail { display: inline }
+#toast .toast-bottom .link { cursor: pointer }
+html:is([data-msn=msn10],[data-msn^=msn2],[data-msn^=msn3]) #toast {
+  background:#d4d0c8;color:black;border:2px outset #e4e4e4;border-radius:0;box-shadow:none;padding:2px;
+  font:11px Tahoma,Retro,sans-serif
+}
+html:is([data-msn=msn10],[data-msn^=msn2],[data-msn^=msn3]) #toast .toast-bar {
+  background:linear-gradient(90deg,#0a246a,#a6caf0);color:white;text-shadow:none;font:bold 11px Tahoma,Retro,sans-serif;padding:2px;min-height:20px
+}
+html:is([data-msn=msn10],[data-msn^=msn2],[data-msn^=msn3]) #toast .dismiss {background:#d4d0c8;border:1px outset white;color:black;line-height:12px}
+html:is([data-msn=msn10],[data-msn^=msn2],[data-msn^=msn3],[data-msn^=win]) #toast .toast-bottom img {display:none}
+html[data-msn^=win] #toast {background:linear-gradient(white,#ece9d8);border-color:#25599c}
+html[data-msn^=win] #toast .toast-bar {background:linear-gradient(#4b9bff,#0653c2);color:white;text-shadow:1px 1px #174385}
+html[data-msn^=win] #toast .dismiss {
+  color:white;border-color:#fff;border-radius:3px;font:bold 14px/12px Tahoma,Retro,sans-serif;
+  background:linear-gradient(135deg,#f5a187,#e65630 48%,#bb301d);
+  box-shadow:inset 1px 1px #ffffff61, inset -1px -1px #942310;
+}
+html[data-msn^=win] #toast .dismiss:hover {filter:brightness(1.18)}
+html[data-msn^=win] #toast .dismiss:active {filter:brightness(.86)}
+html:is([data-msn=msn10],[data-msn^=msn2],[data-msn^=msn3]) #toast .dismiss:active {border-style:inset}

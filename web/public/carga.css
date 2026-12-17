@@ -1,0 +1,78 @@
+/* Transferencia de Internet Explorer. La celda vacía conserva el ancho
+   de la barra de estado al finalizar. */
+.ie-status .ie-meter {
+  position: relative;
+  flex-shrink: 0;
+  min-width: 0;
+}
+[data-ie-transfer] .ie-meter {
+  border: 1px solid #777f86;
+  border-radius: 2px;
+  background: linear-gradient(#d2d0c8, #fff 39%, #f3f3eb);
+  box-shadow: inset 1px 1px 1px #73726c6b;
+}
+[data-ie-transfer] .ie-meter > b {
+  position: absolute;
+  inset: 2px;
+  background:
+    repeating-linear-gradient(to right, transparent 0 6px, #f4f3ed 6px 8px),
+    linear-gradient(#2ab925, #90e68e 26%, #27c222 56%, #169c14 82%, #64d362);
+  clip-path: inset(0 50% 0 0);
+}
+[data-ie-transfer] .fl-view {
+  cursor: progress;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-ie-transfer] .ie-meter > b {
+    animation: ie-blocks var(--ie-duration) steps(12, start) both;
+  }
+  /* El módem recibe primero el texto y después los gráficos por franjas.
+     El contenido sigue disponible para Detener, Atrás y los lectores. */
+  [data-ie-transfer='normal'] .fl-view > * {
+    animation: ie-html calc(var(--ie-duration) * 0.13) step-end backwards;
+  }
+  [data-ie-transfer='normal'] :is(.fl-photo, .g09-logo, .ml-doc img) {
+    animation: ie-scan var(--ie-duration) steps(8) both;
+  }
+  [data-ie-transfer='normal'] :is(.fl-recent a, .fl-friends > div, .fl-tile):nth-child(3n + 1) .fl-photo {
+    animation-duration: calc(var(--ie-duration) * 0.55);
+  }
+  [data-ie-transfer='normal'] :is(.fl-recent a, .fl-friends > div, .fl-tile):nth-child(3n + 2) .fl-photo {
+    animation-duration: calc(var(--ie-duration) * 0.72);
+    animation-delay: calc(var(--ie-duration) * 0.12);
+  }
+  [data-ie-transfer='normal'] :is(.fl-big, .fl-expanded) {
+    animation-timing-function: steps(20);
+  }
+}
+@keyframes ie-html {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ie-blocks {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes ie-scan {
+  0%,
+  17% {
+    clip-path: inset(0 0 100%);
+  }
+  94%,
+  100% {
+    clip-path: inset(0);
+  }
+}
+@container (max-width: 360px) {
+  .ie-status .ie-meter {
+    width: 62px;
+  }
+}

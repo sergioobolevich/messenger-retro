@@ -1,0 +1,209 @@
+/* Theme tokens are shared by the popup preview and the isolated stylesheet.
+   Keep every rule opt-in and anchored to WhatsApp's own stable landmarks. */
+html[data-mr-ui] {
+  --mr-brand:"MSN Messenger";
+  --mr-title:linear-gradient(#59a2ff,#0a61e8 13%,#0755d5 37%,#126df0 83%,#0047bc);
+  --mr-tint:#fff;
+  --mr-edge:#0c54ca;
+  --mr-panel:radial-gradient(ellipse 80% 110% at 72% -35%,#fff9 58%,transparent 60%),linear-gradient(#aac8f7,#e9f2ff 78%,#c4d9fb);
+  --mr-tools:linear-gradient(#eff5ff,#d8e8ff 55%,#c3dafd);
+  --mr-stroke:#8baad3;
+  --mr-soft:#eff5ff;
+  --mr-highlight:#dbeeff;
+  --mr-selection:#bad9ff;
+  --mr-from:#9e2360;
+  --mr-you:#053c99;
+  --mr-link:#15438c;
+  --mr-ink:#102447;
+  --mr-muted:#496385;
+  --mr-radius:6px;
+  --mr-font:Tahoma,"MS Sans Serif",Arial,sans-serif;
+  --mr-wall-size:cover;
+  --mr-repeat:no-repeat;
+}
+html[data-mr-ui=classic] {
+  --mr-title:linear-gradient(to right,#000080,#1084d0);
+  --mr-edge:#747474;
+  --mr-stroke:#aaa;
+  --mr-panel:linear-gradient(#e8e8e8,#d4d0c8);
+  --mr-tools:linear-gradient(#d4d0c8,#d4d0c8);
+  --mr-soft:#f1efe9;
+  --mr-highlight:#e8e9f0;
+  --mr-selection:#c8dcff;
+  --mr-ink:#000;
+  --mr-muted:#484848;
+  --mr-link:#000080;
+  --mr-radius:0px;
+}
+html[data-mr-ui=glass] {
+  --mr-brand:"Windows Live Messenger";
+  --mr-title:linear-gradient(#c9f6ff,#8edaff 50%,#62beee 51%,#9decff);
+  --mr-tint:#123956;
+  --mr-edge:#418bb2;
+  --mr-stroke:#8cb8d0;
+  --mr-panel:radial-gradient(ellipse 90% 120% at 25% -35%,#fff9 60%,transparent 61%),linear-gradient(#74c6f4,#e9faff);
+  --mr-tools:linear-gradient(#f7fdff,#cfecfc 52%,#b8e2f9 53%,#e4f5fd);
+  --mr-soft:#e8f7ff;
+  --mr-highlight:#dbf6ff;
+  --mr-selection:#bce9f9;
+  --mr-link:#006b8d;
+  --mr-radius:8px;
+}
+html[data-mr-ui=scene] {
+  --mr-brand:"Windows Live Messenger";
+  --mr-title:linear-gradient(110deg,#026790,#00858c 50%,#047b99 80%);
+  --mr-edge:#098294;
+  --mr-stroke:#87bfc6;
+  --mr-panel:radial-gradient(ellipse 65% 140% at 15% 140%,#eaffff 57%,transparent 58%),radial-gradient(ellipse 80% 165% at 92% 195%,#fff9 89%,transparent 90%),linear-gradient(135deg,#62c4d9,#dcfff6 60%,#a1e5f4);
+  --mr-tools:linear-gradient(white,#e5fafb);
+  --mr-soft:#effdfc;
+  --mr-highlight:#dbf6ec;
+  --mr-selection:#b2e9dc;
+  --mr-link:#006766;
+  --mr-ink:#092b37;
+  --mr-muted:#3e6169;
+  --mr-radius:4px;
+}
+html[data-mr-wall=bubbles] { --mr-wall-size:104px 100px,159px 146px,cover; --mr-repeat:repeat,repeat,no-repeat }
+html[data-mr-wall=glints] { --mr-wall-size:73px 68px,73px 68px,cover; --mr-repeat:repeat,repeat,no-repeat }
+
+html[data-mr-ui] #app :is(#side, #main, #pane-side) {
+  --panel-header-background:#e4eeff!important;
+  --background-default:white!important;
+  --background-default-hover:var(--mr-highlight)!important;
+  --background-default-active:var(--mr-selection)!important;
+  --search-container-background:var(--mr-soft)!important;
+  --input-background:white!important;
+  --primary:var(--mr-ink)!important;
+  --primary-strong:var(--mr-ink)!important;
+  --secondary:var(--mr-muted)!important;
+  --secondary-stronger:var(--mr-link)!important;
+  --secondary-lighter:var(--mr-muted)!important;
+  --panel-header-icon:var(--mr-link)!important;
+  --icon:var(--mr-muted)!important;
+  --icon-lighter:var(--mr-muted)!important;
+  --incoming-background:#fff!important;
+  --incoming-background-deeper:var(--mr-soft)!important;
+  --outgoing-background:var(--mr-highlight)!important;
+  --outgoing-background-deeper:var(--mr-selection)!important;
+  --message-primary:var(--mr-ink)!important;
+  --bubble-meta:var(--mr-muted)!important;
+  --bubble-meta-icon:var(--mr-muted)!important;
+  --compose-input-background:white!important;
+  --compose-primary:var(--mr-ink)!important;
+  --compose-panel-background:var(--mr-soft)!important;
+  --conversation-panel-background:transparent!important;
+  --rich-text-panel-background:white!important;
+  --border-list:#dce6f3!important;
+  --border-panel:var(--mr-stroke)!important;
+  --unread-marker-background:var(--mr-link)!important;
+  --unread-marker-text:#fff!important;
+  color:var(--mr-ink)!important;
+  background-color:white!important;
+  font-family:var(--mr-font)!important;
+  scrollbar-color:var(--mr-stroke) var(--mr-soft);
+}
+html[data-mr-ui] #app :is(#side:has(#pane-side),#main:has(header):has(footer)) {
+  box-shadow:inset 0 0 0 1px var(--mr-edge);
+}
+@media (min-width:760px) and (min-height:510px) {
+  html[data-mr-frame=on] #app :is(#side:has(#pane-side),#main:has(header):has(footer))::before {
+    content:var(--mr-brand);
+    flex:none;
+    display:block;
+    pointer-events:none;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    font:bold 12px/26px var(--mr-font);
+    height:26px;
+    padding-inline:27px 7px;
+    background:var(--mr-icon) 6px center/16px 16px no-repeat,var(--mr-title);
+    color:var(--mr-tint);
+    text-shadow:0 1px 1px #0005;
+    border-radius:var(--mr-radius) var(--mr-radius) 0 0;
+  }
+  html[data-mr-frame=on] #app #main:has(header):has(footer)::before {
+    content:"Conversación · WhatsApp Web";
+    background:var(--mr-chat) 6px center/16px 16px no-repeat,var(--mr-title);
+  }
+}
+html[data-mr-ui] #app :is(#side:has(#pane-side),#main) > header {
+  background:var(--mr-panel)!important;
+  box-shadow:inset 0 -1px var(--mr-stroke)!important;
+  color:var(--mr-ink)!important;
+}
+html[data-mr-ui] #app :is(#main > footer,#side [role=search]) {
+  background:var(--mr-tools)!important;
+  color:var(--mr-ink)!important;
+  box-shadow:inset 0 1px white,inset 0 -1px var(--mr-stroke);
+}
+html[data-mr-ui] #app :is(#side,#main) :is(header,footer) :is([data-icon],button, [role=button]) {
+  --icon:var(--mr-link)!important;
+  --panel-header-icon:var(--mr-link)!important;
+}
+html[data-mr-ui] #app :is(#side,#main) :is(header,footer) :is(button,[role=button]):hover {
+  outline:1px solid var(--mr-stroke);
+  border-radius:var(--mr-radius)!important;
+}
+html[data-mr-ui] #app #pane-side :is([role=row],[role=listitem],[role=option]) {
+  font-family:var(--mr-font)!important;
+  color:var(--mr-ink);
+}
+html[data-mr-ui] #app #pane-side :is([role=row],[role=listitem],[role=option]):hover {
+  background-color:var(--mr-highlight)!important;
+}
+html[data-mr-ui] #app #pane-side [aria-selected=true] {
+  background-color:var(--mr-selection)!important;
+}
+html[data-mr-ui] #app :is(#pane-side,#main>header,#side>header) :is(img[draggable=false], img[data-mr-photo]) {
+  border-radius:var(--mr-radius)!important;
+}
+html[data-mr-ui] #app :is(#main>header,#pane-side) [dir=auto][title] {
+  font:normal var(--mr-size) var(--mr-font)!important;
+  color:var(--mr-ink)!important;
+}
+html[data-mr-ui] #app :is(#main>header,#pane-side [aria-selected=true]) [dir=auto][title] {
+  font-weight:bold!important;
+}
+html[data-mr-ui] #app :is(#main>footer,#side [role=search]) :is(input,[role=textbox],[contenteditable=true]) {
+  color:var(--mr-ink)!important;
+  font-family:var(--mr-font)!important;
+  caret-color:var(--mr-ink)!important;
+}
+html[data-mr-ui] #app #main>footer :is(input,[contenteditable=true]) {
+  font-size:var(--mr-size)!important;
+  background-color:#fff!important;
+}
+html[data-mr-ui] #app #main:has(header):has(footer),
+html[data-mr-ui] #app #main :is([data-testid=conversation-panel-messages],[data-testid=conversation-panel-body],.copyable-area:has([role=application])) {
+  background-color:#fff!important;
+  background-image:var(--mr-wall)!important;
+  background-repeat:var(--mr-repeat)!important;
+  background-position:center;
+  background-size:var(--mr-wall-size)!important;
+}
+html[data-mr-ui] #app #main :is(.message-in,.message-out) .selectable-text {
+  font-family:var(--mr-font)!important;
+  font-size:var(--mr-size)!important;
+  color:var(--mr-ink)!important;
+}
+html[data-mr-mode=text] #app #main :is(.message-in,.message-out) {
+  --incoming-background:#ffffffeb!important;
+  --outgoing-background:#ffffffeb!important;
+  --shadow-rgb:transparent;
+  align-self:flex-start!important;
+}
+html[data-mr-mode=text] #app #main :is(.message-in,.message-out) .selectable-text {
+  color:var(--mr-from)!important;
+}
+html[data-mr-mode=text] #app #main .message-out .selectable-text {color:var(--mr-you)!important}
+@media (prefers-reduced-motion:no-preference) {
+  html[data-mr-ui][data-mr-wall=bubbles] #app #main [data-testid=conversation-panel-messages] {
+    animation:mrAmbientBubbles 38s linear infinite;
+  }
+}
+@keyframes mrAmbientBubbles {
+  from {background-position:0 0,0 0,center}
+  to {background-position:104px -200px,-159px -146px,center}
+}

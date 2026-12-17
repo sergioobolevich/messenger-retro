@@ -1,0 +1,7 @@
+{
+  "web": "0.16.4",
+  "desktop": "0.1.8",
+  "android": "0.1.4",
+  "androidVersionCode": 104,
+  "guestOrigin": "https://retro.example.com"
+}

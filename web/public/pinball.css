@@ -1,0 +1,294 @@
+/* Órbita 2000. El vidrio del tablero conserva su proporción al cambiar de ventana. */
+.client.orbita {
+  container-type: size;
+  background: #030919;
+  color: #d9f6ff;
+  font:
+    11px/1.2 Tahoma,
+    Retro,
+    sans-serif;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+.orbita .pb-case {
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 117px;
+  grid-template-rows: minmax(0, 1fr) 39px;
+  gap: 4px;
+  padding: 4px;
+  background:
+    repeating-linear-gradient(115deg, transparent 0 3px, #0002 4px 6px),
+    linear-gradient(115deg, #213651, #0b1528 45%, #192f4b);
+  box-shadow:
+    inset 1px 1px #3f5673,
+    inset -1px -1px #000;
+}
+.orbita .pb-board {
+  background: #020511;
+  border: 1px solid #020714;
+  outline: 1px solid #37506b;
+  outline-offset: -2px;
+  min-width: 0;
+  min-height: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  touch-action: none;
+}
+.orbita .pb-led {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 6px;
+  overflow: auto;
+  background: linear-gradient(140deg, #152746, #091228 45%, #122042);
+  border: 1px solid #000;
+  box-shadow: inset 0 0 0 1px #385069;
+  text-align: center;
+}
+.orbita .pb-emblem {
+  font:
+    italic 900 19px/0.91 Arial,
+    sans-serif;
+  color: #dffbff;
+  letter-spacing: -1px;
+  text-shadow:
+    0 2px #1a7ea7,
+    0 4px #000;
+  transform: skewY(-5deg);
+  margin: 7px 0 10px;
+}
+.orbita .pb-emblem b {
+  display: block;
+  color: #ffa126;
+  letter-spacing: 3px;
+  font-size: 17px;
+  text-shadow:
+    0 2px #c3440d,
+    0 4px #000;
+  margin-top: 4px;
+}
+.orbita .pb-meter {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #9fcae9;
+}
+.orbita .pb-meter output {
+  display: block;
+  font:
+    bold 17px/1.6 'Courier New',
+    monospace;
+  letter-spacing: 0;
+  margin-top: 3px;
+  color: #83faff;
+  text-shadow: 0 0 6px #08bfeb;
+  background: repeating-linear-gradient(180deg, #00091d 0px 1px, #061424 2px 3px);
+  border: 1px solid;
+  border-color: #000 #50728a #50728a #000;
+}
+.orbita .pb-points output {
+  color: #ffb536;
+  text-shadow: 0 0 6px #ff6c00;
+  font-size: 19px;
+}
+.orbita .pb-instructions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: auto 0;
+  color: #a6c0db;
+  padding: 8px 0;
+  line-height: 1.32;
+  border-block: 1px solid #304664;
+}
+.orbita .pb-instructions b {
+  color: #fff3d0;
+  display: block;
+}
+.orbita .pb-controls {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+}
+.orbita button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  appearance: none;
+  touch-action: none;
+  min-width: 0;
+  gap: 5px;
+  color: #effcff;
+  font-weight: 700;
+  text-shadow: 0 -1px #09203a;
+  background: linear-gradient(#33567a, #1f3861 40%, #132746 48%, #1b3c62);
+  border: 1px solid #010718;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 1px #7899bf,
+    inset 0 -2px #0b132b;
+}
+.orbita button:hover {
+  filter: brightness(1.24);
+}
+.orbita button:focus-visible {
+  outline: 1px dotted #fff;
+  outline-offset: -4px;
+}
+.orbita .pb-controls button {
+  flex: 1;
+  white-space: nowrap;
+}
+.orbita .pb-controls button[data-pb='charge'] {
+  background: linear-gradient(#db7726, #be531a 40%, #923611 47%, #b34512);
+  box-shadow:
+    inset 0 1px #ffdb86,
+    inset 0 -2px #641f0b;
+}
+.orbita button[aria-pressed='true'],
+.orbita button:active,
+.orbita .pb-controls button.pb-down {
+  filter: brightness(1.4);
+  box-shadow: inset 0 2px 5px #000b;
+  padding-top: 2px;
+}
+.orbita .pb-menu {
+  display: grid;
+  gap: 5px;
+}
+.orbita .pb-menu button {
+  height: 29px;
+  font-weight: 400;
+}
+.orbita .pb-menu svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.orbita .pb-menu button > * {
+  pointer-events: none;
+}
+.orbita .pb-controls kbd {
+  border: 1px solid #bce2ff94;
+  border-radius: 3px;
+  padding: 1px 4px;
+  font:
+    11px Tahoma,
+    Retro,
+    sans-serif;
+  color: white;
+  box-shadow: 0 1px #0008;
+}
+@container (max-height:540px) {
+  .orbita .pb-emblem {
+    display: none;
+  }
+  .orbita .pb-instructions {
+    font-size: 10px;
+    gap: 5px;
+  }
+  .orbita .pb-led {
+    gap: 5px;
+    padding-block: 5px;
+  }
+}
+@container (max-width:425px) {
+  .orbita .pb-case {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 45px minmax(0, 1fr) 42px;
+    gap: 3px;
+    padding: 3px;
+  }
+  .orbita .pb-led {
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: auto 48px auto;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 4px;
+    overflow: hidden;
+  }
+  .orbita .pb-led .pb-emblem,
+  .orbita .pb-instructions,
+  .orbita .pb-led .pb-best {
+    display: none;
+  }
+  .orbita .pb-meter {
+    font-size: 9px;
+  }
+  .orbita .pb-meter output {
+    font-size: 15px;
+    line-height: 1.35;
+    margin-top: 1px;
+  }
+  .orbita .pb-points output {
+    min-width: 80px;
+  }
+  .orbita .pb-menu {
+    display: flex;
+    gap: 3px;
+  }
+  .orbita .pb-menu button {
+    width: 36px;
+    height: 34px;
+  }
+  .orbita .pb-menu button span,
+  .orbita .pb-controls kbd {
+    display: none;
+  }
+  .orbita .pb-controls button {
+    font-size: 11px;
+  }
+}
+@container (max-height:365px) {
+  .orbita .pb-instructions,
+  .orbita .pb-best {
+    display: none;
+  }
+}
+
+/* Marco de menús inspirado en los juegos Windows XP; mesa y recursos propios. */
+.client.orbita { touch-action:manipulation; }
+.orbita .pb-xp-menu { display:flex; position:relative; height:23px; align-items:center; background:#ece9d8; color:#1c1c1c; z-index:10; gap:0; padding-inline:3px; border-bottom:1px solid #9c9b94; }
+.orbita .pb-xp-menu > div { position:relative; height:100%; display:flex; align-items:center; }
+.orbita .pb-xp-menu > div > button { background:transparent; color:#151515; border:0; box-shadow:none; border-radius:0; font:11px Tahoma,Arial,sans-serif; text-shadow:none; padding:2px 10px; height:22px; }
+.orbita .pb-xp-menu > div > button:hover,.orbita .pb-xp-menu > div > button[aria-expanded=true] { background:#316ac5; color:white; filter:none; }
+.orbita [data-pb-xp-pop] { position:absolute; top:100%; left:0; min-width:212px; padding:3px; border:1px solid #777; background:white; box-shadow:2px 3px 4px #0005; }
+.orbita [data-pb-xp-pop][hidden] { display:none; }
+.orbita [data-pb-xp-pop] > button { display:flex; justify-content:space-between; width:100%; font:11px Tahoma,Arial,sans-serif; color:#151515; border:0; border-radius:0; background:white; box-shadow:none; text-shadow:none; padding:4px 9px 4px 22px; min-height:22px; white-space:nowrap; }
+.orbita [data-pb-xp-pop] > button:hover { background:#316ac5; color:white; filter:none; }
+.orbita [data-pb-xp-pop] > button span { color:#777; margin-left:12px; }
+.orbita [data-pb-xp-pop] > hr { border:0; border-top:1px solid #c8c8c8; margin:3px 0; }
+.orbita .pb-case { height:calc(100% - 23px); }
+.orbita:fullscreen { display:flex; flex-direction:column; background:#020919; padding:4px; }
+.orbita:fullscreen .pb-case { flex:1; height:auto; }
+.orbita .pb-xp-dialog { width:min(380px,90vw); border:2px solid #2f5ec5; background:#ece9d8; color:#191919; padding:14px; box-shadow:4px 6px 8px #0007; font:12px/1.5 Tahoma,Arial,sans-serif; touch-action:manipulation; }
+.orbita .pb-xp-dialog::backdrop { background:#0005; }
+.orbita .pb-xp-dialog h2 { font:bold 14px Tahoma,Arial,sans-serif; margin:0 0 8px; }
+.orbita .pb-xp-dialog p { white-space:pre-wrap; }
+.orbita .pb-xp-dialog button { color:#161616; text-shadow:none; background:linear-gradient(#fff,#e1e2d5); border:1px solid #666; box-shadow:inset 1px 1px #fff; padding:5px 12px; min-width:75px; margin-left:auto; }
+
+/* Misiones y golpes táctiles: panel de información similar a pinball de XP. */
+.orbita .pb-mission { padding:6px 4px; background:#050b21; border:1px solid #456d88; color:#d9baff; box-shadow:inset 1px 1px 2px #000; }
+.orbita .pb-mission b {display:block;font-size:10px;letter-spacing:.5px;color:#e6baff}
+.orbita .pb-mission output {display:block;min-height:24px;font:700 10px/1.2 Tahoma,sans-serif;color:#fff3af;padding-top:5px}
+.orbita .pb-mission small {display:block;color:#8dcef7;margin-top:4px}
+.orbita .pb-controls {grid-template-columns:repeat(5,minmax(0,1fr))}
+.orbita .pb-controls button[data-pb^="nudge"] {font-size:10px;min-width:0;padding-inline:2px}
+@media(max-width:580px){.orbita .pb-controls button[data-pb^="nudge"]{font-size:9px}}
+
+.pb-xp-dialog p{white-space:pre-line}

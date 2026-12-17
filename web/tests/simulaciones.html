@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Messenger · Prueba de simulaciones</title>
+<style>
+ body{margin:10px;background:#eef4fb;color:#163650;font:14px system-ui,sans-serif}
+ header,#checks{display:flex;align-items:center;gap:5px 14px;flex-wrap:wrap}
+ button{font:inherit;padding:5px 10px;cursor:pointer}
+ #checks{margin:8px 0}
+ #checks,.ok{color:#12652a}
+ .error{color:#a01410;font-weight:bold}
+ main{overflow:hidden;margin:auto}
+ iframe{border:0;transform-origin:top left}
+</style>
+<header>
+ <button id="run">Probar simulaciones</button>
+ <output id="result" aria-live="polite">Demo local con preferencias temporales. Mantené la pestaña activa.</output>
+</header>
+<div id="checks"></div>
+<main><iframe width="1180" height="720" title="Escritorio de prueba"></iframe></main>
+<script>
+'use strict'
+const $=s=>document.querySelector(s), frame=$('iframe'), out=$('#result'), run=$('#run'), checks=$('#checks')
+const win=()=>frame.contentWindow, doc=()=>frame.contentDocument, q=s=>doc()?.querySelector(s)
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+function fit(){
+ const k=Math.min(1,document.body.clientWidth/frame.width,Math.max(.25,(innerHeight-$('main').offsetTop-8)/frame.height))
+ frame.style.transform='scale('+k+')'
+ Object.assign($('main').style,{width:frame.width*k+'px',height:frame.height*k+'px'})
+}
+addEventListener('resize',fit)
+fit()
+function check(ok,reason){if(!ok)throw Error(reason)}
+function pass(label){
+ const result=document.createElement('span')
+ result.textContent='✓ '+label
+ checks.append(result)
+ fit()
+}
+function get(s){const el=q(s);check(el,'Falta '+s);return el}
+function visible(s){return !!q(s)?.getClientRects().length}
+function click(s){const el=get(s);check(!el.disabled&&visible(s),'No se puede pulsar '+s);el.click()}
+async function until(test,reason,ms=8000){
+ const end=performance.now()+ms
+ while(!test()){
+   check(performance.now()<end,reason)
+   await delay(35)
+ }
+}
+const chat='.win.chat',main='.win.main'
+const byId=id=>'[data-val="'+CSS.escape(id)+'"]'
+const task=id=>'#tasks .task'+byId(id)
+const friend=id=>main+' .friend'+byId(id)
+const toast=id=>'#toast .notice'+byId(id)
+const reduced=()=>win().matchMedia('(prefers-reduced-motion: reduce)').matches
+const message='Hola! ¿Estás ahí?'
+const rows=act=>[...doc().querySelectorAll(chat+' .log '+(act==='buzz'?'.sys':'article p'))]
+ .filter(el=>act==='buzz'?/ha enviado un zumbido/i.test(el.textContent):el.textContent.includes(message))
+function fakeStorage(){
+ const prefs={sound:true,shake:true,markContacts:true,alerts:true,autoReply:false,edition:'msn75',systemVolume:{level:12,muted:false}}
+ const values=new Map(Object.entries(prefs).map(([k,v])=>['msn-retro-v1:'+k,JSON.stringify(v)]))
+ Object.defineProperty(window,'localStorage',{configurable:true,value:{
+   get length(){return values.size},
+   key:i=>[...values.keys()][i]??null, getItem:k=>values.get(String(k))??null,
+   setItem:(k,v)=>values.set(String(k),String(v)), removeItem:k=>values.delete(String(k)),clear:()=>values.clear()
+ }})
+ addEventListener('storage',e=>e.stopImmediatePropagation())
+ // Registrar el WAV solicitado y el resultado real de play() sin reemplazar la salida de audio.
+ const play=HTMLMediaElement.prototype.play
+ window.testSounds=[]
+ HTMLMediaElement.prototype.play=function(...args){
+   const name=this.src.split('/').at(-1)
+   const promise=play.apply(this,args)
+   if(name==='nudge.wav'||name==='message.wav'){
+     const info={name,muted:this.muted,level:this.volume,result:'pending'}
+     window.testSounds.push(info)
+     promise.then(()=>{info.result='playing'},err=>{info.result=err.name})
+   }
+   return promise
+ }
+}
+function simulate(scope,menu,act){
+ const button=scope+' [data-act=menu][data-val="'+menu+'"]'
+ const anchor=get(button)
+ anchor.dispatchEvent(new (win().PointerEvent)('pointerdown',{pointerType:'mouse',bubbles:true,button:0}))
+ anchor.focus()
+ check(visible(scope+'.active')&&doc().hasFocus(),'No se pudo enfocar '+scope+' antes de la simulación')
+ click(button)
+ check(get('#popup').dataset.for===get(scope).dataset.id,'El menú pertenece a otra ventana')
+ const command='#popup [data-act='+act+']'
+ const index=win().testSounds.length
+ const before=rows(act).length
+ click(command)
+ check(!q('#popup'),'No se cerró el menú de simulación')
+ const entries=rows(act)
+ check(entries.length===before+1,'No se agregó una única entrada de '+(act==='buzz'?'zumbido':'mensaje')+' a la conversación')
+ const log=get(chat+' .log')
+ check(log.lastElementChild.contains(entries.at(-1)),'La entrada no quedó al final del historial')
+ if(scope===main||act==='buzz'){
+   const expected=act==='buzz'?'nudge.wav':'message.wav'
+   const sounds=win().testSounds.slice(index)
+   check(sounds.length===1&&sounds[0].name===expected,'No se solicitó una sola reproducción de '+expected)
+   check(!sounds[0].muted&&sounds[0].level>0,'El sonido '+expected+' está silenciado')
+ }
+ if(scope===main){
+   check(get(main).contains(doc().activeElement)&&visible(main+'.active'),'La conversación robó el foco')
+ }
+}
+function pending(id,first,act){
+ check(q(chat+'.minimized')?.dataset.id===id&&!visible(chat),'El chat no quedó minimizado')
+ check(visible(task(id)+'.unread')&&!q(task(id)+'.active'),'La barra no indica mensajes sin leer')
+ check(visible(friend(id)+'.pending'),'El contacto no quedó marcado')
+ if(!reduced()){
+   const animations=get(task(id)).getAnimations()
+   check(animations.some(a=>a.animationName==='msn-flash'&&a.playState==='running'),'No parpadea el botón de la barra')
+ }
+ if(first){
+   check(visible(toast(id)),'No se mostró el aviso del contacto')
+   const notice=get(toast(id)).textContent
+   check(act==='buzz'?/zumbido/i.test(notice):notice.includes(message),'El aviso no contiene el mensaje recibido')
+ }
+}
+function restore(id,viaToast=false){
+ click(viaToast?toast(id):task(id))
+ check(visible(chat+'.active')&&visible(task(id)+'.active'),'No se restauró el chat')
+ check(!q(task(id)+'.unread')&&!q(friend(id)+'.pending')&&!q(toast(id)),'Quedaron avisos o marcas después de abrir la conversación')
+ check(!get(task(id)).getAnimations().some(a=>a.animationName==='msn-flash'),'El botón sigue parpadeando después de leer')
+}
+async function test(){
+ const response=await fetch('./index.html',{cache:'no-store'})
+ check(response.ok,'No se pudo cargar el escritorio')
+ const source=(await response.text()).replace(/<meta\s+name=["']xp-live["'][^>]*>/gi,'')
+ frame.srcdoc=source.replace('<head>','<head><meta http-equiv="Content-Security-Policy" content="connect-src \'self\'; img-src \'self\' data: blob:"><script>('+fakeStorage.toString()+')()<\/script>')
+ await until(()=>visible('[data-welcome=guest]'),'No se cargó la bienvenida de XP',15000)
+ check(!q('meta[name=xp-live]')&&Array.isArray(win().testSounds),'Falta el entorno aislado de demostración')
+ click('[data-welcome=guest]')
+ await until(()=>visible('.main .login'),'No apareció Messenger')
+ click('#tray [data-act=network]')
+ click('.dialup input[value=fast]')
+ click('.dialup [data-net=connect]')
+ await until(()=>visible('#tray .net-online'),'Falta la conexión de banda ancha')
+ click('.main .login [type=submit]')
+ await until(()=>visible('.main .friend:not(.off)'),'No aparecieron los contactos de prueba')
+ check(doc().documentElement.dataset.msn==='msn75'&&!q(chat),'La prueba debe comenzar en MSN 7.5 sin conversaciones abiertas')
+ pass('Demo local en MSN 7.5')
+ simulate(main,'Acciones','simulate')
+ const id=get(chat).dataset.id
+ pending(id,true,'simulate')
+ pass('Acciones · mensaje sin robar el foco, aviso y barra')
+ restore(id)
+ pass('Restaurar desde la barra y marcar como leído')
+ click(chat+' .caption [data-act=close]')
+ check(!q(chat),'No se cerró la conversación')
+ simulate(main,'Acciones','buzz')
+ pending(id,true,'buzz')
+ restore(id,true)
+ pass('Acciones · zumbido y apertura desde el aviso')
+
+ simulate(chat,'Herramientas','buzz')
+ const shake=get(chat).getAnimations().some(a=>a.effect.getKeyframes().some(k=>k.transform?.includes('translate')))
+ check(shake!==reduced(),reduced()?'Movimiento reducido ignorado':'El zumbido no sacudió la ventana')
+ check(visible(chat+'.active')&&!q(task(id)+'.unread')&&!q(toast(id)),'Se marcó como pendiente el zumbido de la conversación activa')
+ pass(reduced()?'Zumbido con movimiento reducido':'Herramientas · sacudida del chat activo')
+ simulate(chat,'Herramientas','simulate')
+ check(visible(chat+'.active')&&!q(task(id)+'.unread')&&!q(toast(id)),'El mensaje activo dejó una alerta pendiente')
+ pass('Herramientas · mensaje en el chat activo')
+
+ for(const act of ['simulate','buzz']){
+   click(chat+' .caption [data-act=min]')
+   check(!visible(chat)&&visible(main+'.active'),'No se minimizó la conversación')
+   simulate(main,'Herramientas',act)
+   pending(id,false,act)
+   restore(id)
+   pass('Herramientas · '+(act==='buzz'?'zumbido':'mensaje')+' con chat minimizado')
+ }
+ const sounds=win().testSounds
+ await until(()=>sounds.every(s=>s.result!=='pending'),'No se pudo confirmar la reproducción del audio',4000)
+ const failed=sounds.find(s=>!['playing','NotAllowedError'].includes(s.result))
+ check(!failed,'Error de audio en '+failed?.name+' · '+failed?.result)
+ const blocked=sounds.filter(s=>s.result==='NotAllowedError').length
+ pass(blocked?'Audio solicitado · '+blocked+' reproducciones bloqueadas por el navegador':'Audio de mensaje y zumbido reproducido')
+}
+run.onclick=async()=>{
+ run.disabled=true
+ checks.replaceChildren()
+ out.className=''
+ out.textContent='Probando mensajes y zumbidos…'
+ try{
+   await test()
+   out.className='ok'
+   out.textContent=checks.childElementCount+' pruebas aprobadas · 0 fallas'
+ }catch(error){
+   out.className='error'
+   out.textContent='Fallo · '+error.message
+ }finally{
+   frame.remove()
+   frame.removeAttribute('srcdoc')
+   $('main').append(frame)
+   run.disabled=false
+   fit()
+ }
+}
+</script>
+</html>

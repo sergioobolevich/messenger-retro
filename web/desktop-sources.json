@@ -1,0 +1,92 @@
+{
+  "bliss.jpg": {
+    "source": "https://github.com/aduncandev/web-xp/blob/master/public/wallpaper/Bliss.jpg",
+    "gitSha": "41aee8f5574c388392b67f176cde2f023827372d",
+    "url": "https://raw.githubusercontent.com/aduncandev/web-xp/master/public/wallpaper/Bliss.jpg"
+  },
+  "button.png": {
+    "source": "https://github.com/aduncandev/web-xp/blob/master/src/assets/xp/luna/blue/button.png",
+    "gitSha": "bbdf4d8dd940d6212bc439284c46fdfd44b826dc",
+    "url": "https://raw.githubusercontent.com/aduncandev/web-xp/master/src/assets/xp/luna/blue/button.png"
+  },
+  "caption-button.png": {
+    "source": "https://github.com/aduncandev/web-xp/blob/master/src/assets/xp/luna/blue/CaptionButton.png",
+    "gitSha": "8674caa4b259ef1fa5f38d0dfa41c1ea781c1833",
+    "url": "https://raw.githubusercontent.com/aduncandev/web-xp/master/src/assets/xp/luna/blue/CaptionButton.png"
+  },
+  "caption.png": {
+    "source": "https://github.com/aduncandev/web-xp/blob/master/src/assets/xp/luna/blue/FrameCaption.png",
+    "gitSha": "573cb1a76673cecefd1fca283aa6d20c410acbdb",
+    "url": "https://raw.githubusercontent.com/aduncandev/web-xp/master/src/assets/xp/luna/blue/FrameCaption.png"
+  },
+  "close-button.png": {
+    "source": "https://github.com/aduncandev/web-xp/blob/master/src/assets/xp/luna/blue/CloseButton.png",
+    "gitSha": "7c8162d6d36f3f24b559c18485c6270f981ac276",
+    "url": "https://raw.githubusercontent.com/aduncandev/web-xp/master/src/assets/xp/luna/blue/CloseButton.png"
+  },
+  "close.png": {
+    "source": "https://github.com/aduncandev/web-xp/blob/master/src/assets/xp/luna/blue/CloseGlyph.png",
+    "gitSha": "c8d6382ebe3da71abff405dc0315a0572b71d32a",
+    "url": "https://raw.githubusercontent.com/aduncandev/web-xp/master/src/assets/xp/luna/blue/CloseGlyph.png"
+  },
+  "maximize.png": {
+    "source": "https://github.com/aduncandev/web-xp/blob/master/src/assets/xp/luna/blue/MaximizeGlyph.png",
+    "gitSha": "0c5623309ad10dba37d29965fc309c418ca56393",
+    "url": "https://raw.githubusercontent.com/aduncandev/web-xp/master/src/assets/xp/luna/blue/MaximizeGlyph.png"
+  },
+  "messenger.png": {
+    "source": "https://github.com/ShizukuIchi/winXP/blob/master/src/assets/windowsIcons/msn.png",
+    "gitSha": "87174dbed6ee2550d9beedf772200923d387d8ff",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/master/src/assets/windowsIcons/msn.png"
+  },
+  "minimize.png": {
+    "source": "https://github.com/aduncandev/web-xp/blob/master/src/assets/xp/luna/blue/MinimizeGlyph.png",
+    "gitSha": "5232dd68cd201fb5454f4eb2f6ebb207eb6563d5",
+    "url": "https://raw.githubusercontent.com/aduncandev/web-xp/master/src/assets/xp/luna/blue/MinimizeGlyph.png"
+  },
+  "msn-logo.png": {
+    "source": "https://github.com/leekli/windows-desktop-fun/blob/main/assets/msn_messenger_logo.png",
+    "gitSha": "41951cb74187b758328b8bb100d4dae4bdd68848",
+    "url": "https://raw.githubusercontent.com/leekli/windows-desktop-fun/main/assets/msn_messenger_logo.png"
+  },
+  "restore.png": {
+    "source": "https://github.com/aduncandev/web-xp/blob/master/src/assets/xp/luna/blue/RestoreGlyph.png",
+    "gitSha": "f6f7109dfef2dde2844642c20571899a3829ef09",
+    "url": "https://raw.githubusercontent.com/aduncandev/web-xp/master/src/assets/xp/luna/blue/RestoreGlyph.png"
+  },
+  "start-panel.png": {
+    "source": "https://github.com/aduncandev/web-xp/blob/master/src/assets/xp/luna/blue/StartButton.png",
+    "gitSha": "e602e50e45f03c4208785f524ffe80b2299ac8a9",
+    "url": "https://raw.githubusercontent.com/aduncandev/web-xp/master/src/assets/xp/luna/blue/StartButton.png"
+  },
+  "task-new.png": {
+    "source": "https://github.com/aduncandev/web-xp/blob/master/src/assets/xp/luna/blue/TaskBandFlashButton.png",
+    "gitSha": "0d834170cd1d85b8d3dd3f969f902abe96ea164f",
+    "url": "https://raw.githubusercontent.com/aduncandev/web-xp/master/src/assets/xp/luna/blue/TaskBandFlashButton.png"
+  },
+  "task.png": {
+    "source": "https://github.com/aduncandev/web-xp/blob/master/src/assets/xp/luna/blue/TaskBandButton.png",
+    "gitSha": "0c9d3d639950b0b3eee91a6a705c229912066086",
+    "url": "https://raw.githubusercontent.com/aduncandev/web-xp/master/src/assets/xp/luna/blue/TaskBandButton.png"
+  },
+  "taskbar.png": {
+    "source": "https://github.com/aduncandev/web-xp/blob/master/src/assets/xp/luna/blue/TaskbarBackground.png",
+    "gitSha": "7b96bdcb056f4edc8cb87b6a68fc08f7b62b3e52",
+    "url": "https://raw.githubusercontent.com/aduncandev/web-xp/master/src/assets/xp/luna/blue/TaskbarBackground.png"
+  },
+  "tray.png": {
+    "source": "https://github.com/aduncandev/web-xp/blob/master/src/assets/xp/luna/blue/TaskbarTray.png",
+    "gitSha": "1c5e4ccc3a150702c3ccf10e6c048b2940b6d742",
+    "url": "https://raw.githubusercontent.com/aduncandev/web-xp/master/src/assets/xp/luna/blue/TaskbarTray.png"
+  },
+  "volume.png": {
+    "source": "https://github.com/ShizukuIchi/winXP/blob/master/src/assets/windowsIcons/690(16x16).png",
+    "gitSha": "bdac74deae51797a154506d4defb26971e84da49",
+    "url": "https://raw.githubusercontent.com/ShizukuIchi/winXP/master/src/assets/windowsIcons/690(16x16).png"
+  },
+  "windows.png": {
+    "source": "https://github.com/aduncandev/web-xp/blob/master/src/assets/xp/StartFlag.png",
+    "gitSha": "629d0213dcec31b957b47ac3d2deecc26b310dfa",
+    "url": "https://raw.githubusercontent.com/aduncandev/web-xp/master/src/assets/xp/StartFlag.png"
+  }
+}

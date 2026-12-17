@@ -1,0 +1,11 @@
+{
+  "fixtures": [
+    {
+      "paths": [
+        "android/tests/fixtures/manifest-0.1.0.axml"
+      ],
+      "sha256": "aaa0514be60be9921806d35840088d4dc33723ab90ea271a6ca8802e5bf6dddc",
+      "status": "local-only; provenance review required"
+    }
+  ]
+}

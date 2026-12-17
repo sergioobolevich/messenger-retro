@@ -1,0 +1,116 @@
+/* Menú contextual de los accesos directos y cuadro de propiedades de Luna. */
+#retro-icon-menu {
+  position: fixed;
+  z-index: 2147483646;
+  min-width: 158px;
+  padding: 2px;
+  background: #fff;
+  border: 1px solid #aca899;
+  box-shadow: 2px 3px 3px #0005;
+  color: #000;
+}
+#retro-icon-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 3px 20px 3px 23px;
+  min-height: 21px;
+}
+#retro-icon-menu button:disabled {
+  color: #aca899;
+}
+#retro-icon-menu button:enabled:hover,
+#retro-icon-menu:not(:has(button:hover)) button:focus-visible {
+  background: #316ac5;
+  color: white;
+  outline: none;
+}
+#retro-icon-menu hr {
+  height: 1px;
+  margin: 3px 2px;
+  background: #aca899;
+  border: none;
+}
+dialog#retro-icon-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(336px, 96vw);
+  max-width: 96vw;
+  max-height: 96dvh;
+  padding: 0;
+  border: 0;
+  margin: auto;
+  color: #000;
+  font: inherit;
+}
+#retro-icon-dialog:not([open]) {
+  display: none;
+}
+#retro-icon-dialog::backdrop {
+  background: transparent;
+}
+#retro-icon-dialog .client {
+  padding: 13px 14px 12px;
+  overflow-y: auto;
+}
+#retro-icon-game {
+  display: block;
+  width: 100%;
+  min-height: 23px;
+  margin-top: 4px;
+}
+#retro-icon-dialog fieldset {
+  margin: 12px 0 7px;
+  display: grid;
+  grid-template-columns: 1fr 1.65fr;
+  min-width: 0;
+  gap: 15px;
+  padding: 10px 14px 13px;
+  border: 1px solid #d0d0bf;
+  border-radius: 5px;
+  box-shadow:
+    inset 0 1px #fff,
+    0 1px #fff;
+}
+#retro-icon-dialog legend {
+  color: #0046d5;
+  padding: 0 4px;
+}
+#retro-icon-dialog .ri-image {
+  display: grid;
+  place-items: center;
+  background: white;
+  border: 1px solid #7f9db9;
+  min-height: 65px;
+}
+#retro-icon-dialog .ri-options {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+}
+#retro-icon-dialog .ri-status {
+  min-height: 1.36em;
+  margin-top: 4px;
+  color: #174790;
+  overflow-wrap: anywhere;
+}
+#retro-icon-dialog .ri-status.ri-error {
+  color: #8c1707;
+}
+#retro-icon-dialog .ri-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 10px;
+}
+#retro-icon-dialog .ri-actions .xp {
+  min-width: 75px;
+}
+@media (pointer: coarse) {
+  #retro-icon-game,
+  #retro-icon-menu button,
+  #retro-icon-dialog .xp {
+    min-height: 34px;
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "stage": "private open-source preparation, not published",
+  "license_proposal": "MIT for original code only, pending owner confirmation",
+  "web_tests": {
+    "passed": 136,
+    "failed": 0
+  },
+  "desktop_tests": {
+    "passed": 47,
+    "failed": 0
+  },
+  "android_source_tests": {
+    "passed": 4,
+    "failed": 0
+  },
+  "release_manifest_tests": {
+    "passed": 2,
+    "failed": 0
+  },
+  "typescript_source_candidate": "passed",
+  "source_hygiene": "passed",
+  "asset_restore_integrity": "679 files verified including one local fixture",
+  "asset_hashes_pending_review": 391,
+  "public_gate": "blocked as expected",
+  "not_tested": [
+    "native compilation or real-device installation",
+    "public site deployment",
+    "GitHub Actions on GitHub",
+    "complete source/asset rights review",
+    "comprehensive secrets audit"
+  ]
+}

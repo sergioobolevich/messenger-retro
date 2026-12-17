@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Messenger · Pruebas de apariencia</title>
+<style>
+ body{margin:10px;background:#eef4fb;color:#163650;font:14px system-ui,sans-serif}
+ nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+ button,select{font:inherit;padding:4px 8px}
+ button{cursor:pointer}
+ output{display:block;padding:7px 0;min-height:20px}
+ output.ok{color:#12652a}
+ output.error{color:#a01410;font-weight:bold}
+ main{overflow:hidden;margin:auto}
+ iframe{border:0;transform-origin:top left}
+</style>
+<nav>
+ <b>Messenger</b>
+ <button id="run">Probar ediciones</button>
+ <label>Versión <select id="pick" disabled><option>Esperando la prueba</option></select></label>
+ <button id="options" disabled>Abrir Opciones</button>
+</nav>
+<output aria-live="polite">Usá una pestaña sin otras sesiones abiertas. Los datos de prueba se restauran al salir.</output>
+<main><iframe width="1180" height="720" title="Escritorio de prueba"></iframe></main>
+<script>
+const $=s=>document.querySelector(s), frame=$('iframe'), out=$('output'),pick=$('#pick')
+const doc=()=>frame.contentDocument, q=s=>doc().querySelector(s), all=s=>[...doc().querySelectorAll(s)]
+const delay=ms=>new Promise(r=>setTimeout(r,ms))
+const ids='msn10 msn20 msn30 msn46 win47 msn50 msn60 msn61 msn62 msn70 msn75 live80 live81 live85 live09 live11 live12'.split(' ')
+const prefix='msn-retro-v1:', keys=()=>Object.keys(localStorage).filter(k=>k.startsWith(prefix))
+let backup, first, second
+function restore(){
+ if(!backup)return
+ keys().forEach(k=>localStorage.removeItem(k))
+ for(const [k,v] of backup)localStorage.setItem(k,v)
+ backup=null
+}
+addEventListener('pagehide',restore)
+function fit(){
+ const factor=Math.min(1,document.body.clientWidth/frame.width,Math.max(.25,(innerHeight-$('main').offsetTop-8)/frame.height))
+ frame.style.transform='scale('+factor+')'
+ Object.assign($('main').style,{width:frame.width*factor+'px',height:frame.height*factor+'px'})
+}
+addEventListener('resize',fit)
+fit()
+function status(s,cls=''){out.textContent=s;out.className=cls;fit()}
+function check(ok,label){if(!ok)throw Error(label)}
+function visible(s){return !!q(s)?.getClientRects().length}
+function click(s){const b=q(s);check(b&&!b.disabled,'No se encontró el control '+s);b.click()}
+async function waitFor(s,ms=10000){
+ const end=performance.now()+ms
+ while(!visible(s)){
+   check(performance.now()<end,'Tiempo agotado esperando '+s)
+   await delay(45)
+ }
+ return q(s)
+}
+async function reset(){
+ if(!backup)backup=keys().map(k=>[k,localStorage.getItem(k)])
+ keys().forEach(k=>localStorage.removeItem(k))
+ for(const name of ['sound','alerts','newsView'])localStorage.setItem(prefix+name,'false')
+ // Se elimina el indicador XMPP únicamente del índice de prueba.
+ const url=new URL('./?local=1',location.href)
+ const response=await fetch(url,{cache:'no-store'})
+ check(response.ok,'No se pudo cargar el escritorio')
+ const source=await response.text()
+ frame.srcdoc=source.replace(/<meta\s+name=["']xp-live["'][^>]*>/gi,'')
+ await waitFor('[data-welcome=guest]',20000)
+ click('[data-welcome=guest]')
+ await waitFor('.main .login [type=submit]')
+ click('#tray [data-act=network]')
+ click('.dialup input[value=fast]')
+ click('.dialup [data-net=connect]')
+ await waitFor('#tray .net-online')
+ const nickname=q('.main .login [name=nickname]')
+ nickname.value='Cielo'
+ for(const [i,id] of ids.entries()){
+   switchTo(id)
+   check(visible('.main .login [name=status]')===(i>=9),'Estado previo al ingreso en '+id)
+   check(q('.main .login [name=nickname]').value==='Cielo','Se perdió el apodo antes de ingresar en '+id)
+ }
+ switchTo('live09')
+ check(nickname.value==='Cielo'&&q('.main .login [name=status]').options.length===4,'Cambio de aspecto en el inicio')
+ switchTo('msn75')
+ check(nickname.value==='Cielo'&&q('.main .login [name=status]').options.length===7,'No se restauraron los estados')
+ click('.main .login [type=submit]')
+ await waitFor('.main .friend:not(.off)')
+ const people=all('.main .friend:not(.off)').map(row=>row.dataset.val)
+ first='mariana@example.test'
+ second=people.find(id=>id!==first)
+ check(people.includes(first)&&people.length>=3,'Se necesitan Mariana y otros dos contactos de prueba')
+ click('.friend[data-val="'+first+'"]')
+ await waitFor(chat(first)+' textarea')
+}
+const chat=id=>'.chat[data-id="'+id+'"]'
+function options(){
+ if(!q('#msn-edition')){
+   click('.main nav [data-val="Herramientas"]')
+   click('#popup [data-act=options]')
+ }
+ check(visible('#msn-edition'),'No se abrió Herramientas → Opciones')
+ return q('#msn-edition')
+}
+function switchTo(id){
+ const sel=options()
+ sel.value=id
+ check(sel.value===id,'Falta la versión '+id)
+ sel.dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}))
+ check(q('.edition-preview').textContent.includes(sel.selectedOptions[0].textContent),'Vista previa incorrecta para '+id)
+ q('.msn-options [name=tabsEnabled]').checked=true
+ click('.msn-options [type=submit]')
+ check(doc().documentElement.dataset.msn===id,'No se aplicó '+id)
+ pick.value=id
+}
+function guard(fn){try{fn()}catch(e){status(e.message,'error')}}
+$('#options').onclick=()=>guard(options)
+pick.onchange=()=>guard(()=>{switchTo(pick.value);status('Versión activa · '+pick.selectedOptions[0].textContent)})
+function checkScene(){
+ const previous=q('.main .profile').style.getPropertyValue('--msn-scene')
+ click('.main [data-act=scene]')
+ click('.msn-scenes [value="4"]')
+ click('dialog[open] [type=submit]')
+ const now=q('.main .profile').style.getPropertyValue('--msn-scene')
+ check(now&&now!==previous,'No cambió la escena')
+}
+function checkTabs(){
+ click('.friend[data-val="'+second+'"]')
+ check(!visible(chat(first)),'La pestaña anterior quedó abierta por detrás')
+ check(all(chat(second)+' .msn-tab').length===2,'Faltan pestañas para ambas conversaciones')
+ click(chat(second)+' .msn-tab[data-val="'+first+'"]')
+ check(q(chat(first)).classList.contains('active')&&!visible(chat(second)),'No se activó la primera pestaña')
+}
+function checkContactMouse(){
+ const row=all('.main .friend:not(.off)').find(el=>el.dataset.val!==first&&el.dataset.val!==second)
+ const other=row?.dataset.val
+ check(other&&!q(chat(other)),'No hay un tercer contacto disponible para el doble clic')
+ const press=detail=>row.dispatchEvent(new frame.contentWindow.MouseEvent('click',{
+   view:frame.contentWindow,bubbles:true,cancelable:true,detail,button:0
+ }))
+ press(1)
+ check(!q(chat(other))&&row.classList.contains('selected'),'Un clic debe seleccionar el contacto sin abrirlo')
+ press(2)
+ check(visible(chat(other)+' textarea'),'El segundo clic debe iniciar la conversación')
+ click(chat(other)+' .caption [data-act=close]')
+ check(!q(chat(other)),'El chat de prueba no se cerró')
+ if(!visible(chat(first)))click('.friend[data-val="'+first+'"]')
+}
+function checkTimeline(i,text){
+ const root=chat(first)
+ const control=(sel,expected,label)=>check(visible(sel)===expected,label+' debería '+(expected?'estar visible':'estar oculto'))
+ control(root+' .format [data-act=font]',i>=1,'Formato del texto')
+ const colors=all(root+' .log article p').slice(0,2).map(el=>frame.contentWindow.getComputedStyle(el).color)
+ check(colors.length===2&&((colors[0]!==colors[1])===(i>=1)),'Formato del historial incorrecto')
+ control(root+' .log article .emo',i>=2,'Emoticonos del historial')
+ control(root+' .format [data-act=emotes]',i>=3,'Selector de emoticonos')
+ control(root+' .toolbar [data-act=file]',i>=2,'Envío de archivos')
+ control(root+' .toolbar [data-act=voice]',i>=2,'Voz')
+ control(root+' .toolbar [data-act=camera]',i>=4,'Cámara web')
+ control('.main .profile .myavatar',i>=6,'Imagen de perfil')
+ control('.main .profile .personal',i>=9,'Mensaje personal')
+ control(root+' .format [data-act=clip]',i>=10,'Clip de voz (F2)')
+ control(root+' .format [data-act=winks]',i>=9,'Guiños')
+ control(root+' .format [data-act=nudge]',i>=9,'Zumbidos')
+ control(root+' .tabs [data-act=ink]',i>=9&&i<15,'Escritura a mano')
+ control(root+' .msn-composer-preview:not([hidden]) img.emo',i>=8,'Vista de emoticonos mientras se escribe')
+ if(i>=8){
+   const preview=q(root+' .msn-composer-preview')
+   check(preview.textContent===text&&preview.querySelector('img.emo').alt===':)','La vista previa no corresponde al borrador')
+   if(i===10){
+     click(root+' .tabs [data-act=ink]')
+     check(visible(root+' .ink')&&!visible(root+' .msn-composer-preview'),'Se superponen tinta y emoticonos')
+     click(root+' .tabs [data-act=text]')
+     check(visible(root+' .msn-composer-preview img.emo'),'No se restauró la vista previa al volver al teclado')
+   }
+ }
+ check(q(root+' textarea').value===text,'Cambió el texto al mostrar emoticonos')
+}
+function checkWindowStyle(i){
+ const root=chat(first), win=q(root)
+ const tint=root+' [data-act=tint]'
+ const hasTint=i>=7&&i<=13
+ check(visible(tint)===hasTint,'Selector de color fuera de versión')
+ if(hasTint){
+   click(tint)
+   click('#popup [data-act=setTint][data-val="2"]')
+   check(win.classList.contains('msn-tinted'),'No se aplicó el color')
+   click(tint)
+   click('#popup [data-act=setTint][data-val="0"]')
+   check(!win.classList.contains('msn-tinted'),'No se recuperó el color original')
+ }
+ click(root+' nav [data-val=Herramientas]')
+ check(visible('#popup [data-act=chrome]')===(i>=7),'Marco de conversación fuera de versión')
+ if(i>=7){
+   click('#popup [data-act=chrome]')
+   check(win.classList.contains('msn-frameless')&&!visible(root+' nav'),'No se ocultó el marco')
+   const restore=root+' .toolbar [data-act=chrome]'
+   check(visible(restore),'No se puede restaurar el marco')
+   click(restore)
+   check(!win.classList.contains('msn-frameless')&&visible(root+' nav'),'No se restauró el marco')
+ }else{
+   doc().body.dispatchEvent(new frame.contentWindow.KeyboardEvent('keydown',{key:'Escape',bubbles:true}))
+ }
+}
+async function checkLayout(i){
+ check(visible('.main .live-layout-button')===(i>=14),'Diseño de contactos fuera de versión')
+ if(i<14)return
+ for(const value of ['large','status']){
+   click('.main .live-layout-button')
+   const panel='dialog.live-layout-panel[open]'
+   const size=q(panel+' .live-size-contacts')
+   check(size,'No se abrió el ajuste de tamaño')
+   size.value=value
+   size.dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}))
+   const closing=q(panel)
+   const closed=new Promise(resolve=>closing.addEventListener('close',resolve,{once:true}))
+   click(panel+' [type=submit]')
+   check(!closing.open,'El diálogo de diseño no se cerró')
+   await closed
+   check(visible('.main .list .friend .live-contact-photo')===(value==='large'),'Tamaño de los contactos incorrecto')
+ }
+}
+async function run(){
+ $('#run').disabled=pick.disabled=$('#options').disabled=true
+ let phase='Acceso de Visitante y Banda Ancha'
+ try{
+   status(phase+'…')
+   await reset()
+   const sel=options()
+   check(sel.options.length===17,'Se esperaban 17 ediciones')
+   pick.replaceChildren(...Array.from(sel.options,o=>new Option(o.textContent,o.value)))
+   const text='Borrador que debe conservarse al cambiar de edición :)'
+   const area=q(chat(first)+' textarea')
+   area.value=text
+   area.dispatchEvent(new frame.contentWindow.Event('input',{bubbles:true}))
+   for(const [i,id] of ids.entries()){
+     phase=(i+1)+' / 17 · '+id
+     status(phase)
+     switchTo(id)
+     await delay(70)
+     check(q(chat(first)+' textarea').value===text,'Se perdió el borrador')
+     check(visible('.main .friend')&&visible(chat(first)+' .send'),'No se ven los contactos o el botón Enviar')
+     check(visible('.main [data-act=scene]')===(i>=14),'Escenas fuera de versión')
+     check(visible(chat(first)+' .format [data-act=wall]')===(i>=6),'Fondos fuera de versión')
+     checkTimeline(i,text)
+     checkContactMouse()
+     checkWindowStyle(i)
+     await checkLayout(i)
+     if(id==='live09')checkScene()
+     if(id==='live11')checkTabs()
+     if(id==='live12')check(visible(chat(first)+' .msn-tabs'),'Faltan pestañas de 2012')
+   }
+   phase='Fondos de conversación'
+   status(phase)
+   switchTo('msn75')
+   check(!q('.msn-tabs'),'Quedaron pestañas al volver a 7.5')
+   await checkWalls()
+   check(q(chat(first)+' textarea').value===text,'Se perdió el borrador al cambiar el fondo')
+   status('✓ 17 ediciones · Ingreso · Doble clic · Borrador · Emoticonos · Herramientas · Color y marco · Contactos · Escenas · Pestañas · Fondos · MSN 7.5','ok')
+ }catch(e){status(phase+' — '+e.message,'error');console.error(e)}
+ finally{
+   if(first&&q('.main .friend')){
+     try{
+       if(q('dialog [data-act=cancel]'))click('dialog [data-act=cancel]')
+       if(doc().documentElement.dataset.msn!=='msn75')switchTo('msn75')
+       if(q(chat(second)))click(chat(second)+' [data-act=close]')
+       click('.friend[data-val="'+first+'"]')
+     }catch(error){status(out.textContent+' · '+error.message,'error')}
+     pick.disabled=$('#options').disabled=false
+   }
+   $('#run').disabled=false
+ }
+}
+$('#run').onclick=run
+async function checkWalls(){
+ const wall=()=>click(chat(first)+' .format [data-act=wall]')
+ const image=id=>q(chat(id)+' .log').style.backgroundImage
+ const choose=n=>{wall();click('#popup .wall [data-val="'+n+'"]')}
+ wall()
+ check(visible('#popup .wall .wall-thumb'),'No se ven las miniaturas')
+ click('#popup .wall [data-val="3"]')
+ check(image(first).includes('342.jpg')&&!image(second),'El fondo del contacto debe ser independiente')
+ wall()
+ click('#popup [data-act=wallManager]')
+ const list=q('#wall-list')
+ list.value='2'
+ list.dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}))
+ check(q('.wall-sample').style.backgroundImage.includes('341.jpg'),'Falló la vista previa del fondo')
+ click('.wall-editor .set-default')
+ click('.wall-editor [type=submit]')
+ check(image(first).includes('341.jpg')&&image(second)===image(first),'No se heredó el fondo predeterminado')
+ choose(0)
+ check(!image(first)&&image(second),'Sin fondo debe respetar la excepción por contacto')
+ wall()
+ click('#popup [data-act=wallReset]')
+ check(image(first)===image(second)&&image(first),'No se recuperó el predeterminado')
+ choose(6)
+ check(q(chat(first)+' .log').dataset.motion==='bubbles','No se aplicaron las burbujas')
+ choose(3)
+ switchTo('msn30')
+ check(!image(first),'La edición 3.0 no debería mostrar fondos')
+ switchTo('msn75')
+ check(image(first).includes('342.jpg'),'Se perdió el fondo al volver a 7.5')
+}
+</script>
+</html>

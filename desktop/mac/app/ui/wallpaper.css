@@ -1,0 +1,51 @@
+.win.chat .readbox .log{background-position:center;background-size:100% 100%;background-attachment:scroll;background-repeat:no-repeat}
+.win.chat .readbox .log.photo-wall{background-size:cover}
+.win.chat .readbox .log.wall-drop{outline:2px dashed #196dc1;outline-offset:-3px}
+.wall-sample,.wall-thumb{display:block;background-color:#fff;background-size:100% 100%;background-position:center;overflow:hidden}
+#popup.wall-palette{width:276px;max-height:min(470px,calc(100vh - 40px));overflow:auto;box-shadow:2px 3px 5px #0004;padding:3px;border-color:#6286b7;background:#fff}
+.wall-palette .picker.wall{grid-template-columns:repeat(3,1fr);gap:1px}
+.wall-palette .picker.wall button{position:relative;padding:3px 1px 2px;font:11px Tahoma,sans-serif;line-height:16px}
+.wall-palette .picker.wall button.selected{background:#e2efff;border-color:#7ca6dc}
+.wall-palette .picker.wall button.selected::after{content:'✓';position:absolute;left:3px;top:3px;width:14px;height:14px;background:#fff;border:1px solid #4a7bbb;color:#1145a1;font:bold 12px Arial}
+.wall-palette .picker.wall .wall-thumb{width:73px;height:45px;border:1px solid #a4b1bb;box-shadow:1px 1px 1px #7893}
+.wall-palette .wall-commands{padding:3px;border-top:1px solid #adbfdb}
+.wall-palette .wall-commands button{display:flex;width:100%;padding:4px;align-items:center;gap:8px;border:1px solid transparent;text-align:left;line-height:16px}
+.wall-palette .wall-commands button:disabled{color:#848484}
+.wall-palette .wall-commands button:disabled img{filter:grayscale(1);opacity:.6}
+.wall-palette .wall-commands button:enabled:is(:hover,:focus-visible){background:#d4e5fd;border-color:#658cc2}
+.wall-palette .wall-commands button img{width:16px;height:16px;object-fit:contain}
+.wall-palette .wall-commands hr{border:0;border-top:1px solid #c9d3e2;margin:2px 4px 2px 28px}
+.win.dialog.wall-editor{width:min(430px,96vw)}
+.wall-editor form.client{padding:12px 14px;gap:6px}
+.wall-editor .wall-library{display:grid;grid-template-columns:1fr 1.35fr;gap:12px}
+.wall-editor select{display:block;margin-top:5px;font:12px Tahoma,Arial,sans-serif;border:1px solid #7f9db9;border-radius:0;background:white;color:#111;width:100%;height:209px}
+.wall-editor select option{padding:2px 3px}
+.wall-editor select option:checked{color:#fff;background:#316ac5}
+.wall-editor .wall-sample{margin:5px 0 7px;height:144px;border:1px solid #899ab3}
+.wall-editor .wall-controls{display:flex;margin-bottom:5px;gap:5px}
+.wall-editor .wall-controls button{flex:1;min-width:0}
+.wall-editor .set-default{width:100%}
+.wall-editor .wall-problem{color:#9c2016}
+.wall-editor .wall-problem:empty{display:none}
+.wall-editor .actions{margin:4px 0 0}
+.wall-editor small{font-size:11px;color:#444}
+.wall-editor button:disabled{color:#888}
+.wall-invite{display:flex;gap:7px;padding:6px 7px;background:#fffdf3ed;border:1px solid #e4cd96;margin:4px 0}
+.wall-invite img{width:16px;height:16px}
+.win.chat .log[data-motion=bubbles],:is(.wall-thumb,.wall-sample)[data-motion=bubbles]{
+  background-image:radial-gradient(circle at 17px 15px,#ffffffbf 2px,#ffffff43 4px,transparent 11px,#ffffffb8 13px,transparent 14px),radial-gradient(circle at 34px 34px,#ffffffa0 2px,#ffffff30 5px,transparent 21px,#97d9ef92 23px,#fff9 24px,transparent 25px),linear-gradient(160deg,#f5ffff,#c7f2fc 62%,#83cae5);
+  background-size:113px 88px,167px 155px,100% 100%;background-repeat:repeat,repeat,no-repeat;animation:wall-water 17s linear infinite
+}
+.win.chat .log[data-motion=glints],:is(.wall-thumb,.wall-sample)[data-motion=glints]{
+  background-image:radial-gradient(ellipse 2px 11px at 20px 25px,#fff,transparent),radial-gradient(ellipse 11px 2px at 20px 25px,#fff,transparent),radial-gradient(circle at 38px 46px,#fffd 1px,transparent 3px),linear-gradient(125deg,#fffafc,#ebdaff 68%,#d3b7ef);
+  background-size:74px 71px,74px 71px,61px 53px,100% 100%;background-repeat:repeat,repeat,repeat,no-repeat;animation:wall-glint 15s linear infinite
+}
+.win.chat .log[data-motion=aurora],:is(.wall-thumb,.wall-sample)[data-motion=aurora]{
+  background-image:radial-gradient(ellipse at 70% 150%,transparent 50%,#fffe 54%,transparent 57%),radial-gradient(ellipse at 60% 140%,#8bdab9 16%,transparent 45%,#fff9 53%,transparent 59%),linear-gradient(153deg,#e1edf8,#d4fffb,#d0ef8b);
+  background-size:166% 125%,200% 123%,100% 100%;animation:wall-aurora 12s ease-in-out infinite alternate
+}
+@keyframes wall-water{from{background-position:0 0,0 0,center}to{background-position:113px -352px,-167px -310px,center}}
+@keyframes wall-glint{from{background-position:0 0,0 0,0 0,center}to{background-position:74px 71px,74px 71px,122px 106px,center}}
+@keyframes wall-aurora{from{background-position:left bottom,right bottom,center}to{background-position:right bottom,left bottom,center}}
+@media(prefers-reduced-motion:reduce){.win.chat .log[data-motion],.wall-thumb[data-motion],.wall-sample[data-motion]{animation:none!important}}
+@media(max-width:385px){.wall-editor .wall-library{gap:5px}.wall-editor .wall-controls button{padding-inline:0}.wall-editor .wall-library>div{min-width:0}.wall-editor .wall-controls{gap:2px}}

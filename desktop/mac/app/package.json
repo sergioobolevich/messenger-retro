@@ -1,0 +1,7 @@
+{
+  "name": "messenger-retro",
+  "version": "0.1.8",
+  "author": "Sergio Obolevich (https://sergio.obolevich.dev)",
+  "productName": "Messenger Retro",
+  "main": "main.cjs"
+}

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windows XP · Prueba de volumen</title>
+<style>
+ body{margin:10px;background:#eef4fb;color:#163650;font:14px system-ui,sans-serif}
+ header,#checks{display:flex;align-items:center;gap:5px 14px;flex-wrap:wrap}
+ button{font:inherit;padding:5px 10px;cursor:pointer}
+ #checks{margin:8px 0}
+ #checks,.ok{color:#12652a}
+ .error{color:#a01410;font-weight:bold}
+ main{overflow:hidden;margin:auto}
+ iframe{border:0;transform-origin:top left}
+</style>
+<header>
+ <button id="run">Probar volumen</button>
+ <output id="result" aria-live="polite">Usá una pestaña sin otras sesiones abiertas. Se restaurarán las preferencias al terminar.</output>
+</header>
+<div id="checks"></div>
+<main><iframe width="1180" height="720" title="Escritorio de prueba"></iframe></main>
+<script>
+'use strict'
+const $=s=>document.querySelector(s), frame=$('iframe'), out=$('#result'), run=$('#run'), checks=$('#checks')
+const win=()=>frame.contentWindow, doc=()=>frame.contentDocument, q=s=>doc()?.querySelector(s)
+const tray='#tray [data-act=masterVolume]', panel='#xp-volume', level='#xp-master-level', mute='#xp-master-mute'
+const prefix='msn-retro-v1:', key=prefix+'systemVolume'
+const gameKeys=['orbita2000:mute','orbita2000:best','xp-retro:play-cs:v1']
+const keys=()=>Object.keys(localStorage).filter(k=>k.startsWith(prefix)||gameKeys.includes(k))
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+const near=(x,y)=>Math.abs(Number(x)-y)<.0001
+let backup
+function fit(){
+ const k=Math.min(1,document.body.clientWidth/frame.width,Math.max(.25,(innerHeight-$('main').offsetTop-8)/frame.height))
+ frame.style.transform='scale('+k+')'
+ Object.assign($('main').style,{width:frame.width*k+'px',height:frame.height*k+'px'})
+}
+addEventListener('resize',fit)
+fit()
+function restore(){
+ if(!backup)return
+ keys().forEach(k=>localStorage.removeItem(k))
+ for(const [k,v] of backup)localStorage.setItem(k,v)
+ backup=null
+}
+addEventListener('pagehide',restore)
+function check(ok,reason){if(!ok)throw Error(reason)}
+function pass(label){
+ const result=document.createElement('span')
+ result.textContent='✓ '+label
+ checks.append(result)
+ fit()
+}
+function get(s){const el=q(s);check(el,'Falta '+s);return el}
+function click(s){const el=get(s);check(!el.disabled,'Control deshabilitado '+s);el.click()}
+async function until(test,reason,ms=16000){
+ const end=performance.now()+ms
+ while(!test()){
+   check(performance.now()<end,reason)
+   await delay(40)
+ }
+}
+async function enter(source){
+ const previous=doc()
+ frame.srcdoc=source
+ await until(()=>doc()!==previous && q('[data-welcome=guest]'),'No apareció la bienvenida de XP')
+ click('[data-welcome=guest]')
+ await until(()=>q('.main .login') && q(tray) && q(panel),'No apareció el escritorio')
+ check(!q('meta[name=xp-live]'),'La prueba debe ser local')
+}
+function launch(id){
+ const button=get('.shortcut[data-act="'+id+'"]')
+ button.click()
+ button.dispatchEvent(new (win().MouseEvent)('dblclick',{bubbles:true,cancelable:true,detail:2}))
+ get('.win.'+id)
+}
+function slider(s,n){
+ const input=get(s)
+ input.value=String(n)
+ input.dispatchEvent(new (win().Event)('input',{bubbles:true}))
+}
+function show(){if(get(panel).hidden)click(tray);check(!get(panel).hidden,'No se abrió el volumen')}
+function setLevel(n){show();slider(level,n)}
+function silence(on){
+ show()
+ const box=get(mute)
+ box.checked=on
+ box.dispatchEvent(new (win().Event)('change',{bubbles:true}))
+}
+function state(n,muted){
+ check(get(level).valueAsNumber===n && get(mute).checked===muted,'Controles de volumen en '+n+' %')
+ check(get(tray).matches('.xp-speaker.is-muted')===(muted||n===0),'Icono de silencio en la bandeja')
+ const value=JSON.parse(localStorage.getItem(key))
+ check(value?.level===n && value?.muted===muted,'Preferencia guardada en '+n+' %')
+}
+async function webamp(gain){
+ await until(()=>{
+   const p=q('.wa-frame')?.dataset
+   return p && !q('.wa-loading') && near(p.playerGain,.65) && near(p.xpGain,gain) && near(p.outputGain,.65*gain)
+ },'Winamp no conservó el 65 % al cambiar XP a '+Math.round(gain*100)+' %')
+}
+async function msn(gain){
+ // Leer el nivel justo antes de reproducir el aviso, sin emitir sonido durante la prueba.
+ const played=[], proto=win().HTMLAudioElement.prototype
+ const old=Object.getOwnPropertyDescriptor(proto,'play')
+ proto.play=function(){played.push(this.muted?0:this.volume);return Promise.resolve()}
+ try{
+   click('.main nav [data-val=Herramientas]')
+   click('#popup [data-act=sounds]')
+   click('.soundlist [data-val=message]')
+   await delay(40)
+   check((gain===0||played.length>0)&&played.every(x=>near(x,gain)),'Volumen del mensaje de MSN en '+gain*100+' %')
+   click('dialog .actions [data-act=cancel]')
+ }finally{
+   if(old)Object.defineProperty(proto,'play',old)
+   else delete proto.play
+ }
+}
+function checkLevels(name,read){
+ const verify=(gain,phase)=>check(near(read(),gain),name+' · '+phase)
+ verify(.75,'no tomó el nivel inicial')
+ setLevel(30)
+ verify(.3,'no cambió de volumen')
+ silence(true)
+ verify(0,'no se silenció')
+ silence(false)
+ verify(.3,'no volvió a sonar')
+}
+function gameOutput(id,label,trigger){
+ // Usar nodos Web Audio reales sin conectar el grafo a los altavoces.
+ const host=win(), saved=host.AudioContext
+ const engine=new host.OfflineAudioContext(1,4096,44100)
+ let master,tones=0,closed=false
+ host.AudioContext=class {
+   state='running'
+   currentTime=0
+   destination=engine.destination
+   createOscillator(){return engine.createOscillator()}
+   createGain(){
+     const node=engine.createGain(), connect=node.connect.bind(node)
+     node.connect=target=>{
+       const result=connect(target)
+       if(target===engine.destination)master=node
+       else if(target===master)tones++
+       return result
+     }
+     return node
+   }
+   async close(){closed=true}
+ }
+ try{
+   setLevel(75)
+   click('#start')
+   click('#popup [data-start-menu=programs]')
+   if(id!=='cs')click('#popup [data-start-menu=games]')
+   click('#start-'+(id!=='cs'?'games':'programs')+' [data-act='+id+']')
+   trigger()
+   check(master&&tones>0,label+' · no se conectó el sonido al control de salida')
+   checkLevels(label,()=>master.gain.value)
+   const before=tones
+   trigger()
+   check(tones>before&&!q('.cs iframe, #tray .net-online'),label+' · falta un efecto local al volver a activar el audio')
+   click('.win.'+id+' .caption [data-act=close]')
+   setLevel(75)
+   check(closed&&near(master.gain.value,.3),label+' · quedó una salida activa al cerrar')
+   pass(label)
+ }finally{host.AudioContext=saved}
+}
+function dialOutput(){
+ const host=win(), saved=host.Audio
+ let modem,plays=0,pauses=0
+ // Detectar la pista del módem sin cargar audio ni esperar los 36 s de marcación.
+ host.Audio=function(url){
+   const node=doc().createElement('audio')
+   if(String(url).endsWith('dialup/modem.wav'))modem=node
+   node.play=async()=>{plays++}
+   node.pause=()=>{pauses++}
+   return node
+ }
+ try{
+   setLevel(75)
+   click('#tray [data-act=network]')
+   click('.dialup input[value=dial]')
+   if(!get('.dialup [name=tone]').checked)click('.dialup [name=tone]')
+   click('.dialup [data-net=connect]')
+   check(modem&&plays===1&&q('#tray .net-dialing'),'No se inició el tono del módem')
+   checkLevels('Módem',()=>modem.muted?0:modem.volume/.54)
+   check(plays===1&&!pauses&&q('.dialup .net-page'),'Cambiar el volumen interrumpió el marcado')
+   click('.dialup [data-net=cancel]')
+   setLevel(75)
+   check(pauses===1&&near(modem.volume,.54*.3)&&q('#tray .net-offline'),'El módem no liberó la salida al cancelar')
+   pass('Marcación telefónica')
+ }finally{host.Audio=saved}
+}
+async function test(){
+ const read=async path=>{
+   const response=await fetch(path,{cache:'no-store'})
+   check(response.ok,'No se pudo cargar '+path)
+   return response.text()
+ }
+ const [page,webampCode]=await Promise.all([read('./index.html'),read('./vendor/webamp.min.js')])
+ const source=page.replace(/<meta\s+name=["']xp-live["'][^>]*>/gi,'')
+ backup=keys().map(k=>[k,localStorage.getItem(k)])
+ keys().forEach(k=>localStorage.removeItem(k))
+ await enter(source)
+ check(get(panel).hidden,'El panel debe empezar cerrado')
+ show()
+ check(get(level).type==='range' && get(level).min==='0' && get(level).max==='100','Rango de volumen 0 a 100')
+ get(level).dispatchEvent(new (win().KeyboardEvent)('keydown',{key:'Escape',bubbles:true,cancelable:true}))
+ check(get(panel).hidden,'Escape no cerró el panel')
+ pass('Bandeja y Escape')
+ setLevel(50)
+ state(50,false)
+ await msn(.5)
+ pass('Aviso de MSN al 50 %')
+ // El documento local sin XMPP usa la misma ruta de carga de Webamp que la edición portable.
+ win().__webamp=webampCode
+ launch('winamp')
+ await webamp(.5)
+ check(!get('.wa-frame').sandbox.contains('allow-same-origin'),'Se perdió el aislamiento de Winamp')
+ pass('Winamp al 32,5 %')
+ launch('wmp')
+ const audio=get('.win.wmp audio')
+ slider('.wmp-volume',38)
+ check(near(audio.volume,.19)&&!audio.muted,'WMP debe multiplicar 38 % por 50 %')
+ pass('Windows Media Player al 19 %')
+ const fixtures=doc().createElement('div')
+ fixtures.hidden=true
+ fixtures.innerHTML='<div class="voice-rec"><audio></audio></div><div class="msn-attachment"><audio></audio></div><div id="msn-live-call"><video class="msn-theirs"></video><video class="msn-self" muted></video></div>'
+ const [clip,sent,remote,self]=fixtures.querySelectorAll('audio,video')
+ clip.volume=.8
+ sent.muted=true
+ doc().body.append(fixtures)
+ await until(()=>near(clip.volume,.4) && near(remote.volume,.5),'Nivel de clips y llamadas de MSN')
+ check(sent.muted&&self.muted&&near(self.volume,1),'XP modificó el silencio local o el retorno de cámara')
+ pass('Clip, adjunto y llamada de MSN')
+ silence(true)
+ state(50,true)
+ await webamp(0)
+ check(near(audio.volume,0)&&get('.wmp-volume').value==='38','WMP perdió su volumen interno')
+ check(clip.muted&&sent.muted&&remote.muted&&self.muted,'Silencio de medios de MSN')
+ await msn(0)
+ pass('Silencio general')
+ setLevel(40)
+ state(40,false)
+ await webamp(.4)
+ check(near(audio.volume,.152)&&!audio.muted,'Volumen de WMP después de quitar silencio')
+ check(near(clip.volume,.32)&&!clip.muted&&sent.muted&&near(remote.volume,.4)&&!remote.muted&&self.muted,'Restauración de los controles locales de MSN')
+ pass('Subir volumen quita el silencio')
+ fixtures.remove()
+ click('.wmp-buttons [data-do=mute]')
+ setLevel(0)
+ state(0,false)
+ await webamp(0)
+ setLevel(75)
+ await webamp(.75)
+ check(audio.muted&&near(audio.volume,.285),'Se perdió el silencio propio de WMP')
+ pass('Niveles independientes al pasar por cero')
+ click('.win.wmp .caption [data-act=close]')
+ click('.win.winamp .caption [data-act=close]')
+ check(!q('.wa-frame,.win.wmp'),'No se cerraron los reproductores')
+ silence(true)
+ state(75,true)
+ await enter(source)
+ show()
+ state(75,true)
+ silence(false)
+ await enter(source)
+ show()
+ state(75,false)
+ await msn(.75)
+ pass('Persistencia de nivel y silencio en dos reinicios')
+ gameOutput('solitario','Solitario',()=>click('.sol-stock'))
+ let cell=0
+ gameOutput('mines','Buscaminas',()=>get('[data-cell="'+(cell++)+'"]').dispatchEvent(new (win().MouseEvent)('contextmenu',{bubbles:true,cancelable:true})))
+ gameOutput('pinball','Pinball',()=>click('[data-pb=new]'))
+ gameOutput('cs','Menú de CS',()=>get('.cs-art [data-cs=options]').dispatchEvent(new (win().Event)('pointerenter')))
+ dialOutput()
+}
+run.onclick=async()=>{
+ run.disabled=true
+ checks.replaceChildren()
+ out.className=''
+ out.textContent='Probando el volumen…'
+ try{
+   await test()
+   out.className='ok'
+   out.textContent=checks.childElementCount+' pruebas aprobadas · 0 fallas'
+ }catch(error){
+   out.className='error'
+   out.textContent='Fallo · '+error.message
+ }finally{
+   frame.remove()
+   frame.removeAttribute('srcdoc')
+   $('main').append(frame)
+   restore()
+   run.disabled=false
+   fit()
+ }
+}
+</script>
+</html>

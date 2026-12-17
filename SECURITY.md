@@ -1,0 +1,7 @@
+# Security / Seguridad
+
+This project is an independent retro client. Do not use an original Microsoft account/password to sign in. Guest communication is ephemeral. The service uses a project-specific encrypted envelope protocol; it has not had an independent cryptographic audit and is not OMEMO. Private sessions depend on a shared secret and comparison of verification codes. Public guest profiles and routing metadata are visible to the relay. Peer media transfers and calls may reveal IP addresses. Avoid sensitive communication before independent review.
+
+The D1 relay stores short-lived session identifiers, public presence and routing metadata, and undelivered encrypted packets. Sessions and queued packets expire after 180 seconds. In the proposed Worker adapter a scheduled cleanup runs every five minutes in addition to request-time cleanup. Deletion is not a guarantee about infrastructure logs, backups, browser history or recipient copies. No default server chat history is advertised. A separate optional verified-account service has its own privacy model (`desktop/server/README.md`). Do not log message bodies, phone numbers or credentials.
+
+Report suspected issues privately to the project maintainer through a trusted contact channel. Do not post private messages, real credentials, or vulnerable production details in public issues. Include a minimal reproduction against an isolated local test deployment. Supported versions and a dedicated contact will be established before public launch.

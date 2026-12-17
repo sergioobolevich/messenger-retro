@@ -1,0 +1,22 @@
+name: Source validation
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/oss-export.py verify-source --tracked
+      - run: npm ci --prefix web --ignore-scripts
+      - run: npm ci --prefix desktop/mac --ignore-scripts
+      - run: npm run typecheck --prefix web
+      - run: npm run build --prefix desktop/mac
+      - run: node --test tools/release-manifest.test.mjs
+      # Asset-dependent tests run locally with authorized assets, or in the manual full-build workflow after clearance.

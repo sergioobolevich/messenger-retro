@@ -1,0 +1,12 @@
+mensajero.example.com {
+    @api path /v1/code /v1/verify /v1/logout /http-bind
+    handle @api {
+        request_body {
+            max_size 40KB
+        }
+        reverse_proxy 127.0.0.1:8787 {
+            header_up X-Real-IP {remote_host}
+        }
+    }
+    respond 404
+}

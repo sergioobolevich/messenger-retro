@@ -1,0 +1,21 @@
+{
+  "name": "msn-retro-web",
+  "version": "0.16.4",
+  "author": "Sergio Obolevich (https://sergio.obolevich.dev)",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.16"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && npm run preview",
+    "preview": "node scripts/serve.mjs",
+    "test": "npm run build && node --experimental-strip-types --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "assets:original": "node scripts/import-original.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  }
+}

@@ -1,0 +1,11 @@
+<resources>
+  <string name="load_error">No se pudo iniciar Messenger. Comprobá que Android System WebView esté actualizado.</string>
+  <string name="retry">Reintentar</string>
+  <string name="close">Cerrar</string>
+  <string name="restart_title">Se interrumpió la sesión</string>
+  <string name="restart_message">Volvé a abrir Messenger para conectarte de nuevo.</string>
+  <string name="restart">Volver a abrir</string>
+  <string name="notification_channel">Mensajes de Messenger</string>
+  <string name="notification_unread">Tenés mensajes sin leer.</string>
+  <string name="save_error">No se pudo guardar el archivo.</string>
+</resources>

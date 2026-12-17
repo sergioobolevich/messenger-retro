@@ -1,0 +1,95 @@
+/* Windows Live Messenger 2009 y posteriores. Diseño de la lista de contactos. */
+.main .find .live-layout-button {
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:24px;
+  height:24px;
+  border:1px solid transparent;
+  border-radius:3px;
+}
+.main .find .live-layout-button:is(:hover,:focus-visible),
+.main .live-ticker button:is(:hover,:focus-visible) {
+  background:linear-gradient(#fcfeff,#e7f4fd 48%,#d4ebff 50%,#eef8ff);
+  border-color:#97bbd3;
+  box-shadow:inset 0 0 1px white;
+}
+.live-layout-button i {
+  display:block;
+  position:relative;
+  width:16px;
+  height:14px;
+  background:linear-gradient(#a5ddf7,#4a9ac8 3px,#fbfdfe 3px);
+  border:1px solid #547b98;
+  border-radius:1px;
+  box-shadow:0 1px 1px #23476425;
+}
+.live-layout-button i::before,
+.live-layout-button i::after {
+  content:"";position:absolute;top:4px;left:1px;
+  width:3px;height:3px;background:#91c536;box-shadow:0 4px #f3ac24;
+}
+.live-layout-button i::after {left:5px;width:8px;height:2px;top:5px;background:#66829a;box-shadow:0 4px #93a8b9}
+.win.dialog.live-layout-panel {position:fixed;width:min(346px,96vw);font:12px Tahoma,Retro,Arial,sans-serif;color:#111}
+.win.dialog.live-layout-panel > .client {background:#ece9d8;padding:13px;gap:11px}
+.live-layout-panel .caption strong {padding-left:4px}
+.live-layout-panel fieldset {background:#fcfcfa;border-color:#a9a799}
+.live-layout-panel fieldset label.live-size-row {display:flex;justify-content:space-between;align-items:center;gap:8px}
+.live-layout-panel .live-size-row select {width:47%;font:inherit;min-width:99px}
+.win.main .list .friend:has(.live-contact-photo)::before {display:none}
+.win.main .list .friend[data-live-size="large"] {--live-pic:48px}
+.win.main .list .friend[data-live-size="medium"] {--live-pic:36px}
+.win.main .list .friend[data-live-size="small"] {--live-pic:23px}
+.win.main .list .friend:has(.live-contact-photo) {height:calc(var(--live-pic) + 8px);padding-block:4px;gap:8px}
+.win.main .list .friend .live-contact-photo {
+  box-sizing:border-box;
+  display:flex;
+  align-items:stretch;
+  flex:none;
+  width:var(--live-pic);height:var(--live-pic);
+  padding:calc(var(--live-pic) / 15);
+  background:linear-gradient(151deg,#fff9,transparent 42%,#0001 44%,#fff3),var(--wl-dot);
+  border:1px solid color-mix(in srgb,var(--wl-dot) 85%,#273d4c);
+  border-radius:calc(var(--live-pic) / 7);
+  box-shadow:inset 0 0 0 1px #fffb,0 1px 2px #28496144;
+}
+.live-contact-photo .portrait {width:100%;height:100%;object-fit:cover;outline:1px solid #193b524d;border-radius:2px;background:#fff}
+.main .list .friend:is([data-live-size="medium"],[data-live-size="large"]) em {
+  display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.5;font-size:11px;
+}
+.main .live-ticker {
+  display:flex;
+  flex:none;
+  align-items:center;
+  gap:2px;
+  background:linear-gradient(#f4f8fb,#fff 55%);
+  padding:3px 8px;
+  border-top:1px solid #d5e0e9;
+}
+.main .live-ticker button {border:1px solid transparent;border-radius:3px}
+.main .live-update {
+  display:flex;
+  gap:6px;
+  text-align:left;
+  align-items:center;
+  padding:2px;
+  flex:1;
+  min-width:0;
+  color:#374c5b;
+  font-size:11px;
+}
+.main .live-update > i {display:block;flex:none;width:29px;height:29px;padding:1px;border:1px solid #abc5d3;background:#fff;border-radius:3px}
+.main .live-update .portrait {width:100%;height:100%;object-fit:cover}
+.main .live-update span {display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.main .live-update b {color:#1d6799;font-weight:400}
+.main .live-update:hover b {text-decoration:underline}
+.main .live-ticker :is(.live-prev,.live-next) {display:grid;place-items:center;flex:none;width:19px;height:21px}
+.main .live-ticker :is(.live-prev,.live-next)::after {content:"";width:0;height:0;border:5px solid transparent;border-left:6px solid #5789ab;margin-left:6px}
+.main .live-ticker .live-prev::after {transform:rotate(180deg);margin-left:0;margin-right:6px}
+@keyframes live-news-rotate {0%,97%{opacity:1}99%{opacity:.66}100%{opacity:1}}
+@media (prefers-reduced-motion:no-preference) {
+  .main .live-ticker.rotating {animation:live-news-rotate 10s linear infinite}
+  .main .live-ticker.rotating:is(:hover,:focus-within) {animation-play-state:paused}
+}
+@media (max-height:530px) { .main .live-ticker + .ad {display:none} }
+@media (max-width:719px) { .main .live-ticker :is(.live-prev,.live-next) {height:30px;width:28px} }

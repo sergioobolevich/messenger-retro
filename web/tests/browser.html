@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es-AR">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Messenger Retro · Pruebas</title>
+  <style>
+    body {
+      font: 14px system-ui;
+      margin: 12px;
+      background: #eef4fb;
+      color: #152c46;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    button {
+      font: inherit;
+      padding: 4px 9px;
+      cursor: pointer;
+    }
+    output {
+      display: block;
+      padding: 8px 0;
+      line-height: 1.5;
+    }
+    main {
+      position: relative;
+      overflow: hidden;
+      margin: auto;
+    }
+    iframe {
+      border: 0;
+      transform-origin: top left;
+    }
+  </style>
+  <nav>
+    <strong>Messenger Retro</strong>
+    <button id="pc">1280 × 760</button><button id="phone">390 × 844</button>
+    <button id="run">Ejecutar pruebas con sonido</button>
+    <button data-wav="message">Mensaje</button><button data-wav="nudge">Zumbido</button
+    ><button data-wav="online">Conexión</button>
+    <button data-wav="modem">Módem de 56K</button>
+  </nav>
+  <output aria-live="polite"
+    >Usá una pestaña sin otras sesiones abiertas. Al terminar se restauran los datos locales.</output
+  >
+  <main><iframe title="Messenger Retro" src="./index.html?view=msn" width="1280" height="760"></iframe></main>
+  <script>
+    const frame = document.querySelector('iframe'),
+      result = document.querySelector('output')
+    const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+    function fit(w = +frame.width, h = +frame.height) {
+      const scale = Math.min(1, document.body.clientWidth / w)
+      frame.width = w
+      frame.height = h
+      frame.style.transform = 'scale(' + scale + ')'
+      Object.assign(frame.parentElement.style, { width: w * scale + 'px', height: h * scale + 'px' })
+    }
+    document.querySelector('#pc').onclick = () => fit(1280, 760)
+    document.querySelector('#phone').onclick = () => fit(390, 844)
+    addEventListener('resize', () => fit())
+    fit()
+
+    const report = (text) => {
+      result.textContent += text + '  ·  '
+    }
+    function check(ok, label) {
+      if (!ok) throw Error(label)
+      report('✓ ' + label)
+    }
+    const prefix = 'msn-retro-v1:'
+    const keys = () => Object.keys(localStorage).filter((k) => k.startsWith(prefix))
+    let backup
+    function restore() {
+      if (!backup) return
+      keys().forEach((k) => localStorage.removeItem(k))
+      for (const [k, v] of backup) localStorage.setItem(k, v)
+      backup = null
+    }
+    addEventListener('pagehide', restore)
+    const limited = (p, label, ms = 5000) =>
+      Promise.race([
+        p,
+        delay(ms).then(() => {
+          throw Error(label)
+        }),
+      ])
+    async function desktop() {
+      fit(1280, 760)
+      backup = keys().map((k) => [k, localStorage.getItem(k)])
+      keys().forEach((k) => localStorage.removeItem(k))
+      localStorage.setItem(prefix + 'sound', 'false')
+      await limited(
+        new Promise((resolve) => {
+          frame.onload = resolve
+          frame.src = './index.html?view=msn'
+        }),
+        'Carga de la aplicación',
+        15000,
+      )
+      const q = (s) => frame.contentDocument.querySelector(s)
+      const doc = frame.contentDocument
+      const press = (selector) => {
+        const b = q(selector)
+        if (!b) throw Error('Control ausente ' + selector)
+        b.click()
+      }
+      press('[data-welcome=guest]')
+      await delay(620)
+      check(!q('#welcome') && !q('#tray .net-online') && q('.main .login') && !q('.main .friend'), 'Visitante sin conexión')
+      const idle = q('.login-art img').src
+      check(/msn-people.png$|^data:image[/]png/.test(idle) && !q('.signin'), 'Muñecos quietos antes de iniciar')
+      const email = q('.main .login [name=email]')
+      check(email?.readOnly && email.value.trim() && q('.main .login input:disabled'), 'Cuenta de prueba protegida')
+      press(q('#tray [data-act=network]') ? '#tray [data-act=network]' : '[data-act=network]')
+      press('.dialup input[value=fast]')
+      press('.dialup [data-net=connect]')
+      await delay(900)
+      check(q('#tray .net-online') && q('.main .login [type=submit]') && !q('.main .friend'), 'Conexión rápida sin inicio automático')
+      press('.main .login [type=submit]')
+      check(q('.signin')?.src!==idle && !!q('.signin'), 'Muñecos girando')
+      press('[data-act=stopLogin]')
+      check(q('.login-art img').src===idle && !q('.signin'), 'Cancelar restaura la imagen estática')
+      press('.main .login [type=submit]')
+      check(!q('.main .friend') && /Iniciando sesi[oó]n/i.test(q('.main').textContent), 'Animación de inicio de sesión')
+      await delay(2400)
+      const sized = (s, w, h) => q(s)?.offsetWidth === w && q(s)?.offsetHeight === h
+      check(sized('.main', 322, 594) && q('.main .friend'), 'Contactos 322 × 594')
+      if (!q('.chat')) q('.friend[data-val="mariana@example.test"]').click()
+      check(sized('.chat', 558, 462), 'Conversación 558 × 462')
+      const draft = q('.chat textarea'),
+        log = () => q('.chat .log').textContent
+      draft.value = 'Hola QA 2005 :)'
+      draft.dispatchEvent(new Event('input', { bubbles: true }))
+      q('.chat [data-act=send]').click()
+      const sent = log()
+      check(sent.includes('Hola QA 2005') && !draft.value, 'Envío')
+      await delay(1600)
+      check(log().length > sent.length && /Cómo andás/i.test(log().slice(sent.length)), 'Respuesta')
+      q('.chat [data-act=emotes]').click()
+      const faces = [...frame.contentDocument.querySelectorAll('.picker img')]
+      await limited(Promise.all(faces.map((i) => i.decode())), 'Carga de emoticonos')
+      check(faces.length === 75, '75 emoticonos')
+      if (q('.picker')) faces[0].closest('button').click()
+      const before = log()
+      q('.chat [data-act=nudge]').click()
+      check(/zumbido/i.test(log().slice(before.length)), 'Zumbido')
+      const command = (s) => press('.chat [data-act=' + s + ']')
+      check(draft.value === ':)', 'Inserción del atajo')
+      command('wall')
+      press('.wall [data-val="3"]')
+      check(q('.log').style.backgroundImage.includes('342.jpg'), 'Fondo de corazones')
+      command('winks')
+      const winks = [...doc.querySelectorAll('.winks img')]
+      await limited(Promise.all(winks.map((i) => i.decode())), 'Carga de guiños')
+      press('.winks button')
+      check(winks.length === 16 && q('.winkFX') && q('.log [data-act=replay]'), '16 guiños')
+      command('font')
+      press('dialog input[name=bold]')
+      press('dialog [type=submit]')
+      check(draft.style.fontWeight === 'bold', 'Cambio de fuente')
+      command('min')
+      check(q('.chat.minimized'), 'Minimización')
+      press('#tasks .task:last-child')
+      check(q('.chat.active') && draft.value === ':)', 'Restauración con borrador')
+      command('ink')
+      check(!q('.ink').hidden && draft.hidden, 'Modo de dibujo')
+      command('text')
+      press('.main [data-act=avatar]')
+      check(doc.querySelectorAll('.avatars input').length === 14, '14 avatares')
+      press('dialog [data-act=cancel]')
+      fit(390, 844)
+      await delay(180)
+      const bounds = q('.chat').getBoundingClientRect()
+      check(
+        bounds.width === 390 && bounds.height === 814 && q('.chat .client').scrollWidth <= 384,
+        'Chat móvil',
+      )
+      command('close')
+      check(q('.main.active') && q('.main').offsetWidth === 390, 'Contactos móviles')
+      press('.main [data-act=menu]')
+      press('[data-act=logout]')
+      check(q('.login input:disabled') && !q('textarea'), 'Acceso de demostración')
+      press('.login [type=submit]')
+      await delay(2400)
+      check(q('.main .friend'), 'Inicio de sesión simulado')
+      fit(1280, 760)
+      await delay(3500)
+      const notice = q('#toast.contact-online .notice')
+      check(notice && notice.textContent.includes('iniciar sesión'), 'Aviso automático de conexión')
+      const sender=notice.dataset.val
+      notice.click()
+      check(!q('#toast') && q('.chat.active')?.dataset.id===sender, 'El aviso abre la conversación correcta')
+      press('#tray .net-online')
+      press('[data-net=disconnect]')
+      check(!q('.chat,#toast,.signin') && q('.login-art img').src===idle,'Al desconectar se termina la sesión')
+    }
+    async function play(ctx, name) {
+      const response = await fetch(name === 'modem' ? './assets/dialup/modem.wav' : './assets/original/' + name + '.wav')
+      if (!response.ok) throw Error(name + '.wav')
+      const buffer = await ctx.decodeAudioData(await response.arrayBuffer())
+      const source = ctx.createBufferSource()
+      source.buffer = buffer
+      const gain = ctx.createGain()
+      gain.gain.value = name === 'modem' ? .55 : 1
+      source.connect(gain)
+      gain.connect(ctx.destination)
+      await new Promise((done) => {
+        source.onended = done
+        source.start()
+      })
+      check(
+        buffer.duration > 0 && ctx.state === 'running' && (name !== 'modem' || Math.abs(buffer.duration - 30) < .01),
+        name + '.wav (' + buffer.duration.toFixed(2) + ' s)',
+      )
+    }
+    document.querySelector('nav').onclick = async (e) => {
+      const name = e.target.dataset.wav
+      if (!name && e.target.id !== 'run') return
+      const lock = (b) => {
+        document.querySelectorAll('button').forEach((btn) => (btn.disabled = b))
+        frame.inert = b
+      }
+      let ctx,
+        failures = 0
+      const fail = (err) => {
+        failures++
+        report('✗ ' + err.message)
+      }
+      lock(true)
+      result.textContent = ''
+      try {
+        try {
+          ctx = new AudioContext()
+          await limited(ctx.resume(), 'Permiso de audio')
+        } catch (err) {
+          fail(err)
+        }
+        if (!name)
+          try {
+            await desktop()
+          } catch (err) {
+            fail(err)
+          }
+        if (ctx?.state === 'running')
+          for (const id of name ? [name] : ['message', 'nudge', 'online']) {
+            try {
+              await limited(play(ctx, id), 'Reproducción de ' + id, id === 'modem' ? 40000 : 5000)
+            } catch (err) {
+              fail(err)
+            }
+          }
+      } finally {
+        if (backup) {
+          frame.onload = null
+          frame.removeAttribute('src')
+          try {
+            restore()
+            frame.src = './index.html?view=msn'
+          } catch (err) {
+            fail(err)
+          }
+        }
+        ctx?.close()
+        lock(false)
+        result.textContent += failures ? 'Fallos registrados ' + failures : 'Pruebas aprobadas'
+      }
+    }
+  </script>
+</html>

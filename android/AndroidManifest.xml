@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modern Times MSN · Messenger Retro para Android — Hecho por Sergio Obolevich · https://sergio.obolevich.dev -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+ package="dev.obolevich.messenger" android:versionName="0.1.4" android:versionCode="104">
+ <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+ <uses-permission android:name="android.permission.INTERNET"/>
+ <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+ <uses-permission android:name="android.permission.CAMERA"/>
+ <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+ <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+ <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+ <uses-feature android:name="android.hardware.camera" android:required="false"/>
+ <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
+ <uses-feature android:name="android.hardware.microphone" android:required="false"/>
+ <application android:label="Messenger Retro" android:theme="@style/AppTheme"
+   android:icon="@mipmap/messenger" android:roundIcon="@mipmap/messenger"
+   android:usesCleartextTraffic="false" android:allowBackup="false" android:fullBackupContent="false"
+   android:hardwareAccelerated="true" android:enableOnBackInvokedCallback="false">
+  <activity android:name=".MessengerActivity" android:exported="true" android:launchMode="singleTop"
+    android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density"
+    android:windowSoftInputMode="adjustResize">
+   <intent-filter>
+    <action android:name="android.intent.action.MAIN"/>
+    <category android:name="android.intent.category.LAUNCHER"/>
+   </intent-filter>
+  </activity>
+ </application>
+</manifest>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WhatsApp · Vista previa de Messenger Retro</title>
+  <link rel="icon" href="assets/2028.png">
+  <link rel="stylesheet" href="preview.css">
+  <link rel="stylesheet" href="skin.css">
+  <link rel="stylesheet" href="common.css">
+  <script defer src="preferences.js"></script>
+  <script defer src="content.js"></script>
+  <script defer src="preview.js"></script>
+</head>
+<body>
+<nav>
+  <img src="assets/messenger.png" width="32" alt="">
+  <div><strong>Messenger Retro</strong><span>Vista previa local · Contactos ficticios</span></div>
+  <button class="control" id="options"><img src="assets/small-paint.png" width="17" alt="">Personalizar</button>
+</nav>
+<div id="app">
+  <section id="side" aria-label="Chats">
+    <header><img src="assets/avatar-default.png" data-mr-photo width="52" alt=""><div><b>Visitante</b><small>Conectado</small></div><img src="assets/logo.png" width="50" alt="msn"></header>
+    <div role="search"><input type="search" id="find" placeholder="Buscar en los chats" aria-label="Buscar en los chats"></div>
+    <div id="pane-side" role="listbox" aria-label="Contactos de ejemplo"></div>
+  </section>
+  <section id="main" aria-label="Conversación">
+    <header><img id="photo" data-mr-photo width="47" src="assets/avatar-1.png" alt=""><div><span id="who" dir="auto"></span><small id="state"></small></div><button class="control" id="notify"><img width="16" src="assets/bell.png" alt="">Probar aviso</button></header>
+    <aside role="status" id="notice"><img src="assets/info.png" width="16" alt=""><span>Esta prueba se queda en tu pestaña. No se envían mensajes.</span></aside>
+    <div data-testid="conversation-panel-messages" id="history" role="log" aria-live="polite"></div>
+    <footer><input id="draft" maxlength="1000" autocomplete="off" placeholder="Escribí un mensaje de prueba" aria-label="Mensaje de prueba"><button class="control" id="send" disabled>Probar</button></footer>
+  </section>
+</div>
+<dialog id="settings"><iframe src="popup.html" title="Opciones del tema"></iframe><button id="close" aria-label="Cerrar opciones" title="Cerrar">×</button></dialog>
+</body></html>

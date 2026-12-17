@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Messenger 7.5 · Pruebas de guiños</title>
+<style>
+ body{margin:10px auto;padding:0 10px;max-width:940px;background:#eef4fb;color:#163650;font:14px system-ui,sans-serif}
+ nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+ button{font:inherit;padding:4px 8px;cursor:pointer}
+ button:disabled{cursor:wait}
+ summary{cursor:pointer;margin:7px 0}
+ #screen{overflow:hidden;margin:auto}
+ iframe{border:0;transform-origin:top left}
+ .ok{color:#12652a}
+ .error,#errors{color:#a01410}
+ #errors:empty{display:none}
+ #sheet{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+ figure{margin:0;background:white;border:1px solid #bdcfe4;border-radius:4px;overflow:hidden}
+ canvas{display:block;width:100%;background:repeating-conic-gradient(#f1f6fc 0 25%,white 25% 50%) 0 0/16px 16px}
+ figcaption{text-align:center;padding:3px;font-size:13px}
+ @media(max-width:660px){#sheet{grid-template-columns:repeat(2,1fr)}}
+</style>
+<nav>
+ <b>Messenger 7.5</b>
+ <button id="run">Probar guiños</button>
+ <output id="result" aria-live="polite">Demo aislada. Mantené la pestaña visible durante la prueba.</output>
+</nav>
+<ul id="errors"></ul>
+<details id="desktop" open>
+ <summary>Escritorio de prueba</summary>
+ <div id="screen"><iframe width="1100" height="700" allow="autoplay" title="Escritorio de prueba"></iframe></div>
+</details>
+<main id="sheet" aria-label="Capturas de los guiños"></main>
+<script>
+const $=s=>document.querySelector(s), frame=$('iframe'), out=$('output')
+const doc=()=>frame.contentDocument, q=s=>doc().querySelector(s), all=s=>[...doc().querySelectorAll(s)]
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+const ids='heart kiss bouncy_ball bow crying dancer dancing_pig frog guitar_smash knock laughing_girl lightbulb silly_face ufo water_balloon farting_boy'.split(' ')
+const names='Corazón|Beso|Pelota|Reverencia|Llanto|Baile|Cerdito|Rana|Guitarra|Toc toc|Risa|Idea|Mueca|OVNI|Globo de agua|Broma'.split('|')
+const target=location.search.includes('portable')?[18,12,15,17,13,16,19,17,14,24,21,14,33,23,17]:[45,12,40,35,23,28,48,45,21,27,29,34,33,54,38]
+function fit(){
+ const factor=Math.min(.7,document.body.clientWidth/frame.width)
+ frame.style.transform='scale('+factor+')'
+ Object.assign($('#screen').style,{width:frame.width*factor+'px',height:frame.height*factor+'px'})
+}
+addEventListener('resize',fit)
+fit()
+function status(s,cls=''){out.textContent=s;out.className=cls}
+function check(ok,message){if(!ok)throw Error(message)}
+function get(s){const el=q(s);check(el&&!el.disabled,'Falta el control '+s);return el}
+function click(s){get(s).click()}
+async function until(fn,message,ms=8000){
+ const end=performance.now()+ms
+ do{
+   const value=fn()
+   if(value)return value
+   await delay(45)
+ }while(performance.now()<end)
+ throw Error('Tiempo agotado al esperar '+message)
+}
+const waitFor=s=>until(()=>q(s),s)
+
+// Se ejecuta antes de la aplicación para conservar todas las preferencias de prueba en memoria.
+function demo(){
+ const config={sound:true,alerts:false,newsView:false,autoReply:false,edition:'msn75',systemVolume:{level:16,muted:false}}
+ const data=new Map(Object.entries(config).map(([k,v])=>['msn-retro-v1:'+k,JSON.stringify(v)]))
+ Object.defineProperty(window,'localStorage',{configurable:true,value:{
+   get length(){return data.size},key:i=>[...data.keys()][i]??null,
+   getItem:k=>data.get(String(k))??null,setItem:(k,v)=>data.set(String(k),String(v)),
+   removeItem:k=>data.delete(String(k)),clear:()=>data.clear()
+ }})
+ addEventListener('storage',e=>e.stopImmediatePropagation())
+ document.documentElement.dataset.test='guinos'
+}
+async function start(){
+ const response=await fetch(location.search.includes('portable')?'./local.html':'./?local=1',{cache:'no-store'})
+ check(response.ok,'No se pudo cargar el escritorio')
+ const source=(await response.text()).replace(/<meta\s+name=["']xp-live["'][^>]*>/gi,'')
+ const previous=doc()
+ frame.srcdoc=source.replace('<head>','<head><scr'+'ipt>('+demo.toString()+')()</scr'+'ipt>')
+ await until(()=>doc()!==previous&&doc()?.documentElement?.dataset.test==='guinos'&&q('[data-welcome=guest]'),'el escritorio local',20000)
+ check(!q('meta[name=xp-live]')&&doc().documentElement.dataset.msn==='msn75','Se requiere la demo local de MSN 7.5')
+ click('[data-welcome=guest]')
+ await waitFor('.main .login [type=submit]')
+ click('#tray [data-act=network]')
+ click('.dialup input[value=fast]')
+ click('.dialup [data-net=connect]')
+ await waitFor('#tray .net-online')
+ click('.main .login [type=submit]')
+ await waitFor('.main .friend:not(.off)')
+ click('.friend[data-val="mariana@example.test"]')
+ await waitFor('.chat textarea')
+}
+function volume(media,i){
+ const level=i%2?13:23
+ const slider=get('#xp-master-level')
+ slider.value=String(level)
+ slider.dispatchEvent(new frame.contentWindow.Event('input',{bubbles:true}))
+ const matches=()=>!media.muted&&Math.abs(media.volume-level/100)<.001
+ check(matches(),'No cambió el volumen')
+ click('#xp-master-mute')
+ const muted=media.muted&&media.volume===0
+ click('#xp-master-mute')
+ check(muted&&matches(),'Falló el silencio o la recuperación de volumen')
+}
+function closeWink(){
+ const media=get('.winkFX .wink-sound')
+ click('.winkFX [data-act=skip]')
+ check(!q('.winkFX')&&media.paused&&!media.hasAttribute('src'),'El cierre no liberó el reproductor')
+}
+function card(i){
+ const fig=document.createElement('figure'),canvas=document.createElement('canvas'),label=document.createElement('figcaption')
+ canvas.width=400;canvas.height=220
+ label.textContent=(i+1)+' · '+names[i]
+ fig.append(canvas,label)
+ $('#sheet').append(fig)
+ return {canvas,label}
+}
+function draw(surface,ctx){
+ const w=surface.videoWidth||surface.width,h=surface.videoHeight||surface.height
+ const W=ctx.canvas.width,H=ctx.canvas.height,scale=Math.min(W/w,H/h)
+ ctx.clearRect(0,0,W,H)
+ ctx.drawImage(surface,(W-w*scale)/2,(H-h*scale)/2,w*scale,h*scale)
+}
+async function sample(i,canvas){
+ const video=i===15
+ const surface=await waitFor('.winkFX[data-playing="1"] '+(video?'video':'canvas'))
+ const fx=surface.closest('.winkFX'),ctx=canvas.getContext('2d')
+ check(fx.dataset.wink===ids[i],'Se reprodujo otro guiño')
+ if(video){
+   await until(()=>surface.readyState>=2&&surface.videoWidth>0&&surface.currentTime>.6,'la reproducción del video')
+   draw(surface,ctx)
+   return 'WebM'
+ }
+ const audio=get('.winkFX audio.wink-sound')
+ const probe=document.createElement('canvas')
+ probe.width=160;probe.height=110
+ const scratch=probe.getContext('2d',{willReadFrequently:true})
+ let last=-1,firstHash,best=0,picked,changed=false
+ await until(()=>{
+   check(fx.isConnected,'El guiño terminó antes de detectar movimiento y audio')
+   check(!audio.error,'Error de audio')
+   const tick=Number(fx.dataset.frame)
+   if(!Number.isFinite(tick)||tick===last)return false
+   last=tick
+   draw(surface,scratch)
+   const pixels=scratch.getImageData(0,0,probe.width,probe.height).data
+   let count=0,hash=2166136261
+   for(let p=3;p<pixels.length;p+=4){
+     if(pixels[p]<8)continue
+     count++
+     hash=Math.imul(hash^p^pixels[p-3]^(pixels[p-2]<<8)^(pixels[p-1]<<16)^(pixels[p]<<24),16777619)
+   }
+   if(count>5){
+     if(firstHash===undefined)firstHash=hash
+     else if(firstHash!==hash)changed=true
+     if(count>=best*.8){draw(surface,ctx);best=Math.max(best,count);picked=tick}
+   }
+   return changed&&tick>=target[i]&&audio.readyState>=2&&audio.currentTime>0
+ },'dos fotogramas con contenido diferente y audio en curso')
+ volume(audio,i)
+ return 'f'+picked
+}
+async function test(i,canvas){
+ click('.chat [data-act=winks]')
+ click('.winks button[data-act=wink][data-val="'+i+'"]')
+ const mark=await sample(i,canvas)
+ closeWink()
+ const selector='.log [data-act=replay][data-val="'+i+'"]'
+ const links=all(selector)
+ check(links.length,'Falta Volver a ver')
+ links.at(-1).click()
+ const replay=await waitFor('.winkFX[data-playing="1"]')
+ check(replay.dataset.wink===ids[i]&&all(selector).length===links.length,'Falló Volver a ver')
+ closeWink()
+ return mark
+}
+$('#run').onclick=async()=>{
+ $('#run').disabled=true
+ $('#desktop').open=true
+ $('#sheet').replaceChildren()
+ $('#errors').replaceChildren()
+ status('Abriendo MSN 7.5…')
+ let passed=0
+ try{
+   await start()
+   click('.chat [data-act=menu][data-val=Herramientas]')
+   click('#popup [data-act=myWinks]')
+   check(get('#wink-choice').options.length===16,'Catálogo incompleto')
+   click('.wink-library [data-preview]')
+   await waitFor('.wink-theater .winkFX[data-playing] canvas')
+   check(!q('.chat .winkFX')&&!q('.chat [data-act=replay]'),'La vista previa envió el guiño')
+   click('.wink-library [data-dispatch]')
+   await waitFor('.chat .winkFX[data-playing] canvas')
+   check(!q('.wink-library')&&q('.chat [data-act=replay]'),'No se envió el guiño desde la vista previa')
+   closeWink()
+   for(const [i,name] of names.entries()){
+     status((i+1)+'/16 · '+name)
+     const {canvas,label}=card(i)
+     try{
+       const mark=await test(i,canvas)
+       label.textContent+=' · '+mark+' ✓'
+       label.className='ok'
+       passed++
+     }catch(error){
+       label.textContent+=' ✗'
+       label.className='error'
+       const row=document.createElement('li')
+       row.textContent=name+' · '+error.message
+       $('#errors').append(row)
+       q('.winkFX [data-act=skip]')?.click()
+     }
+   }
+   status(passed+'/16 aprobados · '+(16-passed)+(passed===15?' falla':' fallas'),passed===16?'ok':'error')
+   $('#desktop').open=false
+   scrollTo(0,0)
+ }catch(error){status(error.message,'error')}
+ finally{$('#run').disabled=false}
+}
+</script>
+</html>

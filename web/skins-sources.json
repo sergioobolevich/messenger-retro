@@ -1,0 +1,44 @@
+{
+  "topaz.wsz": {
+    "name": "TopazAmp 1.2",
+    "source": "https://github.com/captbaritone/webamp/blob/435cc18a0774369168027c556e0e6c79523e318b/packages/webamp-demo/skins/TopazAmp1-2.wsz",
+    "url": "https://raw.githubusercontent.com/captbaritone/webamp/435cc18a0774369168027c556e0e6c79523e318b/packages/webamp-demo/skins/TopazAmp1-2.wsz",
+    "sha256": "faabb1773fc8d71572cf85d2a4da4fdc78d7814bfc79ddb62cce0057d72bbf67",
+    "author": "Kelly McLarnon"
+  },
+  "glass.wsz": {
+    "name": "Glass Amp",
+    "source": "https://skins.webamp.org/skin/a8583e0a2e3fdf7fb79bf52f9e536a2d",
+    "url": "https://r2.webampskins.org/skins/a8583e0a2e3fdf7fb79bf52f9e536a2d.wsz",
+    "sha256": "86d8ce2cddb61c140a610ac8022313ffc313d2b7a731b23ebf304072d44acee0",
+    "author": "Peng"
+  },
+  "pioneer.wsz": {
+    "name": "Pioneer MiniDisc 2.0",
+    "source": "https://skins.webamp.org/skin/0f03ea4919b344bcdcf44537f86753a5",
+    "url": "https://r2.webampskins.org/skins/0f03ea4919b344bcdcf44537f86753a5.wsz",
+    "sha256": "65703a80f157798ef763294334573eaaaed868c83fefa464a1989468fc6b2a9c",
+    "author": "Genesis Graphics"
+  },
+  "infinite-space.wsz": {
+    "name": "Infinite Space II",
+    "source": "https://skins.webamp.org/skin/b90cd4fb194aef45dc932046dca750ff",
+    "url": "https://r2.webampskins.org/skins/b90cd4fb194aef45dc932046dca750ff.wsz",
+    "sha256": "37a5046adaed18561b89fb10ffbcbd44d465309080791de94834c9a1ea59efbf",
+    "author": "Domen Lombergar"
+  },
+  "enigma.wsz": {
+    "name": "Enigma",
+    "source": "https://skins.webamp.org/skin/cc79268a68206bcc5eab67e692f626a2",
+    "url": "https://r2.webampskins.org/skins/cc79268a68206bcc5eab67e692f626a2.wsz",
+    "sha256": "b3817ecf203d51210e87a4e57784971e2c5428dca0443dfffc4a896a5a169efe",
+    "author": "Magnolia Arte y Diseño"
+  },
+  "round.wsz": {
+    "name": "Round Amp 2",
+    "source": "https://skins.webamp.org/skin/f7b70b307e47cd4aa39f7637f5cbc7bd",
+    "url": "https://r2.webampskins.org/skins/f7b70b307e47cd4aa39f7637f5cbc7bd.wsz",
+    "sha256": "885b45bfeed81471b345c04dce4d91b06119b905b4c94d892a0d8a985c518f48",
+    "author": "Peng"
+  }
+}

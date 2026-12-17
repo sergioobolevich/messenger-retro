@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Messenger · Prueba local de videollamada y voz</title>
+<style>
+  body{max-width:1440px;margin:auto;padding:12px;background:#edf3fb;color:#19365c;font:15px/1.35 system-ui}
+  h1{font-size:21px;margin:0 0 6px}p{margin:0 0 10px}
+  button{font:inherit;padding:6px 14px;margin-right:12px}
+  output{font-weight:bold}
+  [data-state=ok]{color:#146432}[data-state=error]{color:#ad2418}
+  main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  main[hidden]{display:none}
+  section{overflow:hidden;aspect-ratio:1024/750;background:#def}
+  iframe{display:block;transform-origin:0 0;border:0}
+  @media(max-width:720px){main{grid-template-columns:1fr}}
+</style>
+<h1>Prueba local de Messenger · Vídeo y clip de voz</h1>
+<p>Dos ventanas de XP en una sesión compartida de prueba. Cámara y micrófono sintéticos. XMPP, transporte cifrado y MediaRecorder reales.</p>
+<button type="button" id="run" disabled>Probar llamada y voz</button><output id="result" role="status"></output>
+<ol id="checks" aria-live="polite"></ol>
+<main hidden>
+  <section><iframe title="XP de Ana" width="1024" height="750" allow="camera 'none'; microphone 'none'; autoplay 'self'"></iframe></section>
+  <section><iframe title="XP de Leo" width="1024" height="750" allow="camera 'none'; microphone 'none'; autoplay 'self'"></iframe></section>
+</main>
+<script>
+'use strict'
+const run = document.querySelector('#run'), result = document.querySelector('#result')
+const checks = document.querySelector('#checks'), screenPair = document.querySelector('main')
+const [a,b] = screenPair.querySelectorAll('iframe')
+const local = window === top && ['http:', 'https:'].includes(location.protocol) &&
+  ['localhost','127.0.0.1','[::1]'].includes(location.hostname) && window.isSecureContext
+run.disabled = !local
+result.textContent = local ? 'Listo para probar' : 'Solo disponible en un servidor local de prueba.'
+const q = (f, sel) => f.contentDocument?.querySelector(sel)
+const text = (f, sel) => q(f,sel)?.textContent.trim() || ''
+const assert = (ok, message) => { if (!ok) throw Error(message) }
+const wait = ms => new Promise(resolve => setTimeout(resolve,ms))
+const click = (f, sel) => {
+  const node = q(f,sel)
+  assert(node && !node.disabled, 'Control no disponible ' + sel)
+  node.click()
+}
+const write = (f,sel,value) => {
+  const node = q(f,sel)
+  assert(node && !node.readOnly && !node.disabled, 'Campo no disponible ' + sel)
+  node.value = value
+  node.dispatchEvent(new f.contentWindow.Event('input',{bubbles:true}))
+}
+const status = (f) => ['.xp-key-error','.msn-network','.msn-attachment:last-child','.voice-rec p','#toast']
+  .map(s=>text(f,s)).filter(Boolean).join(' · ').slice(0,350)
+async function until(condition, message, ms=16000) {
+  const stop = performance.now() + ms
+  while (!condition()) {
+    if (performance.now() >= stop) throw Error(message)
+    await wait(100)
+  }
+}
+function resize() {
+  for (const f of [a,b]) f.style.transform='scale('+(f.parentElement.clientWidth / f.width)+')'
+}
+window.addEventListener('resize',resize)
+async function step(label, test) {
+  const row = document.createElement('li')
+  checks.append(row)
+  row.textContent = label + '…'
+  result.textContent = 'Paso ' + checks.childElementCount + ' · ' + label
+  try {
+    await test()
+    row.dataset.state = 'ok'
+    row.textContent = '✓ ' + label
+  } catch (error) {
+    row.dataset.state = 'error'
+    row.textContent = '✗ ' + label + ' · ' + error.message
+    throw error
+  }
+}
+
+// Sustituir exclusivamente la captura en cada iframe de prueba. La política de
+// permisos impide activar dispositivos reales aun si la instalación fallara.
+function devices(frame, audio, tracks, cleanup, red) {
+  const w = frame.contentWindow
+  assert(w.navigator.mediaDevices && w.MediaRecorder?.isTypeSupported('audio/webm;codecs=opus'),
+    'Se necesita un navegador con WebRTC y grabación WebM/Opus.')
+  const box = document.createElement('p')
+  box.className='ice-report'
+  checks.before(box)
+  w.RTCPeerConnection=class extends w.RTCPeerConnection {
+    constructor(...args) {
+      super(...args)
+      const info=()=>{
+        const count=d=>(d?.sdp.match(/a=candidate:/g)||[]).length
+        box.textContent=['WebRTC',red?'A':'B',this.signalingState,this.iceGatheringState,this.iceConnectionState,this.connectionState,'candidatos locales/remotos',count(this.localDescription),count(this.remoteDescription),...this.getReceivers().map(r=>r.track.kind+(r.track.muted?' en pausa':' activo'))].join(' · ')
+      }
+      for(const name of ['icecandidate','icegatheringstatechange','iceconnectionstatechange','connectionstatechange','signalingstatechange','track'])this.addEventListener(name,info)
+      const timer=setInterval(info,600)
+      cleanup.push(()=>clearInterval(timer))
+    }
+  }
+  const capture = async options => {
+    const out = new w.MediaStream()
+    if (options.audio) {
+      const source = audio.createOscillator(), gain = audio.createGain()
+      source.frequency.value = red ? 330 : 523
+      gain.gain.value = .035
+      const target = audio.createMediaStreamDestination()
+      source.connect(gain).connect(target)
+      source.start()
+      out.addTrack(target.stream.getAudioTracks()[0])
+      cleanup.push(() => {source.stop();source.disconnect();gain.disconnect()})
+    }
+    if (options.video) {
+      const canvas = w.document.createElement('canvas')
+      canvas.width = 320
+      canvas.height = 240
+      const ctx = canvas.getContext('2d')
+      let n = 0
+      const draw = () => {
+        ctx.fillStyle = red ? '#cd2537' : '#275dd3'
+        ctx.fillRect(0,0,320,240)
+        ctx.fillStyle = '#fff'
+        ctx.fillRect((n++ * 4) % 290, 201,30,14)
+      }
+      draw()
+      const video = canvas.captureStream(15).getVideoTracks()[0]
+      const timer = setInterval(() => video.readyState === 'ended' ? clearInterval(timer) : draw(),65)
+      cleanup.push(() => clearInterval(timer))
+      out.addTrack(video)
+    }
+    tracks.push(...out.getTracks())
+    return out
+  }
+  Object.defineProperty(w.navigator.mediaDevices,'getUserMedia',{configurable:true,value:capture})
+  assert(w.navigator.mediaDevices.getUserMedia === capture,'No se pudieron instalar los dispositivos de prueba.')
+}
+async function enter(f,nick,key,audio,tracks,cleanup) {
+  f.src = '/index.html?view=main'
+  await until(()=>q(f,'#welcome [data-welcome=login]'),'Falta la bienvenida de XP.')
+  devices(f,audio,tracks,cleanup,f === a)
+  click(f,'[data-welcome=login]')
+  write(f,'#welcome [name=channel]',key)
+  click(f,'[data-welcome=join]')
+  await until(()=>q(f,'form.login [name=nickname]'),'Falta el inicio de Messenger.')
+  write(f,'form.login [name=nickname]',nick)
+  write(f,'form.login [name=status]','online')
+  click(f,'form.login [type=submit]')
+  click(f,'.dialup input[value=fast]')
+  click(f,'.dialup [data-net=connect]')
+  await until(()=>q(f,'#tray .net-online') && text(f,'.main .nick b')===nick,'No inició la sesión.')
+}
+function contact(f,nick) {
+  const people = [...f.contentDocument.querySelectorAll('.main .roster .friend')]
+  return text(f,'.msn-network').includes('Sesión compartida') && people.length===1 &&
+    people[0].title.startsWith(nick+' <') && people[0].dataset.val.endsWith('@xp.local/xp')
+}
+// Al abrir el diálogo, el foco pasa del editor al grabador.
+function f2(frame,pressed) {
+  const w=frame.contentWindow
+  const target=pressed
+    ? q(frame,'.chat.active .entry [contenteditable=true]:not([hidden])') || q(frame,'.chat.active textarea:not([hidden])')
+    : frame.contentDocument.activeElement
+  assert(target,'No hay un editor de conversación activo para F2.')
+  if(pressed)target.focus()
+  target.dispatchEvent(new w.KeyboardEvent(pressed?'keydown':'keyup',{
+    key:'F2',code:'F2',bubbles:true,cancelable:true,
+  }))
+}
+async function closeRecorder(frame){
+  const dialog=q(frame,'dialog[open]:has(.voice-rec)')
+  if(!dialog)return
+  let closed=false
+  dialog.addEventListener('close',()=>{closed=true},{once:true})
+  click(frame,'dialog[open] [data-act=cancel]')
+  await until(()=>closed,'No se cerró el grabador.')
+}
+const callPane = '#msn-live-call'
+const remote = f => q(f,callPane+' video.msn-theirs')
+const active = f => {
+  const el = remote(f)
+  return el?.srcObject?.getAudioTracks().some(t=>t.readyState==='live' && !t.muted) &&
+    el.srcObject.getVideoTracks().some(t=>t.readyState==='live' && !t.muted)
+}
+async function verifyVideo(f, red) {
+  const el = remote(f)
+  if (el.paused && q(f,callPane+' [data-act=x-resume]:not([hidden])'))
+    click(f,callPane+' [data-act=x-resume]')
+  await until(()=>el.videoWidth && el.readyState>=2 && el.currentTime>0,
+    'Llegó la pista de vídeo pero no se pudo reproducir.')
+  const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d')
+  canvas.width=canvas.height=1
+  ctx.drawImage(el,0,0,1,1)
+  const [r,,b] = ctx.getImageData(0,0,1,1).data
+  assert(red ? r>b+60 : b>r+60,'La imagen remota no corresponde a la otra cámara.')
+}
+async function localBlob(node) {
+  assert(node.src.startsWith('blob:' + location.origin + '/'),'El audio no se guardó como blob local.')
+  const response = await fetch(node.src)
+  assert(response.ok,'No se puede leer el audio local.')
+  return response.blob()
+}
+async function execute() {
+  if (!local || run.disabled) return
+  run.disabled = true
+  document.querySelectorAll('.ice-report').forEach(row=>row.remove())
+  checks.replaceChildren()
+  result.dataset.state='running'
+  screenPair.hidden=false
+  resize()
+  const saved = new Map(), tracks = [], cleanup = []
+  let audio
+  try {
+    for (const k of ['msn-retro-v1:signed','msn-retro-v1:profile','msn-retro-v1:edition']) saved.set(k,localStorage.getItem(k))
+    localStorage.setItem('msn-retro-v1:edition',JSON.stringify('msn75'))
+    audio = new AudioContext()
+    await audio.resume()
+    const key = crypto.randomUUID()
+    await step('Dos visitantes en una sesión compartida por banda ancha', async () => {
+      await Promise.all([enter(a,'Ana',key,audio,tracks,cleanup),enter(b,'Leo',key,audio,tracks,cleanup)])
+      await until(()=>contact(a,'Leo') && contact(b,'Ana'),'Los dos visitantes no se ven en el canal.')
+      click(a,'.main .roster .friend')
+      click(b,'.main .roster .friend')
+    })
+    await step('Invitación sin activar la cámara ni el micrófono',async () => {
+      click(a,'.chat [data-act=camera]')
+      click(a,'dialog[open] [type=submit]')
+      await until(()=>q(b,'.msn-attachment [data-act=x-accept]'),'No llegó la invitación de vídeo.')
+      assert(tracks.length===0,'Se capturaron pistas antes de aceptar.')
+      click(b,'.msn-attachment [data-act=x-accept]')
+    })
+    const remoteTracks = []
+    await step('Audio y vídeo en vivo en ambas direcciones',async () => {
+      await until(()=>active(a) && active(b),'No llegaron las dos pistas a ambos extremos.',45000)
+      assert(tracks.length===4,'Faltan pistas de captura.')
+      remoteTracks.push(...remote(a).srcObject.getTracks(), ...remote(b).srcObject.getTracks())
+      await Promise.all([verifyVideo(a,false), verifyVideo(b,true)])
+    })
+    await step('Silenciar, pausar y reactivar dispositivos',async () => {
+      const stream = q(a,callPane+' video.msn-self').srcObject
+      for (const [action,track] of [['mic',stream.getAudioTracks()[0]],['cam',stream.getVideoTracks()[0]]]) {
+        click(a,callPane+' [data-act=x-'+action+']')
+        assert(!track.enabled,'No se pausó ' + track.kind)
+        click(a,callPane+' [data-act=x-'+action+']')
+        assert(track.enabled,'No se reactivó ' + track.kind)
+      }
+    })
+    await step('Colgar desde Leo libera las ocho pistas',async () => {
+      click(b,callPane+' [data-act=x-stop]')
+      await until(()=>!q(a,callPane) && !q(b,callPane) &&
+        [...tracks,...remoteTracks].every(t=>t.readyState==='ended'),'Quedó una pista o ventana abierta.')
+    })
+    await step('Grabar y detener desde el botón, luego descartar la vista previa',async () => {
+      click(b,'.chat [data-act=clip]')
+      click(b,'.rec-start')
+      await until(()=>text(b,'.rec-start')==='Detener','No se inició MediaRecorder.')
+      await wait(550)
+      click(b,'.rec-start')
+      await until(()=>q(b,'.rec-send:not(:disabled)'),'No se generó el clip de voz.')
+      assert(tracks.length===5 && tracks[4].readyState==='ended','El micrófono sigue activo.')
+      const blob = await localBlob(q(b,'.voice-rec audio'))
+      const sig = new DataView(await blob.slice(0,4).arrayBuffer())
+      assert(blob.type.startsWith('audio/webm') && sig.getUint32(0)===0x1a45dfa3,'No se grabó un WebM.')
+      const url=q(b,'.voice-rec audio').src
+      await closeRecorder(b)
+      assert(!await fetch(url).then(()=>true,()=>false),'Se conservó el audio descartado.')
+      assert(!q(a,'.msn-attachment [data-act=x-accept]'),'Se envió el clip descartado.')
+    })
+    const started=()=>text(b,'.rec-start')==='Detener' && tracks.at(-1)?.kind==='audio' && tracks.at(-1).readyState==='live'
+    await step('F2 cancela la grabación si se pierde el foco',async () => {
+      f2(b,true)
+      await until(started,'F2 no inició la captura.')
+      b.contentWindow.dispatchEvent(new b.contentWindow.Event('blur'))
+      f2(b,false)
+      await until(()=>tracks.every(t=>t.readyState==='ended'),'Se siguió grabando al perder el foco.')
+      assert(!q(b,'.rec-send:not(:disabled)')&&!q(b,'.voice-rec audio[src]'),'El clip cancelado sigue disponible.')
+      await closeRecorder(b)
+      assert(!q(a,'.msn-attachment [data-act=x-accept]'),'Se compartió el audio cancelado.')
+    })
+    await step('Mantener F2 y soltar para escuchar el clip antes de enviarlo',async () => {
+      const count=tracks.length
+      f2(b,true)
+      await until(()=>tracks.length===count+1 && started(),'Al mantener F2 no comenzó MediaRecorder.')
+      await until(()=>/^00:0[1-5]$/.test(text(b,'.voice-rec output')),'El contador no avanzó al mantener F2.',6000)
+      assert(started() && q(b,'.rec-send:disabled'),'La grabación se detuvo antes de soltar F2.')
+      f2(b,false)
+      await until(()=>q(b,'.rec-send:not(:disabled)'),'No se generó la vista previa al soltar F2.')
+      assert(tracks.every(t=>t.readyState==='ended'),'El micrófono sigue activo tras soltar F2.')
+      const blob=await localBlob(q(b,'.voice-rec audio'))
+      const sig=new DataView(await blob.slice(0,4).arrayBuffer())
+      assert(blob.type.startsWith('audio/webm')&&sig.getUint32(0)===0x1a45dfa3,'El clip de F2 no es WebM.')
+      assert(!q(a,'.msn-attachment [data-act=x-accept]')&&!q(b,'.msn-attachment audio'),'Soltar F2 no debe enviar automáticamente.')
+    })
+    await step('Leo envía el clip y Ana acepta la conexión directa',async () => {
+      click(b,'.rec-send')
+      await until(()=>q(a,'.msn-attachment [data-act=x-accept]'),'No llegó el clip de voz.')
+      assert(!q(a,'.msn-attachment audio'),'Se mostró audio antes del consentimiento.')
+      click(a,'.msn-attachment [data-act=x-accept]')
+    })
+    await step('Recibir audio WAV reproducible y habilitar Guardar como',async () => {
+      await until(()=>q(a,'.msn-attachment audio') && q(a,'.msn-attachment [data-act=x-save]') &&
+        text(b,'.chat .log').includes('Enviado.'),'No se confirmó la entrega.',40000)
+      const blob = await localBlob(q(a,'.msn-attachment audio'))
+      const bytes = await blob.arrayBuffer()
+      assert(blob.type==='audio/wav' && new DataView(bytes).getUint32(0)===0x52494646,'No llegó audio WAV.')
+      const clip = await audio.decodeAudioData(bytes)
+      assert(clip.duration>0.7 && clip.duration<10 && clip.getChannelData(0).some(x=>Math.abs(x)>.002),
+        'El audio recibido está en silencio o tiene una duración incorrecta.')
+      assert(tracks.every(t=>t.readyState==='ended'),'Quedaron pistas de captura activas.')
+    })
+    result.dataset.state='ok'
+    result.textContent=checks.childElementCount+'/'+checks.childElementCount+' aprobadas · 0 fallas'
+  } catch(error) {
+    result.dataset.state='error'
+    result.textContent=['Fallo',error.message,status(a),status(b)].filter(Boolean).join(' · ')
+  } finally {
+    for(const track of tracks) track.stop()
+    for(const dispose of cleanup) dispose()
+    if (audio) void audio.close()
+    for(const f of [a,b]) f.contentWindow.location.replace('about:blank')
+    for (const [k,v] of saved) v===null ? localStorage.removeItem(k) : localStorage.setItem(k,v)
+    screenPair.hidden=true
+    run.disabled=false
+  }
+}
+run.onclick=execute
+</script>
+</html>

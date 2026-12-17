@@ -1,0 +1,54 @@
+{
+  "note": "Screenshots used by the README. tools/oss-export.py allows only these exact files and hashes; add new captures here.",
+  "captured": "2026-12-15 (first landing captures); retaken and extended on 2026-12-17",
+  "method": "Headless Google Chrome via the DevTools Protocol, serving the built web/dist over 127.0.0.1, automated with no manual editing. android-en.png: adb screencap from the Android 15 emulator (Google SDK system image).",
+  "content": "Renderings of the project. The desktop, Messenger and Android captures show Microsoft Windows XP and MSN Messenger artwork, icons, logos and the Bliss wallpaper, which belong to Microsoft Corporation and are not covered by the MIT license; see CREDITS.md and docs/LEGAL-MICROSOFT.md. Contacts and chats are fictional test data.",
+  "rights": "The capture images themselves are project-made. The Microsoft and other third-party elements they show belong to their owners.",
+  "files": [
+    {
+      "path": "docs/screenshots/landing-en.png",
+      "sha256": "366613a3a39523b544ddf08eedfc53347e012a7946a18579730b92dda023d35f",
+      "description": "Landing page web/public/project.html, English, 1280×900 viewport"
+    },
+    {
+      "path": "docs/screenshots/landing-es.png",
+      "sha256": "2e3daa16c9aaa07b877b63af0675d5aea1286144c229392b4b5120f65e06bf48",
+      "description": "Landing page web/public/project.html, Spanish, 1280×900 viewport"
+    },
+    {
+      "path": "docs/screenshots/landing-mobile-es.png",
+      "sha256": "5eb1fae730237b29992c64599292d04a1569b7b7948764163fe3119ea1e135d0",
+      "description": "Landing page web/public/project.html, Spanish, 390 px wide at 2×"
+    },
+    {
+      "path": "docs/screenshots/xp-desktop-es.png",
+      "sha256": "810554c8080922e367ec53252c19dadb8c58a0f9ea53fc7038b65e0751cd4a87",
+      "description": "XP desktop after guest sign-in, with the Messenger sign-in window (Spanish, 1280×800)"
+    },
+    {
+      "path": "docs/screenshots/messenger-es.png",
+      "sha256": "dd3376424dbc9b8abb25fb37ee8bec8a4edf14ab5e15d2627f5d4cc3a34dde29",
+      "description": "Messenger contact list with test contacts and a sign-in toast (Spanish, 1280×800)"
+    },
+    {
+      "path": "docs/screenshots/conversation-es.png",
+      "sha256": "77a67ebc7833d3a92805de93f0f93878125678844deb3e01734d2a4f756773d0",
+      "description": "Messenger conversation window with a test contact (Spanish, 1280×800)"
+    },
+    {
+      "path": "docs/screenshots/start-menu-es.png",
+      "sha256": "00effbf95c4d43389d84aab170b091ee22ff90c78dd489b638e0d1b97c3d41fb",
+      "description": "Windows XP Start menu over Messenger (Spanish, 1280×800)"
+    },
+    {
+      "path": "docs/screenshots/about-es.png",
+      "sha256": "0458f8c894ba0341bad005ab5627c4bf3ec64cfddcc41dae8ace0d9fb9e6fe72",
+      "description": "Messenger About box with the Microsoft trademark notice and the author credit (Spanish, 1280×800)"
+    },
+    {
+      "path": "docs/screenshots/android-en.png",
+      "sha256": "99207df019b05373ac51f671f8b98e76826349dfdf28f8b4155a865ad623e5ff",
+      "description": "Android app 0.1.4 sign-in screen on an Android 15 emulator (English, 1080×2400)"
+    }
+  ]
+}

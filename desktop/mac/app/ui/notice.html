@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Messenger Retro</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./messenger.css">
+  <link rel="stylesheet" href="./live14.css">
+  <link rel="stylesheet" href="./notice.css">
+  <script src="./notice.js" defer></script>
+</head>
+<body>
+  <aside id="toast" role="status" aria-live="polite" hidden>
+    <div class="toast-bar">
+      <img src="./assets/extra/2028.png" alt="" draggable="false">
+      <span id="brand"></span>
+      <button type="button" class="dismiss" aria-label="Cerrar aviso" title="Cerrar aviso">×</button>
+    </div>
+    <button type="button" class="notice">
+      <span id="face" hidden><img class="portrait" alt="" draggable="false"></span>
+      <span class="message"><b id="name" dir="auto"></b><br><span id="detail" dir="auto"></span></span>
+    </button>
+    <div class="toast-bottom">
+      <button type="button" class="link">Opciones</button>
+      <img src="./assets/original/logo.png" alt="msn" draggable="false">
+    </div>
+  </aside>
+</body>
+</html>

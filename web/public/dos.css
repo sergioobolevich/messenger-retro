@@ -1,0 +1,243 @@
+/* Ventana del reproductor externo. La imagen DOS conserva sus proporciones al cambiar de modo. */
+.win.duke > .client {
+  position: relative;
+  isolation: isolate;
+}
+.dos-tools,
+.dos-bar {
+  display: flex;
+  align-items: center;
+  flex: none;
+  background: #ece9d8;
+  color: #111;
+  gap: 4px;
+  padding: 2px 4px;
+}
+.dos-tools {
+  height: 29px;
+  border-bottom: 1px solid #aca899;
+}
+.dos-menu {
+  position: relative;
+}
+.dos-tools button,
+.dos-tools a {
+  white-space: nowrap;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 2px 7px;
+  gap: 5px;
+  text-decoration: none;
+  cursor: default;
+}
+.dos-menu > button {
+  display: block;
+}
+.dos-menu > button[aria-expanded='true'],
+.dos-tools :is(button, a):hover,
+.dos-tools :is(button, a):focus-visible {
+  background: #316ac5;
+  color: white;
+}
+.dos-tools .dos-full {
+  margin-left: auto;
+  flex: none;
+}
+.dos-full span {
+  width: 14px;
+  height: 11px;
+  border: 1px solid currentColor;
+  box-shadow: inset 0 2px currentColor;
+}
+#dos-commands {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 4;
+  border: 1px solid #aca899;
+  padding: 2px;
+  min-width: 177px;
+  background: white;
+  box-shadow: 2px 3px 3px #0004;
+}
+#dos-commands :is(button, a) {
+  width: 100%;
+  padding-inline: 16px;
+}
+#dos-commands hr {
+  border: 0;
+  border-top: 1px solid #cfccc3;
+  margin: 3px;
+}
+.dos-screen {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  color: #eee;
+}
+.dos-display {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 640px;
+  height: 480px;
+  background: black;
+  overflow: hidden;
+  transform: translate(-50%, -50%);
+  transform-origin: center;
+}
+.dos-display iframe {
+  display: block;
+  border: 0;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: none;
+  max-height: none;
+  background: black;
+}
+.dos-loading {
+  position: absolute;
+  inset: 0;
+  background: black;
+  color: #ddd;
+  padding: 12px;
+  font:
+    16px/1.3 'Courier New',
+    monospace;
+  pointer-events: none;
+}
+.dos-loading::after {
+  content: '_';
+  animation: dos-cursor 1s step-end infinite;
+}
+@keyframes dos-cursor {
+  50% {
+    opacity: 0;
+  }
+}
+.dos-screen:fullscreen,
+.dos-screen.dos-wide {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  z-index: 10;
+}
+.win.duke.dos-immersive {
+  z-index: 2147483600 !important;
+}
+.dos-hint,
+.dos-return {
+  display: none;
+}
+.dos-wide .dos-hint:not([hidden]) {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 94%;
+  padding: 5px 10px;
+  font-size: 13px;
+  color: white;
+  background: #000c;
+  text-align: center;
+}
+.dos-wide .dos-return {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  padding: 5px 9px;
+  z-index: 3;
+  cursor: pointer;
+  display: block;
+  background: #101010da;
+  color: white;
+  border: 1px solid #fff8;
+  border-radius: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dos-screen:fullscreen .dos-return {
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .dos-screen:fullscreen .dos-return:hover,
+  .dos-screen:fullscreen .dos-return:focus-visible {
+    opacity: 1;
+  }
+}
+.dos-bar {
+  height: 21px;
+  padding: 2px 1px 1px;
+  gap: 2px;
+}
+.dos-bar > * {
+  border: 1px solid;
+  border-color: #aca899 #fff #fff #aca899;
+  font-size: 11px;
+  padding: 0 5px;
+}
+.dos-bar span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dos-bar small {
+  padding-right: 15px;
+}
+.dos-ask {
+  margin: auto;
+  max-width: min(320px, 94vw);
+  padding: 0;
+  background: #ece9d8;
+  border: 2px solid #0052da;
+  border-radius: 5px;
+  box-shadow: 1px 3px 7px #0005;
+  color: #111;
+}
+.dos-ask b {
+  background: linear-gradient(#4f9aff, #075add, #0856dc);
+  color: white;
+  display: block;
+  font-size: 12px;
+  padding: 5px 8px;
+}
+.dos-ask p {
+  padding: 18px;
+}
+.dos-ask form > div {
+  text-align: center;
+  padding: 0 15px 13px;
+}
+.dos-ask .xp {
+  margin-inline: 4px;
+  min-width: 78px;
+}
+@media (max-width: 480px) {
+  .dos-tools {
+    height: 36px;
+    gap: 1px;
+  }
+  .dos-tools .dos-full {
+    padding-inline: 4px;
+  }
+  .dos-bar small,
+  .dos-full span {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dos-loading::after {
+    animation: none;
+  }
+}

@@ -1,0 +1,44 @@
+/* Selector de imágenes y recorte dentro de la misma ventana de propiedades. */
+dialog.win.portrait-picker{width:min(368px,96vw);font:11px/1.36 Tahoma,Retro,Arial,sans-serif;color:#111}
+dialog.win.portrait-picker form.client{padding:12px;gap:9px;background:#ece9d8}
+.portrait-picker form>*{flex:none}
+.portrait-picker .dp-columns{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:12px;margin-top:9px}
+.portrait-picker .dp-label{margin-bottom:4px}
+.portrait-picker .dp-list{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;border:1px solid #7f9db9;background:#fff;min-width:0;padding:4px}
+.portrait-picker .dp-list label{position:relative;border:1px solid transparent;display:grid;place-items:center;height:45px;min-width:0}
+.portrait-picker .dp-list label:hover{border-color:#79a9df;background:#e4f1fe}
+.portrait-picker .dp-list label:has(:checked){background:#316ac5;border-color:#164499}
+.portrait-picker .dp-list img{width:39px;height:39px;object-fit:cover;background:white}
+.portrait-picker .dp-list input{opacity:0;position:absolute;width:100%;height:100%;margin:0}
+.portrait-picker .dp-list label:has(:focus-visible){outline:1px dotted white;outline-offset:-2px}
+.portrait-picker .dp-preview{display:grid;place-items:center;background:white;border:1px solid #7f9db9;padding:3px;width:104px;height:104px;margin-bottom:8px}
+.portrait-picker .dp-preview img,.portrait-picker .dp-preview canvas{display:block;width:96px;height:96px;object-fit:cover}
+.portrait-picker .dp-right button{width:100%;margin-bottom:6px}
+.portrait-picker .dp-share{padding-top:10px}
+.portrait-picker .dp-share label{display:flex;align-items:flex-start;gap:3px}
+.portrait-picker .dp-share label:has(:disabled){color:#68685e}
+.portrait-picker .dp-share input{flex:none;margin-top:1px}
+.portrait-picker .dp-note{color:#3d5376;margin:4px 0 0 19px}
+.portrait-picker .dp-feedback{color:#284979}
+.portrait-picker .dp-error{color:#9e240f}
+.portrait-picker .actions{margin:0;border-top:1px solid #c1bdb0;box-shadow:inset 0 1px white;padding-top:9px}
+.portrait-picker .dp-pan{width:min(100%,188px);aspect-ratio:1;display:block;outline:1px solid #7f9db9;cursor:grab;background:white;touch-action:none}
+.portrait-picker .dp-pan:focus-visible{outline:2px solid #316ac5}
+.portrait-picker .dp-pan:active{cursor:grabbing}
+.portrait-picker .dp-size{text-align:center;margin:3px 0 14px;color:#354c72}
+.portrait-picker .dp-zoom{display:flex;gap:11px;align-items:center;padding:14px 0 3px}
+.portrait-picker .dp-zoom output{width:35px;text-align:right}
+.portrait-picker #dp-range{appearance:none;min-width:0;flex:1;padding:0;border:none;height:21px;background:transparent;outline-offset:1px;touch-action:none}
+.portrait-picker #dp-range:focus-visible{outline:1px dotted #555}
+.portrait-picker #dp-range::-webkit-slider-runnable-track{height:4px;border:1px inset #faf9f3;border-radius:1px;background:#d9d9d3}
+.portrait-picker #dp-range::-webkit-slider-thumb{appearance:none;width:12px;height:20px;margin-top:-9px;border:1px solid #14508b;border-radius:3px 3px 6px 6px;box-shadow:inset 1px 1px #fff8;background:linear-gradient(#66bd66 0 3px,transparent 3px 15px,#65bb64 15px),linear-gradient(90deg,#fff,#d8e4f2)}
+.portrait-picker #dp-range:hover::-webkit-slider-thumb{background:linear-gradient(#f9a824 0 3px,transparent 3px 15px,#f9a824 15px),linear-gradient(90deg,#fff,#d8e4f2)}
+@media(max-height:470px),(max-width:364px){
+  dialog.win.portrait-picker form.client{padding:9px;gap:7px}
+  .portrait-picker .dp-columns{gap:9px;margin-top:6px}
+  .portrait-picker .dp-list label{height:40px}
+  .portrait-picker .dp-list img{width:34px;height:34px}
+  .portrait-picker .dp-share{padding-top:6px}
+  .portrait-picker .dp-pan{max-width:168px}
+  .portrait-picker .actions{padding-top:7px}
+}

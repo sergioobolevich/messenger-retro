@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Messenger · Prueba de la bandeja</title>
+<style>
+ body{margin:10px;background:#eef4fb;color:#163650;font:14px system-ui,sans-serif}
+ header,#checks{display:flex;align-items:center;gap:5px 14px;flex-wrap:wrap}
+ button{font:inherit;padding:5px 10px;cursor:pointer}
+ #checks{margin:8px 0}
+ #checks,.ok{color:#12652a}
+ .error{color:#a01410;font-weight:bold}
+ main{overflow:hidden;margin:auto}
+ iframe{border:0;transform-origin:top left}
+</style>
+<header>
+ <button id="run">Probar bandeja</button>
+ <output id="result" aria-live="polite">Prueba local con preferencias temporales y contactos de demostración.</output>
+</header>
+<div id="checks"></div>
+<main><iframe width="1180" height="720" title="Escritorio de prueba"></iframe></main>
+<script>
+'use strict'
+const $=s=>document.querySelector(s), frame=$('iframe'), out=$('#result'), run=$('#run'), checks=$('#checks')
+const win=()=>frame.contentWindow, doc=()=>frame.contentDocument, q=s=>doc()?.querySelector(s)
+const tray='#tray .msn-tray-button', root='#msn-tray-menu', states='#msn-tray-status', friends='#msn-tray-contacts'
+const cmd=name=>root+' [data-msn-command="'+name+'"]'
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+function fit(){
+ const k=Math.min(1,document.body.clientWidth/frame.width,Math.max(.25,(innerHeight-$('main').offsetTop-8)/frame.height))
+ frame.style.transform='scale('+k+')'
+ Object.assign($('main').style,{width:frame.width*k+'px',height:frame.height*k+'px'})
+}
+addEventListener('resize',fit)
+fit()
+function check(ok,reason){if(!ok)throw Error(reason)}
+function pass(label){
+ const result=document.createElement('span')
+ result.textContent='✓ '+label
+ checks.append(result)
+ fit()
+}
+function get(s){const el=q(s);check(el,'Falta '+s);return el}
+function visible(s){return !!q(s)?.getClientRects().length}
+function click(s){const el=get(s);check(!el.disabled&&visible(s),'No se puede pulsar '+s);el.click()}
+async function until(test,reason,ms=8000){
+ const end=performance.now()+ms
+ while(!test()){
+   check(performance.now()<end,reason)
+   await delay(35)
+ }
+}
+function key(k){
+ doc().activeElement.dispatchEvent(new (win().KeyboardEvent)('keydown',{key:k,bubbles:true,cancelable:true}))
+}
+function pointer(s,type){
+ get(s).dispatchEvent(new (win().PointerEvent)(type,{pointerType:'mouse',bubbles:true,cancelable:true}))
+}
+function bounds(s){
+ const r=get(s).getBoundingClientRect()
+ check(r.width>0 && r.height>0 && r.left>=-1 && r.right<=win().innerWidth+1 && r.top>=-1 &&
+       r.bottom<=get('#bar').getBoundingClientRect().top+1,'Menú fuera de pantalla '+s)
+}
+function open(){
+ const ev=new (win().MouseEvent)('contextmenu',{button:2,bubbles:true,cancelable:true})
+ get(tray).dispatchEvent(ev)
+ check(ev.defaultPrevented&&visible(root),'El clic derecho no abrió el menú de Messenger')
+ bounds(root)
+}
+function status(){
+ return q(tray)?.dataset.status
+}
+function fakeStorage(){
+ const values=new Map([['msn-retro-v1:sound','false'],['msn-retro-v1:alerts','false']])
+ Object.defineProperty(window,'localStorage',{configurable:true,value:{
+   get length(){return values.size},
+   key:i=>[...values.keys()][i]??null, getItem:k=>values.get(String(k))??null,
+   setItem:(k,v)=>values.set(String(k),String(v)), removeItem:k=>values.delete(String(k)),clear:()=>values.clear()
+ }})
+}
+async function test(){
+ const response=await fetch('./index.html',{cache:'no-store'})
+ check(response.ok,'No se pudo cargar el escritorio')
+ const source=(await response.text()).replace(/<meta\s+name=["']xp-live["'][^>]*>/gi,'')
+ // Sólo para el documento descartable de prueba. No se toca el perfil de XP del navegador.
+ frame.srcdoc=source.replace('<head>','<head><meta http-equiv="Content-Security-Policy" content="connect-src \'self\'; img-src \'self\' data: blob:"><script>('+fakeStorage.toString()+')()<\/script>')
+ await until(()=>visible('[data-welcome=guest]'),'No se cargó la bienvenida de XP',15000)
+ check(!q('meta[name=xp-live]'),'No se desactivó XMPP para la prueba')
+ click('[data-welcome=guest]')
+ await until(()=>visible('.main .login')&&status()==='offline','Messenger no aparece desconectado')
+ open()
+ check(visible(cmd('login'))&&!q(cmd('logout'))&&!q(states),'Opciones incorrectas antes de iniciar sesión')
+ key('Escape')
+ check(!q(root)&&doc().activeElement===get(tray),'Escape no devuelve el foco al icono')
+ pass('Clic derecho y Escape')
+ click('#tray [data-act=network]')
+ click('.dialup input[value=fast]')
+ click('.dialup [data-net=connect]')
+ await until(()=>visible('#tray .net-online'),'Falta la conexión de banda ancha')
+ open()
+ click(cmd('login'))
+ await until(()=>status()==='signing'&&visible('.main .signin'),'La bandeja no indica el inicio de sesión',2200)
+ open()
+ click(cmd('cancelLogin'))
+ await until(()=>status()==='offline'&&visible('.main .login-art'),'Cancelar no restituyó el estado desconectado')
+ pass('Cancelar inicio de sesión')
+ open()
+ click(cmd('login'))
+ await until(()=>status()==='online'&&visible('.main .friend'),'No aparecieron los contactos')
+ pass('Iniciar sesión desde la bandeja')
+ click('.main .caption [data-act=close]')
+ await until(()=>!visible('.main')&&status()==='online','La X cerró la sesión o la lista sigue visible')
+ open()
+ click(cmd('home'))
+ await until(()=>visible('.main .friend'),'Abrir Messenger no restauró la lista')
+ pass('Ocultar y volver a abrir')
+ open()
+ pointer(cmd('status'),'pointerover')
+ await until(()=>visible(states),'No se abrió el submenú de estado')
+ bounds(states)
+ check(get(states+' [aria-checked=true]').dataset.val==='online','No se indicó la presencia actual')
+ const away=states+' [data-val=away]'
+ pointer(cmd('logout'),'pointerover')
+ pointer(away,'pointerover')
+ await delay(550)
+ check(visible(states),'Se cerró al cruzar hacia el submenú')
+ click(away)
+ await until(()=>status()==='away'&&!q(root),'El cambio a Ausente no llegó al icono')
+ pass('Estado con el puntero y cruce diagonal')
+ open()
+ get(cmd('status')).focus()
+ key('ArrowRight')
+ check(doc().activeElement?.dataset.val==='away','El teclado no seleccionó la presencia actual')
+ key('Home')
+ key('Enter')
+ await until(()=>status()==='online'&&!q(root),'No se pudo volver a En línea')
+ pass('Estado con el teclado')
+ open()
+ click(cmd('contacts'))
+ bounds(friends)
+ const id=get(cmd('open')).dataset.val
+ click(cmd('open'))
+ await until(()=>visible('.win.chat')&&q('.win.chat').dataset.id===id,'No se abrió la conversación elegida')
+ click('.chat .caption [data-act=close]')
+ pass('Conversación desde el submenú de contactos')
+ open()
+ pointer('#desk','pointerdown')
+ check(!q(root),'El clic fuera del menú no lo cerró')
+ open()
+ click(cmd('logout'))
+ await until(()=>status()==='offline'&&!q('.main .friend'),'Cerrar sesión no mantuvo la bandeja desconectada')
+ pass('Clic fuera y cierre de sesión')
+ open()
+ click(cmd('exitMsn'))
+ await until(()=>!q(tray)&&!visible('.main')&&visible('#tray .net-online'),'Salir mantuvo Messenger o desconectó el equipo')
+ const home=get('.shortcut[data-act=home]')
+ home.click()
+ home.dispatchEvent(new (win().MouseEvent)('dblclick',{bubbles:true,cancelable:true,detail:2}))
+ await until(()=>status()==='offline'&&visible('.main .login'),'El acceso directo no restituyó Messenger')
+ pass('Salir y reiniciar desde el escritorio')
+}
+run.onclick=async()=>{
+ run.disabled=true
+ checks.replaceChildren()
+ out.className=''
+ out.textContent='Probando la bandeja…'
+ try{
+   await test()
+   out.className='ok'
+   out.textContent=checks.childElementCount+' pruebas aprobadas · 0 fallas'
+ }catch(error){
+   out.className='error'
+   out.textContent='Fallo · '+error.message
+ }finally{
+   frame.remove()
+   frame.removeAttribute('srcdoc')
+   $('main').append(frame)
+   run.disabled=false
+   fit()
+ }
+}
+</script>
+</html>

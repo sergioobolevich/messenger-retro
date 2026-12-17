@@ -1,0 +1,952 @@
+{
+  "2003.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/2003.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/2003.png",
+    "gitSha": "bd4d2a19fef0a6d94f32c83242b04555a6e358ba",
+    "sha256": "fa04e02c7e797920cb80a7451ac1fb34e8321aedb3a161f81dfb979acfeae487",
+    "width": 16,
+    "height": 16
+  },
+  "2028.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/2028.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/2028.png",
+    "gitSha": "220604cdefb643a732e79d979d5c3e9515396192",
+    "sha256": "548fb3589cedd5a8c931bf5435541e0329616278cf4c2073dae928a498acb18b",
+    "width": 16,
+    "height": 16
+  },
+  "LICENSE-Tahoma.txt": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/fonts/LICENSE.txt",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/fonts/LICENSE.txt",
+    "gitSha": "d600d22ddb54f995168e1a9ed389d4781434c2fb",
+    "sha256": "7980ca49cccc4b99de947e6fe416e61fa365227a544759e9a6147cd58d823dc6"
+  },
+  "add-contact.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/1096.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/1096.png",
+    "gitSha": "d12f95f5f3591047b2d824008c3518229a912982",
+    "sha256": "6f980f592a2b1537581a35853faa35a77ccc89e3ef51b5029651be20b93ad9ba",
+    "width": 20,
+    "height": 20
+  },
+  "alert.png": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_786_1033_4260.bin",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_786_1033_4260.bin",
+    "gitSha": "dd9dd9f9f1c3ac85aa73043ddab527e1d8bbc74d",
+    "sha256": "85e4531870d3f899a15d12ccbdbd0214e7b849f2264a64203f5bd7bc475ec821",
+    "width": 80,
+    "height": 60
+  },
+  "avatar-1.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/flower.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/flower.png",
+    "gitSha": "1dacc8a8731965250fe673d9cd24305efefff3da",
+    "sha256": "ad6365fa772a43b828fdfb07a17425128f4698de3da11af2534c29bc8113d240",
+    "width": 96,
+    "height": 96
+  },
+  "avatar-10.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/rocket.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/rocket.png",
+    "gitSha": "7929623f801919c6a13d9dd741c326c8130b9dd2",
+    "sha256": "e0d0052f4a95c540fae1a3fe8e04231a5b22e942c51c7177da848e64581aa401",
+    "width": 96,
+    "height": 96
+  },
+  "avatar-11.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/skate.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/skate.png",
+    "gitSha": "6fd645fefb93dccd046100c603debad04812a54f",
+    "sha256": "103172154cb9ee0e5122af5e0aa8227b6dd4cd1765dd16cca7b9bbc877113cef",
+    "width": 96,
+    "height": 96
+  },
+  "avatar-2.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/dog.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/dog.png",
+    "gitSha": "0c94f7684de9f04b9489554d994dfa964638761b",
+    "sha256": "cf1a2d81661c1d492f29aa628397d3fc141f1d6e09447ce7be645a216261f30a",
+    "width": 96,
+    "height": 96
+  },
+  "avatar-3.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/chess.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/chess.png",
+    "gitSha": "f34f03459ee084471ff09ddae3023f8ca53ae7cc",
+    "sha256": "2836989550c6171dc2ecad4a238decaa2d0d97dcddc64d3f2a5cba288620d708",
+    "width": 96,
+    "height": 96
+  },
+  "avatar-4.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/duck.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/duck.png",
+    "gitSha": "7f6716bd0f0a499cb336286cdcd66e6e8fec9f66",
+    "sha256": "7d165c399468fcb06325879afee63b407abb66aeab6cdd0f27e54252fbc1460e",
+    "width": 96,
+    "height": 96
+  },
+  "avatar-5.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/beach.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/beach.png",
+    "gitSha": "267686db3e61052c6fd3eb9df74b5f583700a1da",
+    "sha256": "e79ac763da39286e78025af4cfb4ab463382d2b9ef859a897ff2c0dec008131a",
+    "width": 96,
+    "height": 96
+  },
+  "avatar-6.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/horses.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/horses.png",
+    "gitSha": "f175862eff4b7d787a6c06e2fcacadc39151841f",
+    "sha256": "141125fada0cf1be66f574b820831c21189a99fc44ec132d30f53e34072e1ded",
+    "width": 96,
+    "height": 96
+  },
+  "avatar-7.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/soccer.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/soccer.png",
+    "gitSha": "6c8ff5fb5a3be761d90007e659a326bd8e6b85c0",
+    "sha256": "b08c4cc0767f8430ccca44120f6784136ec080cf6b42cd40a55200693fa86e4f",
+    "width": 96,
+    "height": 96
+  },
+  "avatar-8.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/palm.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/palm.png",
+    "gitSha": "03af4ff624fd11df9c79d6124dbf9cebd71ff704",
+    "sha256": "635cc1bc343675a702ae37aa7dcb9d0db4ecba9066d15b2450c21f17ef7a2868",
+    "width": 96,
+    "height": 96
+  },
+  "avatar-9.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/moto.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/avatars/moto.png",
+    "gitSha": "49d6be487eb16cbbe3a301e33b4c1f72f15b975b",
+    "sha256": "3a2b672e9d7f0ae058cc2e9b4a18625bf15e0b792503579d030b2f9173ba834a",
+    "width": 96,
+    "height": 96
+  },
+  "avatar-butterfly.png": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_1054_1033_14233.bin",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_1054_1033_14233.bin",
+    "gitSha": "68f01e907ec64da290b3d09d8910963eeef9be58",
+    "sha256": "f2eec414f94b7c2bc88cb338388b6cade370fc2e45fd78607be0f4cf5b0cf86a",
+    "width": 96,
+    "height": 96
+  },
+  "avatar-mobile.png": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_1055_1033_9248.bin",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_1055_1033_9248.bin",
+    "gitSha": "da92ae1cca7c3f833cddbda1f92074d95c9df4b8",
+    "sha256": "362a935edfd61183db0ba1004ee4e670d464c96482cc5dde3d9d4c93a2aa4635",
+    "width": 96,
+    "height": 96
+  },
+  "away.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/away.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/away.png",
+    "gitSha": "d1fbe1fac1d2269d7a7bc38dc9b8a697e10249c0",
+    "sha256": "24954e99b806cbbbfa17e2871edba790789a552daa2b3299b071a67e0c9c858b",
+    "width": 16,
+    "height": 17
+  },
+  "banner.gif": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/415.gif",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/415.gif",
+    "gitSha": "93da4c7112a216c6db7e5be0b988c4ddd5c01b26",
+    "sha256": "845a9194065bb55c17ed175c61fe4b1917ddc59e2e5f3d04fac57187484f826f",
+    "width": 237,
+    "height": 50
+  },
+  "bell.png": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_821_1033_2629.bin",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_821_1033_2629.bin",
+    "gitSha": "30bc44371dd551769d816ba3b750300f219907f4",
+    "sha256": "8758ba8fd949b7ae79532f603cf0f6e0087f7fef040e748b48d1ad27822427fb",
+    "width": 32,
+    "height": 32
+  },
+  "bg-340.jpg": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/JPG_340_1033_61437.bin",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/JPG_340_1033_61437.bin",
+    "gitSha": "a1c1d96be2f9f6fd12a33e5559b88708fe3979d3",
+    "sha256": "16392bbee2c8954a916796a71cf3c921c822318f18f41bcfe3e0169637c14384",
+    "width": 485,
+    "height": 422
+  },
+  "bg-341.jpg": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/JPG_341_1033_74231.bin",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/JPG_341_1033_74231.bin",
+    "gitSha": "7d1394cc80b5421afd7daa111e7f2e39c660f411",
+    "sha256": "9ddf0b6f8730cd38e272a2cea86f0bcb2dd1e89a125327b8395c6deca49e8a55",
+    "width": 485,
+    "height": 422
+  },
+  "bg-342.jpg": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/JPG_342_1033_63439.bin",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/JPG_342_1033_63439.bin",
+    "gitSha": "e358ead4bfd7964286adfae418394117f3bfb0ea",
+    "sha256": "7b30eb6c2f3cc81ca600d8d750f71c47e88c91e328ce996660625190522ab001",
+    "width": 485,
+    "height": 422
+  },
+  "bg-343.jpg": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/JPG_343_1033_95297.bin",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/JPG_343_1033_95297.bin",
+    "gitSha": "741e3d781fc0629bf40ab91a26a1c781aaa705bc",
+    "sha256": "ab866623649ece017563f207b6e35cdc18dd4d3c7871b350a1183085197fbcd6",
+    "width": 485,
+    "height": 422
+  },
+  "bg-344.jpg": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/JPG_344_1033_72589.bin",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/JPG_344_1033_72589.bin",
+    "gitSha": "a6184c45eb60f41c244b195610a84aa08b0643e3",
+    "sha256": "5a31b859c75bc0d5cf1fcd427c51593aad88f2755589a828062ef073033f56a1",
+    "width": 485,
+    "height": 422
+  },
+  "bg-726.jpg": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/JPG_726_1033_18391.bin",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/JPG_726_1033_18391.bin",
+    "gitSha": "0464dcc633c56ccb42892375dd7dfa8d447435f7",
+    "sha256": "67394420e171fb5830f42a20a2ca288e81741b580e159cf352035b550be0f1e5",
+    "width": 352,
+    "height": 288
+  },
+  "busy.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/dnd.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/dnd.png",
+    "gitSha": "ea57581b9c4f0badd9cf1ddeb8a51aa18afc3db5",
+    "sha256": "c31c2b43ff311368e0fc3196dd75f4418aa4b327abfc0ed13031664fb728f9e4",
+    "width": 16,
+    "height": 17
+  },
+  "butterfly.png": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/butterfly.png",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/butterfly.png",
+    "gitSha": "d6f5e93a18287e43c91adee07f3e2789cd3336b7",
+    "sha256": "8c83a5946c11500727f4c2b0d0fdd9a0beff7e5806d30e5a75ea08c500868eb0",
+    "width": 18,
+    "height": 16
+  },
+  "chat-preview.png": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_2020_1033_65885.bin",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_2020_1033_65885.bin",
+    "gitSha": "7994ec549578d1bedf9df6fb0310e131854f0c86",
+    "sha256": "5f24fec5585519de9d88322972abcc760d030bd33bedadc97ac9fb536077744f",
+    "width": 231,
+    "height": 180
+  },
+  "check.png": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/check.png",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/check.png",
+    "gitSha": "beab4dc804253b58737fdeec1d7021c6a9272750",
+    "sha256": "f0af49cc7921e8424b6e69fadcc2f8660e1b144e2681ee98f877a6d2d3c1c003",
+    "width": 20,
+    "height": 20
+  },
+  "checkbox_off.png": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/checkbox_off.png",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/checkbox_off.png",
+    "gitSha": "0b237bddecd085b5f9819f9754ea225d5d73d0d5",
+    "sha256": "e19e50a83aea5dba1e3c9f7d9571c7e479652460b8f168150361a7034e84c1d8",
+    "width": 13,
+    "height": 13
+  },
+  "checkbox_on.png": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/checkbox_on.png",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/checkbox_on.png",
+    "gitSha": "ea2fc9d79bdd85215c4e77e7cec2f08988e87694",
+    "sha256": "8c9e9d0290ef454c638d40b727490a1c31831e90c6d9a67045be00cfcb740c32",
+    "width": 13,
+    "height": 13
+  },
+  "contacts.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/701.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/701.png",
+    "gitSha": "093b527f4497deac70d914fdd0bb212826d645a2",
+    "sha256": "a5f5ceb8d86d74256a83d9bc5d6f011e01a076654ae22f117ef6af3a5343145a",
+    "width": 32,
+    "height": 45
+  },
+  "custbord-b-l.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/custbord-b-l.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/custbord-b-l.png",
+    "gitSha": "b26e242306207bdfd1c16e4dda8bf82093909ec1",
+    "sha256": "afb2d4a5d1adefd9ee5a091d16d6153fdf3b9e010db4f19ad28afc79d06ae00f",
+    "width": 4,
+    "height": 4
+  },
+  "custbord-b-r.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/custbord-b-r.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/custbord-b-r.png",
+    "gitSha": "ee7da701bfd6adb0c0f30b5a2877cbac88146c77",
+    "sha256": "8f2a4ead2ecf2cda79f4cf07b3637a1762e04d980264134eee2690f3a0d95372",
+    "width": 4,
+    "height": 4
+  },
+  "custbord-b.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/custbord-b.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/custbord-b.png",
+    "gitSha": "ed7c3121daf1f39ced5a5e99f3b0555625752381",
+    "sha256": "a2d1f8e4ae1f154a6ee27fd7da5336aadd78e56f90148ce7566a26686d02fbc2",
+    "width": 1,
+    "height": 4
+  },
+  "custbord-l-r.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/custbord-l-r.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/custbord-l-r.png",
+    "gitSha": "cc532a928ca4c85b9a679d417ac038feca644fa3",
+    "sha256": "2c4379738ebe438db725133cc815dbad8fca126fcc945cdf49374d389a73fe32",
+    "width": 4,
+    "height": 1
+  },
+  "custbord-r-r.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/custbord-r-r.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/custbord-r-r.png",
+    "gitSha": "599f73818077df9ab5d83794607f30e0b71e0a3f",
+    "sha256": "157df6bd873d63a48afa13c541be03467f47be0f08a922a4771f7dcb0956904f",
+    "width": 6,
+    "height": 1
+  },
+  "custbord-r.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/custbord-r.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/custbord-r.png",
+    "gitSha": "d7f03e8defed95005e4eac71a7c704e29c1c17c3",
+    "sha256": "867b9e91a35f947a98f288972e57f64d887d250c677026a0d2d33d0aadbaf2cc",
+    "width": 6,
+    "height": 6
+  },
+  "custbord-right.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/custbord-right.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/custbord-right.png",
+    "gitSha": "e245ea80fb5df6ea9a53e0bdd25e3e6afa096cb2",
+    "sha256": "2ba6df7db829680bace6b9671fb8e633f4afaf5ab8e18b0d71ba2eda4a8a8a0e",
+    "width": 4,
+    "height": 1
+  },
+  "custbord-t-r.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/custbord-t-r.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/custbord-t-r.png",
+    "gitSha": "aceacce63a6cad4931753374760b6b5d3570fb8a",
+    "sha256": "4249fdac0617a2f346e5a5d843dca8c0878bb72fab30a4b033da00c42356ad14",
+    "width": 4,
+    "height": 4
+  },
+  "custbord.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/custbord.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/custbord.png",
+    "gitSha": "5a3ed76ebc42ef2e6246e1c5c8a9dfdda6b22e0a",
+    "sha256": "f9f6d183e5066cbad8b53d2d43ef7e52444592d0c17c66a9653447c755a68ab6",
+    "width": 1,
+    "height": 4
+  },
+  "emoticon-strip.png": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_727_1033_54436.bin",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_727_1033_54436.bin",
+    "gitSha": "4dfc9ed1c2285563e5e28cb7347dc945bb06f750",
+    "sha256": "066a0f046032e3b9a1c889e31d4d1950683e1cd9fedce51894f6dbce6491852f",
+    "width": 1501,
+    "height": 19
+  },
+  "expand-left.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/expand-left.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/expand-left.png",
+    "gitSha": "ed854bdd075a3c02ecec4ee4f1d8b3f8074e7c13",
+    "sha256": "bd3776306c50476dc3f69f725e62bcf9db9ef5477e30728479fddd58bb8be9f2",
+    "width": 8,
+    "height": 35
+  },
+  "expand-right.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/expand-right.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/expand-right.png",
+    "gitSha": "17549b9cb6549fc64b9aaff545be45406536b1de",
+    "sha256": "7152fbb50fcf15e78fea20543511198fd0246cc66a125a17484d6974c0eb3d37",
+    "width": 8,
+    "height": 35
+  },
+  "folder.png": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/folder.png",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/folder.png",
+    "gitSha": "224439df67afdd2b64f0c1c3cc700f27d18b634b",
+    "sha256": "81c987656520eb9dc8c1d8841414984241713141d5030b28913081c0d6533b6b",
+    "width": 16,
+    "height": 16
+  },
+  "gift.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/simple/gift.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/simple/gift.png",
+    "gitSha": "ca1ab501aa05cfa8c43d2d1583b7fb77e46dd9a8",
+    "sha256": "fbdc0a97aa0efacaa80e5d303a0f622e4614e1d5afd0c7bcf9ffa408cbfba6c7",
+    "width": 18,
+    "height": 16
+  },
+  "happy.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/simple/happy.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/simple/happy.png",
+    "gitSha": "9cf8986f58514ef9f6585d3748234af75b5fea27",
+    "sha256": "a7fbcf67651f1737ca7a5bbc10fadd5e2f75ef2d8d1f96c52c8042d9a8eee84f",
+    "width": 16,
+    "height": 16
+  },
+  "info.png": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/info.png",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/info.png",
+    "gitSha": "50bde79abb7a3db2d341f59c7e55b35dbdf8775c",
+    "sha256": "b68e59405c026878f7b7c5c99ae14e1cc8245c6a5fd226855e1ac0696d57a392",
+    "width": 16,
+    "height": 16
+  },
+  "letter.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/simple/letter.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/simple/letter.png",
+    "gitSha": "347107e3168ea3df7f811e6c392ddb5165e70f61",
+    "sha256": "0d7dc243172961a03bcc4f69d91aca7a09ddd5b0b09acb0d4584b5f21f0e1464",
+    "width": 17,
+    "height": 16
+  },
+  "login-bg.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/735.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/735.png",
+    "gitSha": "6ddbfac7e8c5f2af2e6a250591b8ca08e9c0cb9d",
+    "sha256": "7754fe9edae0e1d4201769a80718c820ab7a394816402945207fc60c0bd5cd6d",
+    "width": 161,
+    "height": 174
+  },
+  "loginpic.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/img/loginpic.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/loginpic.png",
+    "gitSha": "397a028dc178ab003ea4ac995c1b264db88d5ad3",
+    "sha256": "6aaa8936d044182c8ca61d29da13c922af7ba19e5986e9eed79d5c0fd643044d",
+    "width": 100,
+    "height": 100
+  },
+  "mail-large.png": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_814_1033_2418.bin",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_814_1033_2418.bin",
+    "gitSha": "63dca411b12130935a7922a3a0f3de7aa77df358",
+    "sha256": "5e90e62c7589c97568a074232743a4dcbe997e72f5556b593431fb05ea6d77ef",
+    "width": 29,
+    "height": 29
+  },
+  "mail.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/1091.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/1091.png",
+    "gitSha": "fc32c34e595a2e698fe313526450c9643e9b6b28",
+    "sha256": "91cd158c1720192d3eb27905d2470b351a0beef8077e8e0317f02e48f374df54",
+    "width": 17,
+    "height": 14
+  },
+  "main-background.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/main-background.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/main-background.png",
+    "gitSha": "d2858b016110bf7c21568e7dc0878d92afabca3e",
+    "sha256": "e6a60f7c4e6a5151f8ed3fb884e17a271eba06f06fda98460c5291996e616d02",
+    "width": 485,
+    "height": 324
+  },
+  "main-corner-right.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/main-corner-right.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/main-corner-right.png",
+    "gitSha": "4d5e5f87765d821598d2584d5e5fd8ceb7cbae70",
+    "sha256": "b09cce6cefa82de0995063f67ba79f2e6971e376d56c80955d997e2ccd2593ce",
+    "width": 46,
+    "height": 44
+  },
+  "minus.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/1082.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/1082.png",
+    "gitSha": "cadde2ed074864fe3fabdefac7eca3fe3bb96774",
+    "sha256": "3cd6cf0f099e928e1303746216bbb05aa607ba03af822eaf25cc42eb55a48efa",
+    "width": 11,
+    "height": 11
+  },
+  "mobile.png": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_2005_1033_466.bin",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_2005_1033_466.bin",
+    "gitSha": "c2fb7b244398ed55212192003d886a9eba04f77a",
+    "sha256": "79ceace900f94aa93960651742a9092f3cc2c70e9b997aa71643fe24aef692ea",
+    "width": 16,
+    "height": 16
+  },
+  "mountain.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/simple/mountain.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/simple/mountain.png",
+    "gitSha": "30fe4b4c9cdde378591355adf0b103e7b137b92d",
+    "sha256": "1434e90f3deb73fabd8e04601217de9647d9bf2c8c9ad8fedb1a57a5ad8c8d3c",
+    "width": 16,
+    "height": 16
+  },
+  "msn-416.gif": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/GIF_416_1033_2772.bin",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/GIF_416_1033_2772.bin",
+    "gitSha": "e3451315134b5eead21e65ea53fe089ac146a6ce",
+    "sha256": "b4c3247724c82649231149f5b9a9a5398bed9279b8293995530cd62b86551934",
+    "width": 108,
+    "height": 34
+  },
+  "msn-417.gif": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/GIF_417_1033_39590.bin",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/GIF_417_1033_39590.bin",
+    "gitSha": "e7831d5adc5189cec32b24781b5d93e9ae921f2b",
+    "sha256": "df14ff305934159fd925ef83bde56a5d1d21decc9da2988739a3f40c0a5d84b5",
+    "width": 99,
+    "height": 87,
+    "frames": 21
+  },
+  "msn-418.gif": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/GIF_418_1033_5183.bin",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/GIF_418_1033_5183.bin",
+    "gitSha": "cb961c9d149289e0db09f21b3e9d8d7c457a80c5",
+    "sha256": "fafea834354181507c6fd8d48d2ab4c585122d9aceed747411036301015ba951",
+    "width": 180,
+    "height": 150
+  },
+  "msn-419.gif": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/GIF_419_1033_57219.bin",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/GIF_419_1033_57219.bin",
+    "gitSha": "17dbdd446581b7d2f65c586b8f5eb88a8e90f2a9",
+    "sha256": "22b0af40616552e567a02617673fea27777578b78d0a061fa9cf458392ffa3d7",
+    "width": 75,
+    "height": 69,
+    "frames": 29
+  },
+  "msn-None.gif": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/GIF_None_1033_27260.bin",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/GIF_None_1033_27260.bin",
+    "gitSha": "91f115e0f23b4970fe3676b98908b23c904deedd",
+    "sha256": "398ab683cc746bae3bc71264d2006f16657f644d2b40209c593b004e7af09e10",
+    "width": 75,
+    "height": 69,
+    "frames": 21
+  },
+  "msn-people.png": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_735_1033_28741.bin",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_735_1033_28741.bin",
+    "gitSha": "2b4fcc50819a50902763586be77c38c42d85c1ee",
+    "sha256": "5e01657b362b3a93260d6c499be51a8777a0aad57eb5f8edb6389b3a63c987c9",
+    "width": 141,
+    "height": 132
+  },
+  "mute.png": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/mute.png",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/mute.png",
+    "gitSha": "08a1fece72cb8a64778505ab2f80658a4321e799",
+    "sha256": "fe96084c03fe52911963a8c2f6c4120a877d51d100183ca7c5bcc24efe72a11a",
+    "width": 16,
+    "height": 16
+  },
+  "nudge.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/simple/nudge.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/simple/nudge.png",
+    "gitSha": "8e1803cdc6bebd222b46937b51bdcb00d4646d02",
+    "sha256": "485c1b72946139a70b5c41c4f6090cab4dbac6267557fb01519f5611291a9061",
+    "width": 24,
+    "height": 16
+  },
+  "offline.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/unavailable.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/unavailable.png",
+    "gitSha": "478aa51d3960ca216caa77be31330b25861569ec",
+    "sha256": "f4011e244a882ddd45b3924ac50d36005595b3756c66f7adbc4154598caaddcf",
+    "width": 16,
+    "height": 17
+  },
+  "online.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/available.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/available.png",
+    "gitSha": "796bf4629a020ce2712e0f59be4c567325518f44",
+    "sha256": "dd56099670e0c4eef7b2c783ce5dd2b952f0b8e7bd5857a7d8c46843f8cfebdc",
+    "width": 16,
+    "height": 17
+  },
+  "passport.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/2089.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/2089.png",
+    "gitSha": "3bc3aeb32e3667d8c3c3453157f9836a079787c6",
+    "sha256": "5fdaa1bff8f881449c092da888e40aa0a1041d12799f95f7785faee29ad07129",
+    "width": 22,
+    "height": 18
+  },
+  "pencil.png": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/pencil.png",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/pencil.png",
+    "gitSha": "535ca4a03b7c016d1d1e6be52fbf6d33c7018daf",
+    "sha256": "091659b00933ff4410b299ff0b66bfe3653df33c70f6c6a2161290810a59f852",
+    "width": 12,
+    "height": 12
+  },
+  "phone.png": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/phone.png",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/phone.png",
+    "gitSha": "68ed918923329e02baff2c925e82970291d3a63c",
+    "sha256": "f68526fe9b64b65e18adc2ba0790ee75dc6d8ca1243f726eaa17d777c47d6e0c",
+    "width": 16,
+    "height": 24
+  },
+  "plus.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/1081.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/1081.png",
+    "gitSha": "bab2fea9da17395ae4116bfac6c48c8d051a8561",
+    "sha256": "cc027a16ac141aa5a8f6b2b909b256898f2e20bdf685b5102c4d236f7fee59f0",
+    "width": 11,
+    "height": 11
+  },
+  "profile-left.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/1090l.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/1090l.png",
+    "gitSha": "7acabfc37f67f6cbe2f4de085b829f605778a733",
+    "sha256": "2d2792eefec16f6ae1d84206bd0113b7fe9436fd3af66eea7a7de12d8f5244f5",
+    "width": 10,
+    "height": 68
+  },
+  "profile-middle.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/1090m.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/1090m.png",
+    "gitSha": "4564cbd6b11b192a0da26a6029dba34d4b3851aa",
+    "sha256": "3986a64f642f3ee8d6f869f53147b3f8b55f182f6bc88066241c8ee563274134",
+    "width": 1,
+    "height": 68
+  },
+  "profile-right.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/1090r.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/1090r.png",
+    "gitSha": "45e2f039105e930fb618a820df495d55140a74a7",
+    "sha256": "417e416b7f03e9994007a4f58af90b41f92465f65f78fac30f1179de3c6f1fdb",
+    "width": 10,
+    "height": 68
+  },
+  "signin.gif": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/signin.GIF",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/img/msn75/signin.GIF",
+    "gitSha": "dd2ad025f97f6a523364e6699205fdfebbd1127d",
+    "sha256": "c2814881d7977eac5c49795590802b0f2a66e5b3052132897d4cd8d29c222d71",
+    "width": 48,
+    "height": 36,
+    "frames": 32
+  },
+  "small-block.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/small-block.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/small-block.png",
+    "gitSha": "08345807d7eded1f72504e48b9625806b6f477b4",
+    "sha256": "0ac9fb316e9f4b90534bcb279f8b7992f0c2b66664b72fbf105902fdc0504128",
+    "width": 13,
+    "height": 13
+  },
+  "small-circle-button.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/small-circle-button.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/small-circle-button.png",
+    "gitSha": "07fcf9b38be82c1db349d762a64b42fe74c774fb",
+    "sha256": "9f8c9cac20c978e9be80bd6e7836c40a20cb0845c66157668b1fa41cd3b7cd1f",
+    "width": 19,
+    "height": 19
+  },
+  "small-paint.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/small-paint.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/small-paint.png",
+    "gitSha": "5e6cb20c2825626d6aff0ed7ac8ae5cc4b71cba6",
+    "sha256": "714adf5fcd96a1a57338743e6ad86f522e38f870c472163643197ca5db02d22d",
+    "width": 13,
+    "height": 13
+  },
+  "small-toolbar-left-background.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/small-toolbar-left-background.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/small-toolbar-left-background.png",
+    "gitSha": "6e30817637cd48a10284b30a6c811d89ddafa8d1",
+    "sha256": "2a5238182ba96b0972f6e46e1c2c189ee3e650e4e8f4f030aa97c8ff4631112b",
+    "width": 50,
+    "height": 60
+  },
+  "small-toolbar-right-background.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/small-toolbar-right-background.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/small-toolbar-right-background.png",
+    "gitSha": "59536996c863e59a72adfdf8523c41fe3ac0a066",
+    "sha256": "24d907592fb5487c7adbe22dca9fdbd330fdb12c742775519607d78a3b5b332b",
+    "width": 37,
+    "height": 60
+  },
+  "small-unblock.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/small-unblock.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/small-unblock.png",
+    "gitSha": "4e0a6f9de0abf9bead511ed39af974e98a0ba309",
+    "sha256": "5ba207aa339192961009ecb50066b1590a11def55136d8c067a052a633e3ee2d",
+    "width": 13,
+    "height": 13
+  },
+  "small-up-down.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/small-up-down.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/toolbar/small-up-down.png",
+    "gitSha": "264008176395aa9668be146c24b0565255ea32a4",
+    "sha256": "bc39ab47a5de0a4d321d83fe337f6aeea94a8efd4a686bd49e73c33b5ce74814",
+    "width": 16,
+    "height": 15
+  },
+  "sound.png": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/sound.png",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/sound.png",
+    "gitSha": "307f9bbf04c82953da262ff9591f6cc013510cd9",
+    "sha256": "7ff34f9b1eac8f0d987e5ff0186b54068e2a8dc8dddc8b45d3a1825fa74c2e10",
+    "width": 16,
+    "height": 16
+  },
+  "star.png": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/star.png",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/star.png",
+    "gitSha": "0020f3c917154907eacbb817d58a8b9e9acca822",
+    "sha256": "0a3d13ff29a76d8242d2ba32ab798a0642d5664db6e24ceb7f114ad5f9615afd",
+    "width": 20,
+    "height": 20
+  },
+  "statuses.png": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_2040_1033_3329.bin",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_2040_1033_3329.bin",
+    "gitSha": "dcc8c77a5d46b222aef71d5442613d951a1dc395",
+    "sha256": "d44a0426e5553b862db870290e02d79af964c7af4a245dc8c974de97c0155484",
+    "width": 323,
+    "height": 17
+  },
+  "tab-bg.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/762.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/762.png",
+    "gitSha": "75042d2615efbb52c98fefbe2c38ff71f8923376",
+    "sha256": "0575ef332c1d664e67618e6e8300babc6a62f077af324c381750f4f1f2a4c913",
+    "width": 35,
+    "height": 61
+  },
+  "tab-letter.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/tabs/letter.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/tabs/letter.png",
+    "gitSha": "df0e8d75b7d834c6631fb7c9acc92fffbf728f3e",
+    "sha256": "d6af3743a509e9bef12c2c8af9a4f5e0329eae9669dadd14be67b3a78e134961",
+    "width": 16,
+    "height": 16
+  },
+  "tab-paint.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/tabs/paint.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/tabs/paint.png",
+    "gitSha": "d0ad36d947c16c2d5d7e3eb5bb4e3fe6f33b879c",
+    "sha256": "ea54c2ac4b707ddfb972b945095731859534cdf6b4b0c41e190b4fe0ad1d638a",
+    "width": 16,
+    "height": 16
+  },
+  "tahoma.ttf": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/fonts/tahoma.ttf",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/fonts/tahoma.ttf",
+    "gitSha": "8bee8ad35c8e8b1f71b97c8117e1c57282b233ce",
+    "sha256": "90f1abad4da0ce03da5d2277ee75a9600ce812d37c90eab76e0838ffa7937e55"
+  },
+  "tahomabd.ttf": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/fonts/tahomabd.ttf",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/fonts/tahomabd.ttf",
+    "gitSha": "66287eb485d212459f67eb859862ae6e4717598f",
+    "sha256": "508a2acc88cd6abdd399ae79c9965db43fba75a46bb115117b55d2be2272d889"
+  },
+  "title-left.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/833.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/833.png",
+    "gitSha": "36ed7333b0b1bd34c40afc2d9e744182765d5bd7",
+    "sha256": "803284413145cc70b95e8ce817892b09bd22d5f0ebc2fdada2702095583b7ca5",
+    "width": 8,
+    "height": 26
+  },
+  "title-middle.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/834.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/834.png",
+    "gitSha": "1229a141b2a6e9a547a3dd95b48b90666b798f97",
+    "sha256": "c2029cc4fcad633b02b8d32aa040905e8b7f4d4b891c408c8a5fb77522a18444",
+    "width": 1,
+    "height": 26
+  },
+  "title-right.png": {
+    "url": "https://raw.githubusercontent.com/eperezf/OpenMSN/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/833f.png",
+    "source": "https://github.com/eperezf/OpenMSN/blob/8760ffae43445f9742a7c4b3673787eeff363ef1/css/msn75/833f.png",
+    "gitSha": "a3050549422ba0e2481b3a952050a25a1ce5e786",
+    "sha256": "5f5a1d4403b40563609660727cf23d4680cf91c60945bf4500ecf3f64db5c6e4",
+    "width": 8,
+    "height": 26
+  },
+  "toolbar-background.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/toolbar-background.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/ui/toolbar-background.png",
+    "gitSha": "e348282de75b4b09ed70c3af9f2a9426f4ebc099",
+    "sha256": "fc454d371a788bbf31870b5997291ef3df9cef283e9b27101e830081bc9b0882",
+    "width": 13,
+    "height": 60
+  },
+  "tray-away.png": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_2029_1033_835.bin",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_2029_1033_835.bin",
+    "gitSha": "6a6b4842b3a707ad510dc3c6c2122199f5944234",
+    "sha256": "cf33a7a9a678d32fa91e6be701c2ab4759fe30826c275d06a9a6c9f4dcaff9ec",
+    "width": 16,
+    "height": 16
+  },
+  "tray-offline.png": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_2030_1033_867.bin",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_2030_1033_867.bin",
+    "gitSha": "4afac0b5f795e55ea6848b9cedef8df389ea5fe0",
+    "sha256": "c915bfa0cccf3116419db9c405aff5faef28c1374edd0c8acfe58cfed836967f",
+    "width": 16,
+    "height": 16
+  },
+  "videocall.png": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_815_1033_3045.bin",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/original/resources/PNG_815_1033_3045.bin",
+    "gitSha": "845f52d1b9a7a1ed92a88e540f1445e9be1fc486",
+    "sha256": "abdcf76506ba338cafe1c02df7a9f17d7bce7228fd2fd6881518b7359f7ec5fe",
+    "width": 33,
+    "height": 28
+  },
+  "voice-clip.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/simple/voice-clip.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/simple/voice-clip.png",
+    "gitSha": "9fe2b14763639d963c59a40115128a181aadf4e3",
+    "sha256": "74185bd7f5c8fb495824fc0b705b74da4343d92ee50c55132e1a7eb45efa0d1a",
+    "width": 16,
+    "height": 16
+  },
+  "warning.png": {
+    "url": "https://raw.githubusercontent.com/mafuzyk/escargot-native/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/warning.png",
+    "source": "https://github.com/mafuzyk/escargot-native/blob/6f7e38d3c248313cf539a36874f50d3e974767f3/assets/img/warning.png",
+    "gitSha": "c34971aa805dd3a151333ed50b7e1ed16f733403",
+    "sha256": "73610e245ce14c0baf58f999bd895b3ad6b094ccf5a9b8fb0f3999ec839f57fb",
+    "width": 16,
+    "height": 16
+  },
+  "wink-bouncy_ball.png": {
+    "url": "https://raw.githubusercontent.com/carolinamor4es/Cliente-Servidor-MSN/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/bouncy_ball.png",
+    "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/bouncy_ball.png",
+    "gitSha": "d91c85af1548d205ecca6ee48b1f2f5f8eb38a1d",
+    "sha256": "ccfcae41cea85baf83a80349482eec96d82be505f74420454d4ce34a8ef136be",
+    "width": 32,
+    "height": 32
+  },
+  "wink-bow.png": {
+    "url": "https://raw.githubusercontent.com/carolinamor4es/Cliente-Servidor-MSN/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/bow.png",
+    "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/bow.png",
+    "gitSha": "c4ae0bc2065de3280ba831a1d72301346ceef775",
+    "sha256": "567100f63757282a5156494b1eca52386b472a008bc646c0ce343a20c06f0a6c",
+    "width": 63,
+    "height": 63
+  },
+  "wink-crying.png": {
+    "url": "https://raw.githubusercontent.com/carolinamor4es/Cliente-Servidor-MSN/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/crying.png",
+    "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/crying.png",
+    "gitSha": "8c469c091650b4b19a28420d47d7ee0f2e084d8c",
+    "sha256": "74722105a6a921619c291ffa3559da58c7568f147c067b0dcc53d3d58e2ec704",
+    "width": 47,
+    "height": 47
+  },
+  "wink-dancer.png": {
+    "url": "https://raw.githubusercontent.com/carolinamor4es/Cliente-Servidor-MSN/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/dancer.png",
+    "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/dancer.png",
+    "gitSha": "934191d156577425204364b7857280803c33f892",
+    "sha256": "6771027de281bddcdcea89091f4dacb21de3016923c3eaf2c16d2111aade5ed8",
+    "width": 230,
+    "height": 230
+  },
+  "wink-dancing_pig.png": {
+    "url": "https://raw.githubusercontent.com/carolinamor4es/Cliente-Servidor-MSN/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/dancing_pig.png",
+    "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/dancing_pig.png",
+    "gitSha": "ad37c51e42aa728d4f1d5c25592482f56b04030f",
+    "sha256": "1e90d6d0862cf32a5ca8b33004172d0fa2481558ed13680eb5eb768b24a74136",
+    "width": 63,
+    "height": 63
+  },
+  "wink-farting_boy.png": {
+    "url": "https://raw.githubusercontent.com/carolinamor4es/Cliente-Servidor-MSN/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/farting_boy.png",
+    "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/farting_boy.png",
+    "gitSha": "bbf6081a0abe5e32f0affcd185d7e77bdac46f74",
+    "sha256": "879b94ef5e5668fcf6072a72b6045ab40b4cccc8ad4b47fcaf2adcd035ecd6e9",
+    "width": 346,
+    "height": 327
+  },
+  "wink-frog.png": {
+    "url": "https://raw.githubusercontent.com/carolinamor4es/Cliente-Servidor-MSN/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/frog.png",
+    "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/frog.png",
+    "gitSha": "0dcff046c0585eebd69604a0728edcef88b435a3",
+    "sha256": "57dc66d6bf60478afeed9ebad879dcbca2be16e79b4794d1bf3835c877fe76a8",
+    "width": 163,
+    "height": 163
+  },
+  "wink-guitar_smash.png": {
+    "url": "https://raw.githubusercontent.com/carolinamor4es/Cliente-Servidor-MSN/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/guitar_smash.png",
+    "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/guitar_smash.png",
+    "gitSha": "f50ff01902a3226244f5fd7dac7d48abb5738f15",
+    "sha256": "32b86d0f7b0a8d51c1ef6ed8f62ca66e93550912cfbbae783d6e6f720115aa35",
+    "width": 236,
+    "height": 236
+  },
+  "wink-heart.png": {
+    "url": "https://raw.githubusercontent.com/carolinamor4es/Cliente-Servidor-MSN/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/heart.png",
+    "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/heart.png",
+    "gitSha": "b88ff550d9d7d53247cfa332b16935b58f02bafc",
+    "sha256": "9bc161e88d4a4989ddedc056fa4f44572089fa3225375a4708d07c9d1ed48295",
+    "width": 62,
+    "height": 62
+  },
+  "wink-kiss.png": {
+    "url": "https://raw.githubusercontent.com/carolinamor4es/Cliente-Servidor-MSN/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/kiss.png",
+    "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/kiss.png",
+    "gitSha": "92dd62f57a78f698995fa4eb0a19eadab5f6a552",
+    "sha256": "5683b3bb8be1f9cbee713f0eafeb4446656559c9d7f4dc60950989c51fe38356",
+    "width": 63,
+    "height": 63
+  },
+  "wink-knock.png": {
+    "url": "https://raw.githubusercontent.com/carolinamor4es/Cliente-Servidor-MSN/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/knock.png",
+    "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/knock.png",
+    "gitSha": "cf506a1f3f6531d0394fbb09713f95e1de9c28e7",
+    "sha256": "e6e7e44c96747b1d45c48b4dfa2cf9f23b7c4577a3e9bdae658e2e7227bd1063",
+    "width": 63,
+    "height": 63
+  },
+  "wink-laughing_girl.png": {
+    "url": "https://raw.githubusercontent.com/carolinamor4es/Cliente-Servidor-MSN/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/laughing_girl.png",
+    "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/laughing_girl.png",
+    "gitSha": "af9ecb49fda93ed761ffea70316b755988aea3a5",
+    "sha256": "6b1382b1e023280c8cfdfb1f3c75327bc5ab698152ea7442820615eb2f8509fd",
+    "width": 62,
+    "height": 61
+  },
+  "wink-lightbulb.png": {
+    "url": "https://raw.githubusercontent.com/carolinamor4es/Cliente-Servidor-MSN/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/lightbulb.png",
+    "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/lightbulb.png",
+    "gitSha": "0e7ca457798a3aa552993f93b66e617659443010",
+    "sha256": "a045d7d82a5600dc30b8c1e95a161ecde21aeafea58b324baaeba28af4a568f1",
+    "width": 46,
+    "height": 46
+  },
+  "wink-silly_face.png": {
+    "url": "https://raw.githubusercontent.com/carolinamor4es/Cliente-Servidor-MSN/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/silly_face.png",
+    "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/silly_face.png",
+    "gitSha": "03c2846138c5b76c8ebd0111c5b3f3a207a4dc58",
+    "sha256": "95b5059a42c3a3922beb1c49bbeed003840b4be5f0a048628309576a93626fb9",
+    "width": 63,
+    "height": 63
+  },
+  "wink-ufo.png": {
+    "url": "https://raw.githubusercontent.com/carolinamor4es/Cliente-Servidor-MSN/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/ufo.png",
+    "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/ufo.png",
+    "gitSha": "0d5eba7e2fc6e220f4095d141af512ec4b17c9eb",
+    "sha256": "0a205a06d08d76ccd8b8d6e29c1846c18db1f194d4ae2b28d126d96647c5da85",
+    "width": 206,
+    "height": 206
+  },
+  "wink-water_balloon.png": {
+    "url": "https://raw.githubusercontent.com/carolinamor4es/Cliente-Servidor-MSN/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/water_balloon.png",
+    "source": "https://github.com/carolinamor4es/Cliente-Servidor-MSN/blob/4f2f0050e52d775c6ee7db820e8d13e9a6422e08/frontend/images/winks-preview/water_balloon.png",
+    "gitSha": "86fa8574f959acd695e4fa3f258dd59aaa99947a",
+    "sha256": "ddaa0288b1ae1fc9d638f79b083a7c04955c86ffb4984468256d4811d54ab716",
+    "width": 170,
+    "height": 180
+  },
+  "wink.png": {
+    "url": "https://raw.githubusercontent.com/ManzDev/twitch-msn-messenger/aa23be29778702a44bb43453c4f925f7816f0624/public/simple/wink.png",
+    "source": "https://github.com/ManzDev/twitch-msn-messenger/blob/aa23be29778702a44bb43453c4f925f7816f0624/public/simple/wink.png",
+    "gitSha": "bdb38e1db0f0b5093e0b62461696a0d8c371b7fa",
+    "sha256": "4d268156b07ad93fa50df820573af3bc42c326cdd402a3b42f7292e19245185a",
+    "width": 16,
+    "height": 16
+  }
+}

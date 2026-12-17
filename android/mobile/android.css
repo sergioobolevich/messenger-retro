@@ -1,0 +1,412 @@
+/* El mismo cliente de Messenger, a pantalla completa en WebView. */
+html {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+}
+body.android-msn {
+  --dock-h: 0px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--phone-h, 100dvh);
+  background: #145ac5;
+  color: #152039;
+  font-size: 13px;
+  -webkit-tap-highlight-color: transparent;
+}
+body.android-msn.has-talks { --dock-h: 43px }
+.android-msn #desk {
+  inset: var(--safe-top) var(--safe-right) calc(var(--dock-h) + var(--safe-bottom)) var(--safe-left);
+  background: linear-gradient(#1863cb,#0a398b);
+  overscroll-behavior: contain;
+}
+.android-msn #desk > .win:not(.active),
+.android-msn #desk .win > .grip,
+.android-msn #desk .win > .caption .max,
+.android-msn #desk .main > .caption .min,
+.android-msn #desk .main .news-toggle,
+.android-msn #desk [data-act=popout],
+.android-msn #desk [data-act=chrome],
+.android-msn:not(.phone-signed) #desk #popup[data-for=main] [data-act=close] { display:none!important }
+.android-msn #desk > .win.active {
+  inset: 0!important;
+  width: 100%!important;
+  height: 100%!important;
+  max-width: 100%!important;
+  max-height: 100%!important;
+  box-shadow: none;
+}
+.android-msn button,
+.android-msn .phone-access label,
+.android-msn input[type=checkbox] { touch-action: manipulation }
+.android-msn #desk > .win > .caption,
+.android-msn dialog.win > .caption {
+  height: 38px;
+  font-size: 15px;
+  gap: 6px;
+  padding-inline: 8px;
+}
+.android-msn .win > .caption > img { width:19px; height:19px }
+.android-msn #desk .win > .caption > button,
+.android-msn dialog.win > .caption > button {
+  position:relative;
+  margin-inline:6px;
+}
+.android-msn .win > .caption > button::before {
+  content:"";
+  position:absolute;
+  inset:-7px;
+}
+.android-msn #desk .win > .client > nav {
+  flex:none;
+  height:34px;
+  align-items:stretch;
+  justify-content:space-between;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scrollbar-width:none;
+}
+.android-msn #desk .win > .client > nav button {
+  flex:1 0 auto;
+  font-size:clamp(11.5px,3.37vw,14px);
+  padding-inline:clamp(4px,1.5vw,10px);
+  min-width:44px;
+}
+.android-msn #desk .win.main .brand { min-height:35px }
+.android-msn #desk .main .brand button { min-width:34px; min-height:31px }
+.android-msn #desk .main .brand span { overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+
+/* Inicio de sesión. El único secreto que se pide es la clave de la sala. */
+.android-msn #desk .main .login {
+  --field-width:min(302px, 96%);
+  flex:1;
+  min-height:0;
+  padding:clamp(12px,4vh,40px) 12px 16px;
+  gap:clamp(10px,1.8vh,18px);
+  align-items:center;
+  justify-content:flex-start;
+  font-size:14px;
+  overflow-x:hidden;
+  overflow-y:auto;
+  scroll-padding-block:12px;
+}
+.android-msn #desk .main .login > * { flex:none }
+.android-msn #desk .main .login .login-art {
+  min-height:64px;
+  height:clamp(78px,13vh,104px);
+}
+.android-msn #desk .main .login h1 { width:var(--field-width); font-size:19px }
+.android-msn #desk .main .login > label { width:var(--field-width); line-height:1.4 }
+.android-msn #desk .main .login > label > input,
+.android-msn #desk .main .login select {
+  height:39px;
+  margin-top:5px;
+  font-size:16px;
+  padding-inline-start:7px;
+}
+.android-msn #desk .main .login input::placeholder { font-size:14px; color:#64758a }
+.android-msn #desk .main .login .as { gap:4px }
+.android-msn #desk .main .login .as select { width:52%; margin-top:0; font-size:14px }
+.android-msn #desk .main .login .xp {
+  padding-inline:22px;
+  min-height:42px;
+  font-size:15px;
+  margin:3px 0;
+}
+.android-msn #desk .main .login .link { min-height:34px; font-size:13px }
+.android-msn #desk .main .login .explain {
+  width:var(--field-width);
+  font-size:12px;
+  line-height:1.5;
+  background:linear-gradient(90deg,transparent,#f2f7ffbb 20% 80%,transparent);
+}
+.android-msn #desk .main .login .signin { margin-top:clamp(20px,16vh,150px) }
+.android-msn #desk .main .login .sign-email { font-size:14px }
+.android-msn #desk .main .phone-access {
+  display:flex;
+  width:var(--field-width);
+  align-items:center;
+  justify-content:space-between;
+  min-height:38px;
+  gap:6px;
+}
+.android-msn #desk .main .phone-access label {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  min-height:40px;
+  font-size:clamp(12px,3.61vw,14px);
+  width:auto;
+  white-space:nowrap;
+}
+.android-msn #desk .main .phone-access input[type=radio] {
+  margin:0;
+  width:18px;
+  height:18px;
+  padding:0;
+  accent-color:#1864c0;
+}
+.android-msn #phone-pass-help { display:block; margin-top:5px; font-size:12px }
+.android-msn #phone-error { color:#92211d; font-size:13px; width:var(--field-width); background:#fffce6; padding:6px; border:1px solid #c8ad6c }
+.android-msn #phone-error:empty { display:none }
+
+/* Lista de contactos. */
+.android-msn #desk .main .list .friend { min-height:43px }
+.android-msn #desk .main .list .friend span { font-size:14px }
+.android-msn #desk .main .list .friend:active { background:#316ac5; color:white }
+.android-msn #desk .main .list .group { min-height:37px; font-size:13px }
+.android-msn #desk .main .roster aside { width:40px; overflow:auto; scrollbar-width:none }
+.android-msn #desk .main .roster aside button { width:37px; height:43px; flex:none }
+.android-msn #desk .main .find { min-height:42px; padding-block:4px }
+.android-msn #desk .main .find input { min-height:32px; font-size:15px }
+.android-msn #desk .main .find button { min-width:32px; min-height:32px }
+.android-msn #desk .main .profile { min-height:73px }
+.android-msn #desk .main .profile .nick { min-height:23px }
+.android-msn #desk .main .profile .nick b { font-size:14px }
+.android-msn #desk .main .profile .personal { min-height:21px }
+.android-msn #desk .main .profile .quick button { min-width:30px; min-height:24px }
+.android-msn #desk .main .msn-network { font-size:12px; min-width:0; padding-block:6px }
+.android-msn .phone-private {
+  display:flex;
+  align-items:stretch;
+  font-size:12px;
+  background:linear-gradient(white,#dce9fc);
+}
+.android-msn .phone-private > .msn-network { flex:1 }
+.android-msn .phone-invite {
+  padding-inline:8px;
+  font-size:13px;
+  min-height:34px;
+  border-block:1px solid #bbcee9;
+  color:#164587;
+}
+
+/* Barra de conversaciones con la misma luz naranja de XP. */
+.android-msn #phone-talks {
+  position:absolute;
+  inset:auto var(--safe-right) var(--safe-bottom) var(--safe-left);
+  height:var(--dock-h);
+  display:flex;
+  gap:3px;
+  align-items:center;
+  padding:3px;
+  background:#1a53ca url('./assets/desktop/taskbar.png') left top / 50px 100% repeat-x;
+  color:white;
+}
+.android-msn #phone-talks .phone-chat-list {
+  display:flex;
+  gap:2px;
+  flex:1;
+  min-width:0;
+  overflow-x:auto;
+  scrollbar-width:none;
+  overscroll-behavior-x:contain;
+}
+.android-msn #phone-talks .task {
+  align-items:center;
+  display:flex;
+  height:37px;
+  color:white;
+  font:13px Tahoma,Retro,Arial,sans-serif;
+  min-width:clamp(88px,30vw,126px);
+  flex:1 1 160px;
+  max-width:200px;
+}
+.android-msn #phone-talks > .task { flex:0 0 auto; min-width:99px }
+.android-msn #phone-talks .task.unread { font-weight:bold }
+.android-msn #phone-talks .task img { height:17px; width:17px }
+
+/* Chat y controles táctiles. La paleta de dibujo permite desplazarse. */
+.android-msn #desk .win.chat .conversation {
+  grid-template-rows:minmax(0,1fr) clamp(148px,20vh,176px);
+  gap:5px;
+}
+.android-msn #desk .chat .readbox,
+.android-msn #desk .chat .compose,
+.android-msn #desk .chat .entry { min-width:0 }
+.android-msn #desk .chat .format {
+  overflow-x:auto;
+  overflow-y:hidden;
+  min-height:39px;
+  padding-inline:3px;
+  scrollbar-width:none;
+  background-size:auto 100%,auto 100%,auto 100%,auto;
+}
+.android-msn #desk .chat .format > button {
+  min-width:36px;
+  flex:0 0 auto;
+  min-height:36px;
+  padding-inline:4px;
+}
+.android-msn #desk .chat .format > [data-act=clip] { touch-action:none }
+.android-msn #desk .chat .format .ink-tools button { min-height:34px; min-width:32px }
+.android-msn #desk .chat .format .ink-tools [data-ink=erasers] { min-width:25px }
+.android-msn #desk .chat .format .ink-tools [data-ink=clear] { min-width:45px }
+.android-msn #desk .chat .entry { gap:3px }
+.android-msn #desk .chat .entry textarea { padding:5px; line-height:1.38 }
+.android-msn #desk .chat .sendbox { width:62px; flex:none; font-size:13px }
+.android-msn #desk .chat .sendbox button { min-height:31px }
+.android-msn #desk .chat .tabs { height:30px }
+.android-msn #desk .chat .tabs button { width:45px }
+.android-msn #desk .chat .who { min-height:32px }
+.android-msn #desk .chat .who button { min-width:33px; min-height:30px }
+.android-msn #desk .chat .security { font-size:11px }
+.android-msn #desk .chat .log { line-height:1.36; overscroll-behavior:contain }
+.android-msn #desk .chat .log article { margin-bottom:7px }
+.android-msn #desk .chat .log article > p { line-height:1.38 }
+.android-msn #desk .chat .log :is(.link,.sys a) { min-height:30px }
+.android-msn #desk .chat .toolbar { overflow-x:auto; overflow-y:hidden; scrollbar-width:none }
+.android-msn #desk .chat .toolbar > button { min-width:42px }
+.android-msn #desk .chat .msn-tab { height:32px }
+.android-msn #desk .chat .statusline { height:24px; line-height:24px; font-size:12px }
+.android-msn #desk .chat .statusline button { min-height:24px; max-width:100% }
+.android-msn #desk .chat .msn-attachment img { max-width:100%; object-fit:contain }
+.android-msn #desk .chat .msn-call .link { min-height:30px }
+.android-msn #desk .chat .msn-people { overflow-x:hidden }
+
+/* Avisos, cuadros de diálogo y menús. */
+.android-msn #desk .xp-toast {
+  width:min(264px,98%);
+  grid-template-rows:29px minmax(0,1fr) 26px;
+}
+.android-msn #desk .xp-toast .dismiss { width:32px; height:28px; font-size:19px }
+.android-msn #desk .xp-toast .notice { line-height:1.36 }
+.android-msn #desk .xp-toast .toast-bottom button { min-height:26px; font-size:12px }
+.android-msn #desk .popup { font-size:13px; max-width:100%; max-height:calc(100% - 3px) }
+.android-msn #desk .popup .item { min-height:39px }
+.android-msn #desk .popup .picker.emotes { grid-template-columns:repeat(8,min(10vw,36px)) }
+.android-msn #desk .popup .picker button { min-height:34px }
+.android-msn dialog.win.dialog { max-height:calc(var(--phone-h, 100dvh) - 12px); max-width:96vw; font-size:13px }
+.android-msn dialog.win .client { min-height:0; overflow:auto; scroll-padding:9px }
+.android-msn dialog.win .client > * { flex-shrink:0 }
+.android-msn dialog.win .actions { gap:6px; flex-wrap:wrap }
+.android-msn dialog.win .xp { min-height:36px; padding-inline:11px }
+.android-msn dialog.win .field input,
+.android-msn dialog.win .share-address,
+.android-msn dialog.win select { min-height:35px; font-size:14px }
+.android-msn dialog.win .pref-tabs button { min-height:34px; padding-inline:6px }
+.android-msn dialog.win .pref-page fieldset label { display:block; padding-block:4px }
+.android-msn .ink-fly[data-menu=color]:popover-open { grid-template-columns:repeat(8,31px) }
+.android-msn .ink-fly[data-menu=color] button { width:31px; height:31px }
+.android-msn .ink-fly:not([data-menu=color]) button { min-height:34px }
+
+@media(max-width:480px) {
+  .android-msn #desk .chat .format .down { display:none }
+  .android-msn #desk .chat .format > button { flex:1 0 36px }
+  .android-msn #desk .chat .toolbar > button { padding-inline:1px }
+  .android-msn #desk .chat .toolbar > button span { font-size:10px }
+  .android-msn #desk .chat .log article > p { margin-left:7px }
+}
+@media(max-width:370px) {
+  .android-msn #desk .chat .toolbar > button { flex:1 0 41px }
+  .android-msn #desk .chat .toolbar > button span { display:none }
+  .android-msn #desk .chat .toolbar > button > img { display:inline-block; width:auto; max-height:26px }
+  .android-msn #desk .chat .toolbar { height:46px }
+  .android-msn #desk .win > .client > nav button { padding-inline:3px; font-size:11.5px }
+  .android-msn #desk .main .login .as { font-size:13px }
+  .android-msn #desk .main .login .as select { font-size:13px }
+  .android-msn dialog.win .pref-tabs { overflow:auto }
+}
+@media(max-height:670px) {
+  .android-msn #desk .main .login { gap:8px; padding-block:8px }
+  .android-msn #desk .main .login .login-art { height:68px; min-height:68px }
+  .android-msn #desk .main .login .login-art img { max-height:60px; width:auto }
+}
+.android-msn.phone-low #desk .main :is(.login-art,.ad,.brand),
+.android-msn.phone-low #desk .chat :is(.toolbar,.msn-tabs,.side,.showAv) { display:none!important }
+.android-msn.phone-low #desk .main .login { gap:6px; padding-block:8px }
+.android-msn.phone-low #desk .chat .conversation {
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1fr) 125px;
+  margin:3px;
+}
+.android-msn.phone-low #desk .chat .format { min-height:32px }
+.android-msn.phone-low #desk .chat .format > button { min-height:30px }
+.android-msn.phone-low #desk .chat .sendbox button { min-height:26px }
+.android-msn.phone-low #desk .chat .tabs { height:25px }
+.android-msn.phone-low #desk .chat > .client > nav { display:none }
+.android-msn.phone-low #desk .chat .statusline { height:19px; line-height:19px }
+.android-msn.phone-low #desk .chat .who { min-height:24px }
+.android-msn.phone-low #desk .chat .msn-call { max-height:87px }
+.android-msn.phone-low #desk .chat .msn-call video { max-height:71px }
+.android-msn.phone-low #desk .chat.big-camera .msn-call { max-height:none }
+.android-msn.phone-low #desk .chat.big-camera .msn-theirs { max-height:70% }
+.android-msn.phone-low #desk .main .profile { min-height:52px }
+.android-msn.phone-low #desk .main .profile .quick { display:none }
+/* En horizontal se conserva el menú Acciones y la llamada ocupa el lateral. */
+@media(min-width:527px) {
+  .android-msn.phone-low:not(.phone-tiny) #desk .chat > .client > nav { display:flex; height:30px }
+  .android-msn.phone-low:not(.phone-tiny) #desk .chat.calling .conversation { margin-right:166px }
+  .android-msn.phone-low:not(.phone-tiny) #desk .chat.calling:not(.big-camera) .msn-call {
+    top:33px;
+    bottom:4px;
+    max-height:none;
+  }
+  .android-msn.phone-low:not(.phone-tiny) #desk .chat.calling:not(.big-camera) .msn-call > div {
+    position:sticky;
+    bottom:0;
+    background:#e1edff;
+  }
+}
+@media(max-width:526px) {
+  .android-msn #desk .chat.calling:not(.big-camera) .msn-call:not(.sound-only) {
+    grid-template: "other mine actions" minmax(0,1fr) "other time actions" auto / 1.4fr 1fr 1.2fr;
+  }
+  .android-msn #desk .msn-call .msn-theirs { grid-area:other }
+  .android-msn #desk .msn-call .msn-self { grid-area:mine; height:100% }
+  .android-msn #desk .msn-call time { grid-area:time; text-align:center }
+  .android-msn #desk .msn-call > div { grid-area:actions; max-height:100%; overflow:auto; gap:0 8px }
+  .android-msn #desk .chat.calling:not(.big-camera) .msn-call .link { min-height:27px }
+  .android-msn #desk .chat.calling.big-camera .msn-call .msn-self { height:auto }
+}
+.android-msn.phone-tiny #desk .main :is(.profile,.msn-network,.phone-private,.classic-actions),
+.android-msn.phone-tiny #desk .chat :is(.who,.format,.statusline,.sendbox [data-act=search],.tabs) { display:none!important }
+.android-msn.phone-tiny #desk .chat.calling .msn-call {
+  position:relative;
+  inset:auto;
+  display:flex;
+  flex:none;
+  order:-1;
+  flex-direction:row;
+  justify-content:space-evenly;
+  width:100%;
+  height:36px;
+  margin:0;
+  padding:0 3px;
+}
+.android-msn.phone-tiny #desk .chat .msn-call :is(.msn-self,b,span,[data-act=x-resize],[data-act=x-cam]) { display:none!important }
+.android-msn.phone-tiny #desk .chat .msn-call video.msn-theirs { width:auto; height:32px; max-height:32px }
+.android-msn.phone-tiny #desk .chat .conversation { grid-template-rows:minmax(0,1fr) 53px }
+.android-msn.phone-tiny #desk .main .login { padding-block:4px }
+.android-msn.phone-tiny.has-talks { --dock-h:0px }
+.android-msn.phone-tiny #phone-talks { display:none }
+
+
+/* Señal de mensaje pendiente al estilo de los avisos de XP. */
+.android-msn #phone-talks .task { position:relative; }
+.android-msn #phone-talks .task.unread { background-color:#2a67d8; }
+.android-msn #phone-talks .phone-unread-dot {
+  display:block; width:9px; height:9px; flex:0 0 9px;
+  border-radius:50%; background:#ffc24c;
+  border:1px solid #8a4400; box-shadow:0 0 0 1px #fff9;
+  margin-inline:3px; animation:msn-unread-pulse 1.4s ease-in-out infinite;
+}
+@keyframes msn-unread-pulse { 0%,100% { opacity:1; } 50% { opacity:.37; } }
+@media (prefers-reduced-motion:reduce) { .android-msn #phone-talks .phone-unread-dot { animation:none; } }
+
+/* English / Spanish without leaving the Android sign-in screen. */
+.android-msn .phone-lang{display:flex;justify-content:end;margin:-4px 0 6px}
+.android-msn .phone-language-picker{border:1px solid #7ca0d1;border-radius:3px;background:linear-gradient(#f9fdff,#d6e7fa);color:#18477c;font:12px Tahoma,Arial,sans-serif;padding:6px 10px;min-height:33px;cursor:pointer}
+.android-msn .phone-language-picker:focus-visible{outline:2px solid #2c65ad}
+
+/* Touch targets remain usable without changing the original desktop skins. */
+.android-msn #desk .sendbox [data-act=send],
+.android-msn #phone-talks .task, .android-msn .phone-language-picker { min-height:44px; touch-action:manipulation; }
+.android-msn #desk .chat .format button { min-width:36px; min-height:36px; }
+.android-msn #desk button:focus-visible { outline:2px solid #1f5ba6; outline-offset:-2px; }
+.android-msn.phone-tiny #desk .chat .format button { min-height:28px; }

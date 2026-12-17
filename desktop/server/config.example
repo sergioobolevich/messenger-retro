@@ -1,0 +1,12 @@
+# Copiar a un archivo privado fuera del proyecto. No distribuir el archivo real.
+TWILIO_VERIFY_SERVICE_SID=
+TWILIO_API_KEY_SID=
+TWILIO_API_KEY_SECRET=
+IDENTITY_KEY=
+# En Argentina, números móviles en formato E.164.
+SMS_PREFIXES=+549
+SMS_DAILY_LIMIT=20
+PORT=8787
+IDENTITY_DIR=./data
+# Usar yes solo con un proxy local que reemplaza X-Real-IP en todas las solicitudes.
+TRUST_LOCAL_PROXY=yes
