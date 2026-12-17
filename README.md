@@ -1,4 +1,11 @@
 <!-- Messenger Retro (Modern Times MSN) · Hecho por Sergio Obolevich · https://sergio.obolevich.dev -->
+<!--
+  Dos formas de usarlo / Two ways to use it:
+  - Versión web: escritorio de Windows XP simulado completo (Messenger, Internet Explorer con Fotolog y MercadoLibre, juegos, Winamp, Paint…).
+    Web version: the full simulated Windows XP desktop (Messenger, Internet Explorer with Fotolog and MercadoLibre, games, Winamp, Paint…).
+  - Apps de Windows, Mac y Android: SOLO Messenger, como programa independiente, sin el escritorio XP.
+    Windows, Mac and Android apps: Messenger ONLY, as a standalone program, without the XP desktop.
+-->
 # Messenger Retro · Modern Times MSN
 
 ### Volvé a conectarte como antes. El Messenger de siempre, hoy, con tus amigos.
@@ -7,7 +14,13 @@
 
 ![Escritorio de Windows XP con MSN Messenger y una conversación abierta](docs/screenshots/conversation-es.png)
 
-¿Te acordás del sonido al conectarse un contacto, de los zumbidos y de quedarte hasta tarde charlando? **Messenger Retro** lo trae de vuelta. Tiene el escritorio de Windows XP, la lista de contactos, los guiños y los emoticonos de siempre, y funciona hoy en tu computadora o en tu celular. Es gratis y de código abierto.
+¿Te acordás del sonido al conectarse un contacto, de los zumbidos y de quedarte hasta tarde charlando? **Messenger Retro** lo trae de vuelta, con la lista de contactos, los guiños y los emoticonos de siempre. Funciona hoy en tu computadora o en tu celular. Es gratis y de código abierto.
+
+> **Dos formas de usarlo**
+> - 🌐 **Versión web:** trae el **escritorio de Windows XP simulado** completo, con Messenger, Internet Explorer (Fotolog, MercadoLibre), juegos, Winamp, Paint y más.
+> - 💻📱 **Apps de Windows, Mac y Android:** son **solo Messenger**, un programa independiente que se abre directo, **sin el escritorio de XP** ni sus juegos.
+>
+> Las dos se conectan entre sí: desde la app chateás con quien esté en la web, y al revés.
 
 ## Es un Messenger de verdad
 
@@ -39,9 +52,9 @@ Desde **MSN Messenger Service 1.0 (1999)** hasta **Windows Live Messenger 2012**
 
 ![Tres versiones de Messenger: 1.0 de 1999, 7.5 de 2005 y Windows Live 2009](docs/screenshots/versions-es.png)
 
-## Volvé a 2008
+## Volvé a 2008 (versión web)
 
-Todo un escritorio de Windows XP para explorar, con su conexión telefónica incluida.
+Todo un escritorio de Windows XP para explorar, con su conexión telefónica incluida. *Esto está en la versión web; las apps de Windows, Mac y Android traen solo Messenger.*
 
 <p>
   <img src="docs/screenshots/fotolog-es.png" alt="Fotolog de 2009 en Internet Explorer" width="49%">
@@ -57,14 +70,16 @@ Todo un escritorio de Windows XP para explorar, con su conexión telefónica inc
 - **Juegos:** Pinball, Solitario y Buscaminas sin conexión, más accesos a **Counter-Strike 1.6, GTA Vice City, Duke Nukem 3D, Age of Empires II, Red Alert y Unreal Tournament** (se juegan en sitios externos).
 - **Winamp** con skins, **Windows Media Player**, **Paint** y el **Bloc de notas**.
 
-## En cualquier plataforma, la misma experiencia
+## En cualquier plataforma, el mismo Messenger
 
-| | Cómo usarlo |
-| --- | --- |
-| 🌐 **Navegador** | [Abrí la demo](https://messenger-retro-75.purple-earth-5470.chatgpt.site), sin instalar nada |
-| 🪟 **Windows 10/11** | Instalador `.exe` o versión portátil `.zip` |
-| 🍎 **Mac (Apple Silicon)** | `.dmg` |
-| 🤖 **Android 8 o posterior** | `.apk` |
+| | Qué incluye | Cómo usarlo |
+| --- | --- | --- |
+| 🌐 **Navegador** | **Escritorio de Windows XP simulado** + Messenger, Internet Explorer, juegos, Winamp y más | [Abrí la demo](https://messenger-retro-75.purple-earth-5470.chatgpt.site), sin instalar nada |
+| 🪟 **Windows 10/11** | **Solo Messenger** (app independiente, sin escritorio XP) | Instalador `.exe` o versión portátil `.zip` |
+| 🍎 **Mac (Apple Silicon)** | **Solo Messenger** (app independiente, sin escritorio XP) | `.dmg` |
+| 🤖 **Android 8 o posterior** | **Solo Messenger** (app independiente, sin escritorio XP) | `.apk` |
+
+¿Querés el escritorio XP, Fotolog o los juegos? Usá la versión web. ¿Querés solo chatear, como con el Messenger de antes? Instalá la app.
 
 **Todas las versiones se hablan entre sí:** desde la app de Windows le escribís a alguien que está en Android, en Mac o en el navegador. Las apps se conectan al mismo servidor que la demo online.
 
@@ -122,9 +137,9 @@ Escritorio Electron: `npm ci --prefix desktop/mac --ignore-scripts && npm run bu
 El repositorio apunta al origen de ejemplo `https://retro.example.com`. Las apps publicadas se compilaron después de configurar el servidor de la demo con `tools/configure-deployment.py`, en una copia aparte. Los pasos completos están en [docs/BUILDS.md](docs/BUILDS.md). `python3 tools/oss-export.py verify-source` comprueba la higiene del repositorio y acepta un recurso solo si figura en `docs/asset-review.json` con su SHA-256 exacto.
 
 Estructura:
-- `web/`: escritorio, juegos, Messenger web y servidor XMPP/BOSH.
-- `desktop/mac/`: cliente Electron para macOS y Windows; `desktop/pack/`: empaquetadores.
-- `android/`: la app de Android.
+- `web/`: versión web con el escritorio XP simulado, juegos, Messenger y servidor XMPP/BOSH.
+- `desktop/mac/`: app de Messenger independiente (Electron) para macOS y Windows, sin el escritorio XP; `desktop/pack/`: empaquetadores.
+- `android/`: app de Messenger independiente para Android, sin el escritorio XP.
 - `shared/`: textos (`i18n.ts`), versiones de Messenger (`editions.ts`) y firma del autor (`firma.ts`).
 - `tools/`, `docs/`, `.github/`: verificación, créditos, guías y CI.
 
@@ -150,13 +165,19 @@ Contribuir: [CONTRIBUTING.md](CONTRIBUTING.md) · Conducta: [CODE_OF_CONDUCT.md]
 
 **[▶ Try it in your browser](https://messenger-retro-75.purple-earth-5470.chatgpt.site)** · **[⬇ Download for Windows, Mac and Android](https://github.com/sergioobolevich/messenger-retro/releases/latest)**
 
-**Messenger Retro** brings back the Windows XP desktop, the contact list, nudges, winks and emoticons, and it runs today on your computer or phone. It is free and open source. Made by **[Sergio Obolevich](https://sergio.obolevich.dev)** using ChatGPT Astra 6.3.
+**Messenger Retro** brings back the contact list, nudges, winks and emoticons, and it runs today on your computer or phone. It is free and open source.
+
+> **Two ways to use it**
+> - 🌐 **Web version:** the full **simulated Windows XP desktop**, with Messenger, Internet Explorer (Fotolog, MercadoLibre), games, Winamp, Paint and more.
+> - 💻📱 **Windows, Mac and Android apps:** **Messenger only**, a standalone program that opens straight away, **without the XP desktop** or its games.
+>
+> Both talk to each other: from the app you can chat with people on the web, and vice versa. Made by **[Sergio Obolevich](https://sergio.obolevich.dev)** using ChatGPT Astra 6.3.
 
 - **It's a real messenger.** When other people are online, you see and talk to **real people**. Test contacts only show up when nobody else is around (the list says so), and they disappear as soon as someone joins. Use **Shared session** with a passphrase to get your own room with friends.
 - **Everything Messenger had:** one-to-one and group chats (up to 10), **voice and video calls**, **file sharing** (photos and audio), **nudges**, **16 winks**, **76 emoticons**, voice clips, handwriting, chat backgrounds, statuses, personal message and "Now playing", and games inside the chat.
 - **Pick your favourite Messenger:** 27 versions, from MSN Messenger Service 1.0 (1999) to Windows Live Messenger 2012.
-- **Relive 2008:** Fotolog (fictional profiles), the old MercadoLibre in Internet Explorer, Pinball, Solitaire and Minesweeper, plus shortcuts to Counter-Strike 1.6, GTA Vice City, Duke Nukem 3D, Age of Empires II, Red Alert and Unreal Tournament (played on external sites), Winamp and dial-up.
-- **Any platform, same experience:** browser, Windows 10/11, Mac (Apple Silicon) and Android 8+. **All of them talk to each other**: the apps connect to the same server as the online demo.
+- **Relive 2008 (web version only):** Fotolog (fictional profiles), the old MercadoLibre in Internet Explorer, Pinball, Solitaire and Minesweeper, plus shortcuts to Counter-Strike 1.6, GTA Vice City, Duke Nukem 3D, Age of Empires II, Red Alert and Unreal Tournament (played on external sites), Winamp and dial-up.
+- **Any platform, same Messenger:** browser (with the XP desktop), and Windows 10/11, Mac (Apple Silicon) and Android 8+ apps (Messenger only). **All of them talk to each other**: the apps connect to the same server as the online demo.
 - **Secure and private:** built on **XMPP**, the IETF open messaging standard ([RFC 6120](https://datatracker.ietf.org/doc/html/rfc6120), [RFC 6121](https://datatracker.ietf.org/doc/html/rfc6121)) over HTTPS/BOSH ([XEP-0124](https://xmpp.org/extensions/xep-0124.html), [XEP-0206](https://xmpp.org/extensions/xep-0206.html)). Messages are **end-to-end encrypted** (ECDH P-256 + AES-256-GCM via the Web Crypto API). Calls, video and files go peer to peer over [WebRTC](https://www.w3.org/TR/webrtc/), which is always encrypted (DTLS-SRTP, [RFC 8827](https://datatracker.ietf.org/doc/html/rfc8827)). There are no accounts and no server-side history. <sub>The message encryption is the project's own design and has not been independently audited. Peer-to-peer connections can reveal your IP to the other person, and some networks block them because there is no TURN server.</sub>
 - **Unsigned builds:** macOS Gatekeeper and Windows SmartScreen will warn on first launch (macOS: right-click → *Open*; Windows: *More info → Run anyway*). SHA-256 checksums are on the release page. Tested: package checks and real chats between the web demo, the Mac app (Apple Silicon) and the Android app (on an Android 15 emulator), all in the same room. Not tested yet: Windows on a real PC and the APK on a real phone.
 - **Developers:** `npm ci --prefix web --ignore-scripts && npm run build --prefix web && npm test --prefix web`, then `npm run preview --prefix web`. Native packaging: [docs/BUILDS.md](docs/BUILDS.md). The repository points to the example origin `https://retro.example.com`, and the released apps were built after configuring the demo server.
