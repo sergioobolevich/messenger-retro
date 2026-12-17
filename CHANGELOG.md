@@ -2,6 +2,11 @@
 
 ## Unreleased — open-source preparation
 
+### 2026-12-17 — apps connected to the online demo, README for users
+
+- Rebuilt the macOS (DMG/ZIP), Windows (EXE/ZIP) and Android (APK) release assets with the guest origin of the online demo, so the apps chat with the people who use the demo. The repository keeps the example origin (`retro.example.com`), and the real origin is set only at build time with `tools/configure-deployment.py`. Real message exchanges were verified in both directions between the web demo and the macOS app, and between the web demo and the APK on an Android 15 emulator. See `docs/BUILDS.md`.
+- README rewritten for end users: what the app does, real people versus test contacts, Messenger features, 27 selectable versions, nostalgia content (Fotolog, MercadoLibre, games) and the XMPP/encryption model, with citations and its limits. Added five new screenshots, recorded in `docs/screenshots/SOURCES.json`.
+
 ### 2026-12-17 — public release with assets
 
 - The maintainer decided to publish at https://github.com/sergioobolevich/messenger-retro **with the inventoried assets**, including Microsoft artwork and sounds used without permission as a tribute and removable on request, and with unsigned test builds.

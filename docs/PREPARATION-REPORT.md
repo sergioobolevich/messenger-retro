@@ -153,3 +153,11 @@ No se ejecutó: `tsc --noEmit` (TypeScript no instalado), las pruebas de Electro
   - Apps rearmadas con el aviso nuevo: DMG/ZIP, `.exe`/ZIP y APK, todas con sus verificaciones internas.
 - **Capturas:** 9 capturas reales en `docs/screenshots/` con hash en `SOURCES.json`.
 
+
+## Actualización 2026-12-17: apps conectadas a la demo y README para usuarios
+
+- Las apps del Release (macOS, Windows y Android) se recompilaron con el origen de la demo online. La configuración se hizo en una copia aparte. El repositorio conserva `retro.example.com`, como exige la CI. Los hashes y las pruebas están en `docs/BUILDS.md`.
+- **Prueba real:** la app de macOS, el APK en el emulador de Android 15 y la demo web en Chrome se vieron conectados en la misma sala. Cada app intercambió mensajes con la web en los dos sentidos, con el aviso de cifrado de extremo a extremo.
+- **No probado:** llamadas, video y archivos entre apps, la versión de Windows en Windows y el APK en un teléfono real.
+- README reescrito para el público general, con cinco capturas nuevas: versiones de Messenger, Fotolog, MercadoLibre, Pinball y el chat real Mac↔web. Las cinco quedaron registradas con su hash en `docs/screenshots/SOURCES.json`, y `verify-source --tracked` pasa con 1060 archivos.
+- El README describe XMPP (RFC 6120/6121 y BOSH, XEP-0124/0206) como protocolo abierto. **XMPP no es cifrado por sí mismo:** el cifrado lo dan HTTPS, el cifrado de extremo a extremo propio del proyecto (ECDH P-256 y AES-256-GCM, sin auditoría independiente) y WebRTC (DTLS-SRTP). El README lo explica así.

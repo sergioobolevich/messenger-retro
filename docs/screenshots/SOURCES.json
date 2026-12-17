@@ -1,7 +1,7 @@
 {
   "note": "Screenshots used by the README. tools/oss-export.py allows only these exact files and hashes; add new captures here.",
-  "captured": "2026-12-15 (first landing captures); retaken and extended on 2026-12-17",
-  "method": "Headless Google Chrome via the DevTools Protocol, serving the built web/dist over 127.0.0.1, automated with no manual editing. android-en.png: adb screencap from the Android 15 emulator (Google SDK system image).",
+  "captured": "2026-12-15 (first landing captures); retaken and extended on 2026-12-17 (including the README feature captures)",
+  "method": "Headless Google Chrome via the DevTools Protocol, serving the built web/dist over 127.0.0.1, automated with no manual editing. android-en.png: adb screencap from the Android 15 emulator (Google SDK system image). real-chat-mac-web-es.png: captured from the macOS app over its DevTools port; versions-es.png: three crops composed in Chrome.",
   "content": "Renderings of the project. The desktop, Messenger and Android captures show Microsoft Windows XP and MSN Messenger artwork, icons, logos and the Bliss wallpaper, which belong to Microsoft Corporation and are not covered by the MIT license; see CREDITS.md and docs/LEGAL-MICROSOFT.md. Contacts and chats are fictional test data.",
   "rights": "The capture images themselves are project-made. The Microsoft and other third-party elements they show belong to their owners.",
   "files": [
@@ -49,6 +49,31 @@
       "path": "docs/screenshots/android-en.png",
       "sha256": "99207df019b05373ac51f671f8b98e76826349dfdf28f8b4155a865ad623e5ff",
       "description": "Android app 0.1.4 sign-in screen on an Android 15 emulator (English, 1080×2400)"
+    },
+    {
+      "path": "docs/screenshots/versions-es.png",
+      "sha256": "ce695a489bef6f0003e9b42405902714b1b767442382d06b335f38e80d398cbc",
+      "description": "Composite of three Messenger editions (MSN Messenger Service 1.0, MSN Messenger 7.5, Windows Live Messenger 2009) chosen in Tools → Options → Appearance; cropped from 1280×800 captures of the local build, placed side by side on a plain gradient. Test contacts shown."
+    },
+    {
+      "path": "docs/screenshots/fotolog-es.png",
+      "sha256": "e832aaeb3fd0de4b0d7a6f211f8d85274088d72ac828788aab6e15227f48f363",
+      "description": "Fotolog recreation in Internet Explorer (#fotolog/maru_xsiempre/2009-03-28), 1280×800. Profiles and portraits are fictional (portraits generated as documented in web/IMAGENES.md)."
+    },
+    {
+      "path": "docs/screenshots/mercadolibre-es.png",
+      "sha256": "97fe4bf586a32fed5055a0d36917696f5852dc5ff4321a9498cefd99c310ea4e",
+      "description": "MercadoLibre Argentina recreation in Internet Explorer (#mercadolibre/), 1280×800. MercadoLibre is a trademark of MercadoLibre, Inc."
+    },
+    {
+      "path": "docs/screenshots/pinball-es.png",
+      "sha256": "a9b563aeeb022918b5488c6490ff70c132c22e788afb0d50778ae58a10ff890b",
+      "description": "Pinball \"Órbita 2000\" (project-made game) on the XP desktop, 1280×800."
+    },
+    {
+      "path": "docs/screenshots/real-chat-mac-web-es.png",
+      "sha256": "9a3ef1ca73b6d2cf723db5b67e78151283a229159095ef42650c50cf679381e5",
+      "description": "Real conversation on 2026-12-17 between the macOS Electron app (built with the demo guest origin) and the web demo in Chrome, captured from the app via the DevTools Protocol and scaled to 800 px wide. Nicknames are random test names."
     }
   ]
 }

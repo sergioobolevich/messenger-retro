@@ -2,6 +2,27 @@
 
 Verificado entre el 2026-12-15 y el 2026-12-17 desde una Mac Apple Silicon (macOS 27.2.1, arm64). **El 2026-12-17 se publicaron** en el [Release de GitHub](https://github.com/sergioobolevich/messenger-retro/releases/latest) un DMG y un ZIP de macOS, un instalador `.exe` y un ZIP de Windows, un APK y el escritorio web portátil, armados desde el árbol publicado. Son **versiones de prueba sin firma de código** (decisión del titular) y contienen recursos de Microsoft usados sin permiso como homenaje (ver `docs/LEGAL-MICROSOFT.md`). Las secciones de abajo conservan el registro de cada prueba. Donde dicen «no distribuible» describen la situación anterior a la decisión de publicar.
 
+## Apps conectadas a la demo (2026-12-17)
+
+Las apps del Release se volvieron a compilar para que chateen con quienes usan la [demo online](https://messenger-retro-75.purple-earth-5470.chatgpt.site). En una copia aparte del árbol publicado (sin `.git`) se ejecutó `python3 tools/configure-deployment.py --guest-origin https://messenger-retro-75.purple-earth-5470.chatgpt.site`. Después se recompilaron `web` y `desktop/mac` y se armaron los paquetes con los mismos scripts de esta guía. El repositorio sigue apuntando al origen de ejemplo `https://retro.example.com`, que es lo que exige la CI. **El origen real solo se configura al compilar y no se sube al repositorio.** El script reescribe `Deployment.java` y borra su comentario de autor, así que en la copia se volvió a agregar.
+
+| Archivo | SHA-256 |
+| --- | --- |
+| `Messenger-Retro-0.1.8-macOS-arm64.dmg` | `bfb9e749e03cf0c63a7785225ea68bc099cfb77b7fa9c9d5fab44541641b4c19` |
+| `Messenger-Retro-0.1.8-macOS-arm64.zip` | `674cfa17bab3cb6e6b93c9ed823eea75d1e6a5baef791e8ca1a39262ead2e5cf` |
+| `Messenger-Retro-0.1.8-Windows-x64.exe` | `2becb2e595210ec8c35569a9b2719a1d8c9becfe99b84611584eb3edd8fcf628` |
+| `Messenger-Retro-0.1.8-Windows-x64.zip` | `15f63c17870372a9eaa6d6368201e0571539b064e45c79e58348cad72c9b3c88` |
+| `Messenger-Retro-0.1.4-Android.apk` | `8c6fb3bf7aae0aa57f55d9652683954dc4c5feaca95bae638cf4f1a6992b4eda` |
+
+Verificado:
+
+- El origen configurado está dentro de los paquetes: `resources/app/deployment.cjs` en el ZIP de Windows y `assets/js/deployment.js` en el APK.
+- El empaquetador de Windows comprobó los 401 archivos del instalador y del ZIP. `apksigner verify`, `zipalign -c` y `unzip -t` pasan con el APK.
+- **Chat real entre la app de macOS y la demo web.** La app se abrió desde el DMG y la demo en Chrome. Cada lado vio al otro conectado («Global · 2 personas conectadas»). Un mensaje de la app llegó a la web y la respuesta de la web llegó a la app, con el aviso «Cifrado de extremo a extremo».
+- **Chat real entre el APK y la demo web.** El APK corrió en el emulador de Android 15 y se conectó a la demo. Su lista mostró a la vez a la persona de la web y a la de la app de macOS («2 personas en Windows XP»). «Hola desde Android» llegó a la web y la respuesta de la web llegó al teléfono.
+
+No probado: llamadas, video y archivos entre apps, el `.exe` en una PC con Windows (el ZIP de Windows lleva el mismo origen) y el APK en un teléfono real. La demo se armó con la base 0.16.2. Los módulos de cifrado y de conexión entre equipos (`sealed`, `rooms`, `peer`, `local-peer`) son idénticos a los de las apps; `exchange` y `xmpp` tienen diferencias.
+
 ## Resumen
 
 | Plataforma | Versión del código | ¿Se puede generar desde esta copia? | Bloqueos verificados |
