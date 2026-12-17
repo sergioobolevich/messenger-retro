@@ -21,6 +21,11 @@ BLOCKED = {'.p12','.pfx','.jks','.keystore','.key','.pem','.apk','.dmg','.exe','
 OLD_HOST_SHA = '318a11f63a825baea31e34a0d6a2d83d7c759d4d29f32bd142e48ce29b6bc098'
 OLD_HOST_RE = re.compile(rb'messenger-retro-75(?:\.[a-z0-9-]+)+')
 
+# The original deployment is the public online demo (linked from the README since 2026-12-17).
+# Markdown docs may link to it; code and configuration must keep the example origin so that
+# builds and forks never target that server by accident.
+DOC_SUFFIXES = {'.md'}
+
 def old_hosts(data):
     return {m for m in set(OLD_HOST_RE.findall(data)) if hashlib.sha256(m).hexdigest() == OLD_HOST_SHA}
 NEW_HOST = 'retro.example.com'
@@ -82,8 +87,8 @@ def candidates():
 
 def source_bytes(name, p):
     data = p.read_bytes()
-    # Do not retain the original private hosting target in a forkable snapshot.
-    if p.suffix in TEXT:
+    # Code/config must not target the original deployment in a forkable snapshot (docs may link to the demo).
+    if p.suffix in TEXT and p.suffix not in DOC_SUFFIXES:
         for old in old_hosts(data):
             data = data.replace(old, NEW_HOST.encode())
     return data
@@ -108,7 +113,7 @@ def export(out):
         verify_names(z.namelist())
         if z.testzip(): raise SystemExit('Archive integrity failed')
         for n in z.namelist():
-            if old_hosts(z.read(n)): raise SystemExit('Old endpoint remained in '+n)
+            if PurePosixPath(n).suffix not in DOC_SUFFIXES and old_hosts(z.read(n)): raise SystemExit('Old endpoint remained in '+n)
     print(f'Source candidate: {len(items)} files; {out.name}; SHA-256 {sha(out)}')
 
 def verify_source(tracked):
@@ -127,7 +132,7 @@ def verify_source(tracked):
     for name in names:
         p=ROOT/name
         if p.is_symlink(): raise SystemExit('Symlink is not allowed: '+name)
-        if p.suffix in TEXT and old_hosts(p.read_bytes()):
+        if p.suffix in TEXT and p.suffix not in DOC_SUFFIXES and old_hosts(p.read_bytes()):
             raise SystemExit('Old endpoint in '+name)
     print(f'Source hygiene: {len(names)} files checked ({sum(1 for n in names if inventoried(n))} inventoried assets verified by SHA-256); full provenance and secrets audit still required.')
 

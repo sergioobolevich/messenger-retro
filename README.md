@@ -3,7 +3,7 @@
 
 Escritorio retro y mensajería bilingüe (ES/EN), inspirados en Windows XP, MSN Messenger y Windows Live Messenger. Es un proyecto independiente de aficionados, **sin afiliación con Microsoft**. El escritorio es una recreación web, no una máquina virtual de Windows.
 
-**[English below](#english)** · **[Descargas / Downloads](https://github.com/sergioobolevich/messenger-retro/releases/latest)** · Hecho por **[Sergio Obolevich](https://sergio.obolevich.dev)** usando ChatGPT Astra 6.3
+**[English below](#english)** · **[▶ Demo online](https://messenger-retro-75.purple-earth-5470.chatgpt.site)** · **[Descargas / Downloads](https://github.com/sergioobolevich/messenger-retro/releases/latest)** · Hecho por **[Sergio Obolevich](https://sergio.obolevich.dev)** usando ChatGPT Astra 6.3
 
 > **Marcas y recursos de Microsoft.** Microsoft, Windows, Windows XP, MSN, MSN Messenger, Windows Live, Internet Explorer y Windows Media Player son marcas del grupo de empresas Microsoft. El arte, los íconos, logos, fondos, animaciones, guiños, emoticones, sonidos y fuentes de Windows XP y MSN/Windows Live Messenger pertenecen a **Microsoft Corporation**. Se incluyen como homenaje histórico, sin permiso de Microsoft, y **no los cubre la licencia MIT**. Si Microsoft o cualquier otro titular pide retirarlos, se retirarán. Los demás recursos de terceros (música, fotos, skins, íconos de juegos) pertenecen a sus autores: ver [CREDITS.md](CREDITS.md).
 
@@ -23,6 +23,10 @@ Escritorio retro y mensajería bilingüe (ES/EN), inspirados en Windows XP, MSN 
 </p>
 
 *Capturas reales del proyecto (Chrome headless y emulador de Android 15). Procedencia y hashes: [`docs/screenshots/SOURCES.json`](docs/screenshots/SOURCES.json).*
+
+## Demo online
+
+Probalo sin instalar nada: **<https://messenger-retro-75.purple-earth-5470.chatgpt.site>**. Es la versión publicada como artifact de ChatGPT. Puede ir por detrás del código de este repositorio y no incluye la página de presentación. También tiene el relay de chat de invitados (`/http-bind`): ahí sí podés chatear con otras personas que estén en la demo.
 
 ## Descargas
 
@@ -94,6 +98,7 @@ A bilingual (ES/EN) retro desktop and messenger inspired by Windows XP, MSN Mess
 
 > **Microsoft trademarks and assets.** Microsoft, Windows, Windows XP, MSN, MSN Messenger, Windows Live, Internet Explorer and Windows Media Player are trademarks of the Microsoft group of companies. The Windows XP and MSN/Windows Live Messenger artwork, icons, logos, wallpapers, animations, winks, emoticons, sounds and fonts belong to **Microsoft Corporation**. They are included as a historical tribute, without Microsoft's permission, and are **not covered by the MIT license**. They will be removed if Microsoft or any other rights holder asks. Other third-party assets (music, photos, skins, game icons) belong to their authors: see [CREDITS.md](CREDITS.md).
 
+- **Online demo:** <https://messenger-retro-75.purple-earth-5470.chatgpt.site> (the version published as a ChatGPT artifact; it may lag behind this repository and includes the guest chat relay).
 - **Download:** the [latest release](https://github.com/sergioobolevich/messenger-retro/releases/latest) has the portable web desktop, a macOS DMG (Apple Silicon), a Windows installer and ZIP, and an Android APK, with SHA-256 checksums. These are **unsigned test builds** (the author's choice for now): macOS Gatekeeper and Windows SmartScreen will warn on first launch. Tested: package verification, the macOS app on Apple Silicon and the APK on an Android 15 emulator. Not tested: the Windows build on Windows and the APK on a real phone.
 - **Chatting with other people** needs your own HTTPS guest service. The released apps point to the example origin `https://retro.example.com`; the desktop, games and Messenger test contacts work offline. See `docs/RELEASE.md`.
 - **Build from source:** `npm ci --prefix web --ignore-scripts && npm run build --prefix web && npm test --prefix web`, then serve `web/dist`. Native packaging: see [docs/BUILDS.md](docs/BUILDS.md).
